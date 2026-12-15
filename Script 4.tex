@@ -1,0 +1,915 @@
+\documentclass[11pt]{article}
+
+\usepackage{color}
+%\input{rgb}
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage[all]{xy}
+\usepackage[mathcal]{eucal}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+%----------Commands----------
+
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+
+
+
+
+%% bold math capitals
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+
+%% blackboard bold math capitals
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+%% script math capitals
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+
+
+\renewcommand{\phi}{\varphi}
+
+\renewcommand{\emptyset}{\O}
+
+\providecommand{\abs}[1]{\lvert #1 \rvert}
+\providecommand{\norm}[1]{\lVert #1 \rVert}
+
+
+\providecommand{\ar}{\rightarrow}
+\providecommand{\arr}{\longrightarrow}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{exercise*}{Exercise 3.26}
+
+\DeclareMathOperator{\ext}{ext}
+
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+\newtheorem{axiom}{Axiom}
+
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+
+\numberwithin{equation}{subsection}
+
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+%----------Title-------------
+
+
+%----------QED symbol and macros used in my journal work----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+\providecommand{\fancyf}[0]{\mathcal{F_A}}
+
+\begin{document}
+
+\head
+{ MATH 161, Autumn 2025\\ SCRIPT 4: The Topology of a Continuum} 
+
+
+
+
+
+%%---  sheet number for theorem counter
+\setcounter{section}{4}   
+
+
+In this sheet we give a continuum $C$ a topology.  Roughly speaking, this is a way to describe how the points of $C$ are `glued together'.  
+
+\medskip
+
+
+
+
+\begin{definition}
+A subset of a continuum is \emph{closed} if it contains all of its limit points.
+\end{definition}
+
+\begin{theorem}  The sets $\emptyset$ and $C$ are closed.
+\begin{proof}
+We must show that $LP(\emptyset) \subset \emptyset$ and $LP(C) \subset C$.
+First, consider the empty set. There are no points in $\emptyset$, and consequently, no points can be limit points of $\emptyset$. Thus, $LP(\emptyset) = \emptyset$. Since $\emptyset \subset \emptyset$, the empty set is closed.
+Second, consider the continuum $C$. By definition, $LP(C)$ is a set of points in the continuum, so $LP(C) \subset C$. Therefore, $C$ is closed.
+\end{proof}
+
+\end{theorem}
+
+\begin{theorem}  A subset of $C$ containing a finite number of points is closed.
+\begin{proof}
+Let $A \subset C$ such that $A$ is finite.
+By Theorem 3.23, a finite subset of a continuum has no limit points.
+Therefore, $LP(A) = \emptyset$.
+Since $\emptyset \subset A$, $A$ is closed.
+\end{proof}
+
+\end{theorem}
+
+\begin{definition}
+Let $X$ be a subset of $C$.  The \emph{closure} of $X$ is the subset $\overline{X}$ of $C$ defined by:
+\[
+\overline{X} = X \cup LP(X).
+\]
+\end{definition}
+
+\begin{theorem}  $X \subset C$ is closed if and only if $X = \overline{X}$.
+\begin{proof}
+We prove the statement by showing both directions.
+
+\textbf{If $X \subset C$ is closed then $X = \overline{X}$.} We are assuming $X$ is closed.
+By definition of closed, $LP(X) \subset X$.
+Substituting this into the definition of closure:
+$\overline{X} = X \cup LP(X) = X$.
+
+\textbf{If $X = \overline{X}$ then $X \subset C$ is closed.} We are assuming $\overline{X} = X$.
+Substituting the definition of closure:
+$X \cup LP(X) = X$.
+For the union of $X$ and $LP(X)$ to equal $X$, it must be that $LP(X) \subset X$.
+By definition, $X$ is closed.
+\end{proof}
+
+\end{theorem}
+
+\begin{theorem}  Let $X \subset C.$ Then $\overline{X}$ is closed. (Equivalently, $\overline{X} = \overline{\overline{X}}$.)
+\begin{proof}
+We want to show that $\overline{X}$ is closed. By Theorem 4.5, this is equivalent to showing $\overline{\overline{X}} = \overline{X}$.
+Using the definition of closure:
+$$ \overline{\overline{X}} = \overline{X} \cup LP(\overline{X}) = (X \cup LP(X)) \cup LP(X \cup LP(X)).$$
+Using Theorem 3.19:
+$$ \overline{\overline{X}} = X \cup LP(X) \cup (LP(X) \cup LP(LP(X)))= X \cup LP(X) \cup LP(LP(X)) = \overline{X} \cup LP(LP(X)).$$
+Therefore, to show $\overline{\overline{X}} = \overline{X}$, we must show that $LP(LP(X)) \subset \overline{X}$. To do this, we will show $LP(LP(X)) \subset LP(X)$, as $LP(X) \subset \overline{X}$.
+
+Let $z \in LP(LP(X))$. We want to show $z \in LP(X)$.
+Let $R$ be any region containing $z$.
+Since $z \in LP(LP(X))$, the intersection $R \cap (LP(X) \setminus \{z\})\neq \emptyset$.
+Let $y \in R \cap (LP(X) \setminus \{z\})$.
+So $y \in R$, $y \in LP(X)$, and $y \neq z$.
+Since $y \in R$, $R$ is a region containing $y$.
+Since $y \in LP(X)$, every region containing $y$ contains points of $X$ other than $y$.
+We must ensure there is a point of $X$ in $R$ that is not $z$.
+If $R$ contains a point $x \in X$ such that $x \neq z$, then $R \cap (X \setminus \{z\}) \neq \emptyset$, satisfying the condition for $z \in LP(X)$.
+
+Consider the ordering of $y$ and $z$ in the region $R = \underline{ab}$ (where $z \in \underline{ab}$).
+Since $y \neq z$, either $y < z$ or $y > z$.\\
+    \textbf{Case 1:} If $y < z$: Let $R' = \underline{az}$. Then $R'$ is a region containing $y$ (since $a < y < z$). Since $y \in LP(X)$, $R'$ contains a point $x \in X$ with $x \neq y$. Note that for all $w \in R'$, $w < z$, so $x \neq z$. Thus $x \in R$ (since $R' \subset R$) and $x \neq z$.\\
+    \textbf{Case 2:} If $y > z$: Let $R' = \underline{zb}$. Then $R'$ is a region containing $y$ (since $z < y < b$). Since $y \in LP(X)$, $R'$ contains a point $x \in X$ with $x \neq y$. Note that for all $w \in R'$, $w > z$, so $x \neq z$. Thus $x \in R$ and $x \neq z$.
+
+In both cases, $R \cap (X \setminus \{z\}) \neq \emptyset$.
+Therefore, $z \in LP(X)$.
+This implies $LP(LP(X)) \subset LP(X)$.
+Therefore, 
+$$ \overline{\overline{X}} = \overline{X} \cup LP(LP(X)) = \overline{X}.$$
+Thus, $\overline{X}$ is closed.
+\end{proof}
+
+\end{theorem}
+
+
+
+
+\begin{definition}  A subset $G$ of a continuum $C$ is \emph{open} if its complement $C \setminus G$ is closed.
+\end{definition}
+
+\begin{theorem}\label{fortop1}  The sets $\emptyset$ and $C$ are open.
+\begin{proof}
+For $\emptyset$: Its complement is $C \setminus \emptyset = C$.
+By Theorem 4.2, $C$ is closed. Therefore, $\emptyset$ is open.
+
+For $C$: Its complement is $C \setminus C = \emptyset$.
+By Theorem 4.2, $\emptyset$ is closed. Therefore, $C$ is open.
+\end{proof}
+
+\end{theorem}
+
+The following is a very useful criterion to determine whether a set of points is open.
+
+\begin{theorem}\label{thm:openchar}  Let $G \subset C$.  Then $G$ is open if and only if for all $x \in G$, there exists a region $R$ such that $x \in R \subset G$.
+\begin{proof}
+We prove the biconditional by showing both directions.
+
+\textbf{If $G$ is open then for all $x \in G$, there exists a region $R$ such that $x \in R \subset G$.}\\ We are assuming $G$ is open.
+By definition, $X = C \setminus G$ is closed, so $LP(X) \subset X$. Assume towards contradiction there exists $x \in G$ such that for all regions $R$ with $x \in R$, $R \not\subset G$.
+If $R \not\subset G$, then $R$ must contain at least one point from the complement of $G$, which is $X$.
+So, for all regions $R$ containing $x$, $R \cap X \neq \emptyset$.
+Since $x \in G$, $x \notin X$. Thus $R \cap (X \setminus \{x\}) \neq \emptyset$.
+By definition, this means $x \in LP(X)$.
+Since $X$ is closed, $LP(X) \subset X$, which implies $x \in X$.
+This contradicts the assumption that $x \in G$ (since $G \cap X = \emptyset$).
+Therefore, for all $x \in G$, there exists a region $R$ such that $x \in R \subset G$.
+
+\textbf{If for all $x \in G$, there exists a region $R$ such that $x \in R \subset G$ then $G$ is open.}\\ We are assuming that for all $x \in G$, there exists a region $R$ such that $x \in R \subset G$.
+We want to show $G$ is open, which is equivalent to showing $X = C \setminus G$ is closed.
+We must show $LP(X) \subset X$.
+\\Let $y \in LP(X)$. Assume towards contradiction that $y \notin X$.
+If $y \notin X$, then $y \in G$.
+By the direction assumption, there exists a region $R_y$ such that $y \in R_y \subset G$.
+Since $R_y \subset G$ and $G \cap X = \emptyset$, it follows that $R_y \cap X = \emptyset$.
+However, since $y \in LP(X)$, $R_y \cap (X \setminus \{y\}) \neq \emptyset$.
+This implies $R_y \cap X \neq \emptyset$, which is a contradiction.
+Therefore, $y$ must be in $X$.
+Thus $LP(X) \subset X$, $X$ is closed, and $G$ is open.
+\end{proof}
+
+\end{theorem}
+
+\begin{corollary}  Every region $R$ is open.  Every complement of a region, $C \setminus R,$ is closed.
+\begin{proof}
+\noindent Let $X = C \setminus R$ be the complement of the region. We want to show that if $x \in LP(X)$, then $x \notin R$, which proves that all limit points of the complement must be within the complement. This shows $X$ is closed, and consequently $R$ is open.
+
+\noindent We will use a proof by contrapositive: we pick an arbitrary $x \in R$ and show that $x \notin LP(X)$.
+Let us choose arbitrary $a, b \in C$ such that $a < b$ and $R = \underline{ab}$.
+Since $x \in R$, the region $R$ is a region containing $x$.
+For $x$ to be a limit point of $X$, the definition requires that $R \cap (X \setminus \{x\}) \neq \emptyset$.
+Since $x \in R$, $x \notin X$ by definition, so $X \setminus \{x\} = X$.
+The intersection becomes $R \cap X = \underline{ab} \cap (C \setminus \underline{ab}) = \emptyset$.
+Since $R \cap (X \setminus \{x\}) = \emptyset$, $x$ is not a limit point of $X$.
+Therefore, $LP(X) \subset X$, so $X = C \setminus R$ is closed, and $R$ is open.
+\end{proof}
+
+\end{corollary}
+
+
+\begin{corollary} Let $G\subset C.$ Then $G$ is open if and only if for all $x\in G,$ there exists a subset $V\subset G$ such that $x\in V$ and $V$ is open. 
+\begin{proof} We will prove both directions of the biconditional:
+
+\textbf{Forward Direction: If $G$ is open then for all $x\in G$ there exists an open subset $V\subset G$ such that $x\in V$.}\\
+Let $G$ be an open subset of the continuum $C$. We can take $V=G$. Since $x \in G$ and $G$ is open and $G \subset G$, the condition is satisfied.
+
+\textbf{Backward Direction: If for all $x\in G$ there exists an open subset $V\subset G$ such that $x\in V$ then $G$ is open.}\\
+We will use Theorem 4.9.
+Let $x \in G$. There exists an open subset $V \subset G$ such that $x \in V$.
+Since $V$ is open, by Theorem 4.9, there exists a region $R$ such that $x \in R \subset V$.
+Since $V \subset G$, we have $x \in R \subset G$.
+Therefore, for all $x \in G$, there exists a region $R$ such that $x \in R \subset G$.
+By Theorem 4.9, $G$ is open.
+\end{proof}
+
+\end{corollary} 
+
+
+\begin{corollary}\label{cor:halfspace}  Let $a \in C$.  Then the sets $\{ x \in C \mid x < a\}$ and $\{x\in C \mid a < x \}$ are open.
+\begin{proof} We will prove each set separately.\\
+\noindent \textbf{1. Prove $X = \{x \in C \mid x < a\}$ is open.}
+Let $x \in X$. Since $C$ has no first point, there exists a point $b \in C$ such that $b < x$.
+Since $b < x < a$, we can construct the region $R = \underline{ba}$.
+For any point $y \in R$, $b < y < a$, so $y < a$. Thus, $R \subset X$.
+Since $x \in R \subset X$, by Theorem 4.9, $X$ is open.
+
+\noindent \textbf{2. Prove $Y = \{x \in C \mid a < x\}$ is open.}
+Let $x \in Y$. Since $C$ has no last point, there exists a point $b \in C$ such that $x < b$.
+Since $a < x < b$, we can construct the region $R = \underline{ab}$.
+For any point $y \in R$, $a < y < b$, so $a < y$. Thus, $R \subset Y$.
+Since $x \in R \subset Y$, by Theorem 4.9, $Y$ is open.
+\end{proof}
+
+\end{corollary}
+
+\begin{theorem}\label{union}  Let $G$ be a nonempty open set.  Then $G$ is the union of a collection of regions.  
+\begin{proof}
+\noindent Let $G$ be a nonempty open set. Since $G$ is open, by Theorem 4.9, for all $x \in G$, there exists a region $R_x$ such that $x \in R_x \subset G$.
+We want to show that $G$ is the union of the collection of regions $\{R_x \mid x \in G\}$. That is:
+$$ G = \bigcup_{x \in G} R_x $$
+We will do this by showing they are contained within each other.\\
+\noindent \textbf{1. Show $G \subset \bigcup_{x \in G} R_x$.}
+We know that $G = \bigcup_{x \in G} \{x\}$.
+Since $x \in R_x$, we have $\{x\} \subset R_x$.
+Therefore, $G = \bigcup_{x \in G} \{x\} \subset \bigcup_{x \in G} R_x$.
+
+\noindent \textbf{2. Show $\bigcup_{x \in G} R_x \subset G$.}
+By the construction of the collection, for every $x \in G$, $R_x \subset G$.
+The union of a collection of subsets of $G$ must also be a subset of $G$.
+Therefore, $\bigcup_{x \in G} R_x \subset G$.
+
+Since both inclusions hold, $G = \bigcup_{x \in G} R_x$.
+\end{proof}
+
+\end{theorem}
+
+
+
+
+\begin{exercise}  Do there exist subsets $X \subset C$ that are neither open nor closed?
+\begin{proof}
+\noindent Yes, these subsets exist. We will show an example in the case of a dense continuum $C$.
+Let $a, b \in C$ with $a < b$. We construct the set $X = \underline{ab} \cup \{a\}$.
+The set $X$ is neither closed nor open.
+
+\noindent \textbf{1. Show $X$ is not closed (i.e., $LP(X) \not\subset X$)}.\\
+We will show $b \in LP(X)$. Let $R = \underline{xy}$ be any region containing $b$, so $x < b < y$. 
+To show $b \in LP(X)$, we need $R \cap (X \setminus \{b\}) \neq \emptyset$.
+
+\textbf{Case 1: $x > a$}.\\
+Since $C$ is dense, there is a point $r \in C$ such that $x < r < b$.
+Since $x < r < b$, $r \in \underline{ab}$. Also, $r \in R$ as $x<r<b<y$.
+Thus, $r \in R \cap \underline{ab}$. Since $r \neq b$, $r \in R \cap (X 
+\setminus \{b\})$.
+Hence $R \cap (X \setminus \{b\}) \neq \emptyset$.
+
+\textbf{Case 2: $x < a$}.\\
+Since $C$ is dense, there is a point $r \in C$ such that $a < r < b$.
+Then $r \in \underline{ab}$ and $r \in R$.
+Thus, $r \in R \cap \underline{ab}$. Since $r \neq b$, $r \in R \cap (X \setminus \{b\})$.
+Hence $R \cap (X \setminus \{b\}) \neq \emptyset$.
+Since $b \in LP(X)$ but $b \notin X$ (by the construction $\underline{ab}$ does not include its endpoints $a, b$, and $X$ only includes $a$), $LP(X) \not\subset X$. Thus, $X$ is not closed.
+
+\noindent \textbf{2. Show $X$ is not open ($C \setminus X$ is not closed)}.\\
+Let $Y = C \setminus X$. We will show that $a \in LP(Y)$.
+Any region $R = \underline{xy}$ containing $a$ must be such that $x < a < y$.
+We need to show $R \cap (Y \setminus \{a\}) \neq \emptyset$.
+Since $C$ is a dense continuum, there exists $r \in C$ such that $x < r < a$.
+Since $r < a$, $r \notin X$, so $r \in Y$.
+Since $r \in R$ and $r \in Y$, $r \in R \cap Y$. Since $r \neq a$, $r \in R \cap (Y \setminus \{a\})$.
+Thus $a \in LP(Y)$. Since $a \notin Y$ (because $a \in X$), $LP(Y) \not\subset Y$.
+Therefore, $Y$ is not closed, and $X$ is not open.
+\end{proof}
+
+\end{exercise}
+
+
+
+
+\textbf{I will use 4.16 to solve 4.15 and 4.18 to solve 4.17}
+
+\begin{theorem}  Let $\{X_{\lambda} \}$ be an arbitrary nonempty collection of closed subsets of a continuum $C.$  Then the intersection $\bigcap_{\lambda} X_{\lambda} $ is closed.
+\begin{proof}
+\noindent Let $\{Y_{\lambda}\}$ be the collection of complements of $\{X_{\lambda}\}$, such that $Y_{\lambda} = C \setminus X_{\lambda}$ for each $\lambda$.
+Since each $X_{\lambda}$ is closed, their complements $Y_{\lambda}$ are open. Thus, $\{Y_{\lambda}\}$ is a collection of open sets.
+We can rewrite the intersection using De Morgan's Laws:
+$$ \bigcap_{\lambda} X_{\lambda} = \bigcap_{\lambda} (C \setminus Y_{\lambda}) = C \setminus \left( \bigcup_{\lambda} Y_{\lambda} \right). $$
+By Corollary 4.16, the arbitrary union $\bigcup_{\lambda} Y_{\lambda}$ of open sets is open.
+Since $\bigcap_{\lambda} X_{\lambda}$ is the complement of an open set, it is closed by definition.
+\end{proof}
+
+\end{theorem}
+
+
+\begin{corollary}  Let $\{G_{\lambda} \}$ be an arbitrary nonempty collection of open subsets of a continuum $C$.  Then the union $\bigcup_{\lambda} G_{\lambda}$ is open.  
+\begin{proof}
+\noindent Let $G = \bigcup_{\lambda} G_{\lambda}$. We want to show $G$ is open by using 4.11.
+Let $x \in G$. By definition of the union, $x$ must belong to at least one of the sets in the collection.
+Thus, there exists an index $\lambda_0$ such that $x \in G_{\lambda_0}$.
+By hypothesis, $G_{\lambda_0}$ is an open set.
+Since $G_{\lambda_0}$ is an open subset of $C$, and $x \in G_{\lambda_0} \subset G$, the condition in 4.11 is satisfied.
+Therefore, $G$ is open.
+\end{proof}
+
+\end{corollary}
+
+\begin{theorem} \label{*} Let $\{G_1, \dotsc, G_n\}$ be a finite nonempty collection of open subsets of a continuum $C.$  Then the intersection $G_1 \cap \dotsm \cap G_n$ is open.
+\begin{proof}
+\noindent Let $\{H_1, \dotsc, H_n\}$ be the collection of the complements of $\{G_1, \dotsc, G_n\}$, so $H_i = C \setminus G_i$.
+Since each $G_i$ is open, each $H_i$ is closed.
+The intersection of the open sets, $\bigcap_{i=1}^n G_i$, can be rewritten using De Morgan's Laws:
+$$ \bigcap_{i=1}^n G_i = \bigcap_{i=1}^n (C \setminus H_i) = C \setminus \left(\bigcup_{i=1}^n H_i\right). $$
+Since $\{H_1, \dotsc, H_n\}$ is a finite collection of closed sets, by Corollary 4.18, the union $\bigcup_{i=1}^n H_i$ is closed.
+Since the intersection $\bigcap_{i=1}^n G_i$ is the complement of a closed set, it is open by definition.
+\end{proof}
+
+\end{theorem}
+
+
+
+\begin{corollary}\label{fortop2}    Let $\{X_1, \dotsc, X_n\}$ be a finite nonempty collection of closed subsets of a continuum $C$.  Then the union $X_1 \cup \dotsm \cup X_n$ is closed.
+\begin{proof}
+\noindent Let $A = X_1 \cup \dotsm \cup X_n$. We want to show $LP(A) \subset A$.
+Using Theorem 3.20 on the union of limit points:
+$$ LP(A) = LP(X_1 \cup \dotsm \cup X_n) = LP(X_1) \cup \dotsm \cup LP(X_n). $$
+Since each $X_i$ is closed, by definition $LP(X_i) \subset X_i$.
+Substituting this inclusion into the union:
+$$ LP(X_1) \cup \dotsm \cup LP(X_n) \subset X_1 \cup \dotsm \cup X_n = A. $$
+Thus, $LP(A) \subset A$, so the union is closed.
+\end{proof}
+
+\end{corollary}
+
+
+\begin{exercise}  Is it necessarily the case that the intersection of an infinite number of open sets is open? Is it possible to construct an infinite collection of open sets whose intersection is not open?  Equivalently, is it possible to construct an infinite collection of closed sets whose union is not closed?
+\end{exercise}
+\begin{proof}
+    Let $C$ be a dense continuum. Any singleton, where $x\in C$, $\{x\}$ is closed as it has no limit points and $\emptyset\subset\{x\}$. Let $\{X_\lambda\}$ be an infinite collection of singletons, where $a,b\in C$, such that $a<x<b$. This means their union is the region $\_{ab}$ as it contains all the points in the region. Any region is open, so this union is open. \\We can take the intersection of the complements of this collection of sets, $\{Y_\lambda\}$, and these are open as they are the complement of closed sets. Their intersection is equivalent to the complement of the union of $\{X_\lambda\}$ by De Morgan's laws, so it is closed.
+\end{proof}
+ 
+
+Theorem \ref{union} says that every nonempty open set is the union of a collection of regions.  This necessary condition for open sets is also sufficient:
+
+
+ \begin{corollary}  Let $G \subset C$ be nonempty.  Then $G$ is open if and only if $G$ is the union of a collection of regions.
+\begin{proof} We will prove the biconditional by proving both direction.\\
+
+\textbf{Forward Direction: If $G$ is open then it is the union of a collection of regions.}\\
+This is true by Theorem 4.13, as it gives a method to write a continuum as a union of regions.
+
+\textbf{Backward Direction: If $G$ is a union of regions then it is open.}\\
+Let $G = \bigcup_{\lambda} R_{\lambda}$, where $\{R_{\lambda}\}$ is a collection of regions.
+By Corollary 4.10, any region $R_{\lambda}$ is open.
+By Corollary 4.16, the union of an arbitrary collection of open sets is open.
+Therefore, $G$ is open.
+\end{proof}
+
+\end{corollary}
+
+\begin{corollary} If $\underline{ab}$ is a region in $C,$ then $\ext{\_{ab}}$ is open.
+\begin{proof}
+\noindent Let $X = \ext{\underline{ab}}$. We want to show $X$ is open.
+By definition, $\ext{\underline{ab}} = \{x \in C \mid x < a\} \cup \{x \in C \mid x > b\}$.
+Let $X_1 = \{x \in C \mid x < a\}$ and $X_2 = \{x \in C \mid x > b\}$.
+Thus, $X = X_1 \cup X_2$.
+By Corollary 4.12, $X_1$ is open and $X_2$ is open.
+Since $X$ is the union of two open sets, $X_1$ and $X_2$, by Corollary 4.16 (or Theorem 4.18, for a finite union), $X$ is open.
+\end{proof}
+
+\end{corollary} 
+
+
+
+\begin{definition}
+Let $C$ be a continuum.  We say that $C$ is {\it disconnected} if it may be written as $C=A\cup B,$ where $A$ and $B$ are disjoint, non-empty open sets.  $C$ is {\it connected} if it is not disconnected.
+
+
+\end{definition} 
+
+\begin{theorem}\label{thm:nonemptyregions} Let $C$ be a connected continuum. Let $x, y \in C$,  with $x < y$. Then there exists $z \in C$ such that $x<z<y.$  In particular, all regions of a connected continuum are nonempty.
+\begin{proof}
+\noindent We will do this proof by contrapositive. Assume there exist $x, y \in C$ such that $x < y$ and there is no point $z \in C$ such that $x < z < y$.
+We will show that $C$ is disconnected by constructing two non-empty, disjoint open sets $X$ and $Y$ whose union is $C$.
+
+Let $X = \{c \in C \mid c < y\}$ and $Y = \{c \in C \mid x < c\}$.
+
+\noindent \textbf{1. $X$ and $Y$ are non-empty.}\\
+Since $C$ is a continuum, it must have no first point (Axiom 3), so there exists $a \in C$ such that $a < x$. Then $a < x < y$, so $a \in X$. Thus $X \neq \emptyset$.
+Since $C$ is a continuum, it must have no last point (Axiom 3), so there exists $b \in C$ such that $b > y$. Then $x < y < b$, so $b \in Y$. Thus $Y \neq \emptyset$.
+
+\noindent \textbf{2. $X$ and $Y$ are open.}\\
+Both are open by Corollary 4.12.
+
+\noindent \textbf{3. $\mathbf{X \cap Y = \emptyset}$.}\\
+Let $z \in X \cap Y$. Then $z < y$ (since $z \in X$) and $x < z$ (since $z \in Y$).
+This implies $x < z < y$, which contradicts the assumption that there is no point between $x$ and $y$.
+Therefore, $X \cap Y = \emptyset$.
+
+\noindent \textbf{4. $\mathbf{X \cup Y = C}$.}\\
+Let $c \in C$. By the law of trichotomy, either $c < y$ (so $c \in X$), $c > y$, or $c = y$.
+If $c \geq y$, then $c > x$ (since $x < y$), so $c \in Y$.
+
+Since $C$ is the union of two non-empty, disjoint open sets, $C$ is disconnected. This contradicts the hypothesis that $C$ is a connected continuum.
+Therefore, the initial assumption is false, and there must exist $z \in C$ such that $x < z < y$.
+\end{proof}
+
+\end{theorem} 
+
+\begin{exercise} Let $C$ be a connected continuum and $a\in C.$ Prove that $C\setminus\{a\}$ is a disconnected continuum.
+\begin{proof}
+\noindent Let $C' = C \setminus \{a\}$. We construct two sets $X$ and $Y$ that disconnect $C'$.
+Let $X = \{x \in C \mid x < a\}$ and $Y = \{x \in C \mid x > a\}$.
+By construction, $X \cup Y = C \setminus \{a\} = C'$ and $X \cap Y = \emptyset$.
+
+We want to show $X$ and $Y$ are open in $C'$.
+By Corollary 4.12, $X$ is open in $C$ and $Y$ is open in $C$.
+Let an $D\subset C$ be an open set. For any $x\in D$, there exists a region $R\subset C$ such that $x\in R\subset D$. If $D\subset C'$, then $R\subset C'$ so the region exists in this continuum aswell, so $D\subset C'$ is also open. Thus, $X$ and $Y$ are open in $C'$.
+
+Therefore $C'$ is the union of two non-empty, disjoint, open subsets so $C'$ is disconnected.
+\end{proof}
+
+\end{exercise} 
+
+
+
+
+\begin{exercise} Must every realization of a continuum be disconnected?
+Think about the realizations of the continuum from Exercise 3.26. Are they connected/disconnected? 
+\end{exercise} 
+\bigskip
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+\begin{enumerate}
+
+\item Prove that if $S\subset C$ then
+
+$$ \overline{S}=\{x\in C\mid \text{ for all regions}  R \text{ containing } x, R\cap S\neq \emptyset\}.$$
+\begin{proof}
+Let $K = \{x\in C\mid \text{ for all regions } R \text{ containing } x, R\cap S\neq \emptyset\}$. We want to show $\overline{S} = K$.
+We know $\overline{S} = S \cup LP(S)$.
+Let $x \in \overline{S}$.\\
+\textbf{Case 1:} $x \in S$.\\
+For any region $R$ containing $x$, $x \in R$ and $x \in S$, so $x \in R \cap S$. Thus $R \cap S \neq \emptyset$. So $x \in K$.\\
+\textbf{Case 2:} $x \in LP(S)$.\\
+By the definition of a limit point, for any region $R$ containing $x$, $R \cap (S \setminus \{x\}) \neq \emptyset$. This implies $R \cap S \neq \emptyset$. So $x \in K$.\\
+Thus $\overline{S} \subset K$.\\
+
+Now let $x \in K$. We want to show $x \in \overline{S}$.\\
+\textbf{Case 1: }$x \in S$\\ Then $x \in S \cup LP(S) = \overline{S}$.\\
+\textbf{Case 2: } $x \notin S$\\ As $x \in K$, for all regions $R$ containing $x$, $R \cap S \neq \emptyset$.
+Since $x \notin S$, $R \cap S = R \cap (S \setminus \{x\})$.
+Therefore, for all regions $R$ containing $x$, $R \cap (S \setminus \{x\}) \neq \emptyset$.
+By definition, $x \in LP(S)$, so $x \in \overline{S}$.\\
+Thus $K \subset \overline{S}$.
+
+Therefore, $\overline{S} = K$.
+\end{proof}
+
+
+{\bf This is the best way to think of closure - in general, splitting into $S$ and its limit points is a very inefficient
+approach.}
+
+\item Find an example of a continuum $C$ and a subset that is both open and closed, other than $\emptyset $ and $C.$
+\begin{proof}
+Let $C = \mathbb{Z}$.
+Let $A \subset \mathbb{Z}$ be a non-empty subset.
+In $\mathbb{Z}$, any subset $S$ has no limit points, so $LP(A) = \emptyset$ and $\emptyset \subset A$, which means $A$ is closed.
+The complement $\mathbb{Z} \setminus A$ is also a subset of $\bbZ$, so $LP(\bbZ \setminus A) \subset \bbZ \setminus A$. Thus $\bbZ \setminus A$ is closed.
+Since the complement of $A$ is closed, $A$ is open and any subset $A$ of $\bbZ$ is clopen.
+\end{proof}
+
+
+
+\item Prove that if $X\subset Y$ then $\overline{X}\subset \overline{Y}.$ If $\overline{X}=\overline{Y},$ is it necessarily true that $X=Y$?
+\begin{proof}
+\textbf{Part 1:} Assume $X \subset Y$.
+We want to show $X \cup LP(X) \subset Y \cup LP(Y)$.
+Since $X \subset Y$, clearly $X \subset Y \cup LP(Y)$.
+By Theorem 3.13, $X \subset Y$ implies $LP(X) \subset LP(Y)$.
+Thus $LP(X) \subset Y \cup LP(Y)$.
+Therefore, $X \cup LP(X) \subset Y \cup LP(Y)$, so $\overline{X} \subset \overline{Y}$.
+
+\textbf{Part 2:} This statement is not necessarily true. The counterexample is the following:\\ 
+
+Let $Y = \underline{ac}$ and $X = \underline{ab} \cup \underline{bc}$, where $a < b < c$.
+By construction, $X = Y \setminus \{b\}$.
+It is trivial that $\overline{Y} = \underline{ac} \cup \{a\} \cup \{c\}$.
+$\overline{X}$ can be computed:
+$$\overline{X} = \overline{\underline{ab} \cup \underline{bc}} = \overline{\underline{ab}} \cup \overline{\underline{bc}} = \{a\}\cup \underline{ab} \cup \{b\}\cup \underline{bc} \cup \{c\}=\underline{ac} \cup \{a\} \cup \{c\}.$$
+
+Therefore, $\overline{X} = \overline{Y}$, but $X \neq Y$.
+\end{proof}
+
+
+\item Suppose $A,B\subset C.$  Prove
+that 
+\[ \overline{A\cap B}\subset\overline{A}\cap\overline{B}.\]  Can one expect
+equality in general?  Why or why not?
+\begin{proof}
+\textbf{Part 1:} Let $x \in \overline{A \cap B}$.
+For every region $R$ containing $x$, $R \cap (A \cap B) \neq \emptyset$.
+This implies $(R \cap A) \cap B \neq \emptyset$, so specifically $R \cap A \neq \emptyset$. Thus $x \in \overline{A}$.
+Similarly, it implies $R \cap B \neq \emptyset$, thus $x \in \overline{B}$.
+Since $x \in \overline{A}$ and $x \in \overline{B}$, $x \in \overline{A} \cap \overline{B}$.
+
+\textbf{Part 2:} One cannot expect equality in general. To prove this, we will use a counterexample. Let $A = \underline{ab}$ and $B = \underline{bc}$.
+$A \cap B = \emptyset$ so $\overline{A \cap B} = \emptyset$.
+However, $b \in LP(A)$ so $b \in \overline{A}$ and $b \in LP(A)$ so $b \in \overline{A}$.
+Therefore $\overline{A} \cap \overline{B} = \{b\}$.
+This shows equality does not always hold.
+\end{proof}
+
+
+\item Prove that the set of limit points of a set $A\subset C$ is a closed set.
+
+\item Let $A\subset C.$ We say that $x\in A$ is an {\it interior} point of $A$ if there is a region $R$ such that $x\in R\subset A.$  We let $int(A)=\{a\in A\mid a\text{ is an interior point of }A\}.$
+\begin{enumerate}
+\item Let $A=\underline{ab},$ for $a,b\in C, a<b.$ Find $int(A).$
+\begin{proof}
+Let $x \in A$. Since $A = \underline{ab}$ is a region, we can choose $R = \underline{ab}$.
+Then $x \in R \subset A$.
+Thus every point in $A$ is an interior point.
+Therefore, $int(A) = A = \underline{ab}$.
+\end{proof}
+
+\item Show that $A$ is open if, and only if, $A=int(A).$
+\begin{proof} We will show $Aint(A)$
+To prove the forward direction $A$ is open implies $A=int(A)$, we will assume $A$ is open.
+By Theorem 4.9, if $A$ is open, then for all $x \in A$, there exists a region $R$ such that $x \in R \subset A$.
+This is exactly the definition of an interior point.
+Therefore, all $x \in A$ are in $int(A)$, so $A \subset int(A)$.
+Since $int(A) \subset A$ by definition, $A = int(A)$.
+
+To prove the backward direction $A$ is open is implied by $A=int(A)$, we will assume $A = int(A)$.
+Then for all $x \in A$, $x$ is an interior point.
+By definition, there is an $R$ such that $x \in R \subset A$.
+By Theorem 4.9, this condition implies $A$ is open.
+\end{proof}
+
+\item Show that $int(A)$ is open.
+\begin{proof}
+Let $x \in int(A)$.
+By definition, there exists a region $R$ such that $x \in R \subset A$.
+We want to show that $R \subset int(A)$.
+Let $y \in R$. Therefore, $y\in R\subset A$ so $y$ is an interior point of $A$, so $y \in int(A)$.
+Since all $y \in R$ are in $int(A)$, $R \subset int(A)$.
+We have shown that for any $x \in int(A)$, there exists a region $R$ such that $x \in R \subset int(A)$.
+By Theorem 4.9, $int(A)$ is open.
+\end{proof}
+
+\end{enumerate}
+
+
+
+
+\item Let $A,B$ be subsets of $C. $ Either prove or give a counterexample to each of the following:
+\begin{eqnarray*}
+int(A\cap B)& = & int (A)\cap int(B)\\
+int(A\cup B) & = & int (A)\cup int(B).
+\end{eqnarray*}
+\begin{proof}
+\textbf{Part 1:} Prove $int(A \cap B) = int(A) \cap int(B)$.\\
+
+First we will prove that $int(A \cap B) \subset int(A) \cap int(B)$.\\
+Let $x \in int(A \cap B)$.
+Then there exists $R$ such that $x \in R \subset A \cap B$.
+Therefore, $x \in R \subset A $ which implies $ x \in int(A)$ and $x \in R \subset B $ which implies $ x \in int(B)$.
+Thus $x \in int(A) \cap int(B)$ and $int(A \cap B) \subset int(A) \cap int(B)$\\
+
+Now we will prove that $int(A \cap B) \supset int(A) \cap int(B)$.\\
+Let $x \in int(A) \cap int(B)$.
+$x \in int(A) $ implies that there exists $ R_A$ such that $x \in R_A \subset A$.
+$x \in int(B) $ implies that there exists $ R_B$ such that $x \in R_B \subset B$.
+Let $R = R_A \cap R_B$. By Theorem 3.17, the intersection of two regions containing a common point $x$ is a region containing $x$.
+$R \subset R_A \subset A$ and $R \subset R_B \subset B$.
+Therefore, $R \subset A \cap B$.
+Since there exists $R$ such that $x \in R \subset A \cap B$, $x \in int(A \cap B)$ so $int(A) \cap int(B) \subset int(A \cap B)$.\\
+
+As both sets are subsets of eachother, they are equal.
+
+\textbf{Part 2:} We will prove this to be not true by counterexample. \\ For this counterexample, we will assume $C$ is dense.
+Let $A = \{b\}$ and $B = \underline{ab} \cup \underline{bc}$.
+$int(A) = \emptyset$ as $C$ is dense so there is no region contained in a singleton.
+$B$ is open as it is a union of regions, so $B= int(B)=\underline{ab} \cup \underline{bc}$. Therefore, $int(A) \cup int(B) = \underline{ab} \cup \underline{bc}$.\\
+However, $A \cup B = \underline{ab} \cup \{b\} \cup \underline{bc} = \underline{ac}$.
+$int(A \cup B)=A\cup B = \underline{ac}$ as any region is open.
+$\underline{ac}\neq \underline{ab} \cup \underline{bc}$ so $int(A\cup B) \neq int (A)\cup int(B)$.
+Therefore the statement is not true.
+\end{proof}
+
+
+
+\item Let $C$ be a continuum.
+\begin{enumerate}
+\item Show that if $A,B$ are subsets of $C$ such that $A\subset B$ then, if $B$ is closed, $\overline{A}\subset B.$
+\begin{proof}
+            By the definition of closure, $\overline{A} = A \cup LP(A)$.
+            Since $B$ is closed, by definition $LP(B) \subset B$.
+            Since $A \subset B$, by Lemma 3.13, $LP(A) \subset LP(B)$.
+            Combining these two inclusions, $LP(A) \subset LP(B) \subset B$.
+            Since $A \subset B$ and $LP(A) \subset B$, it follows that $A \cup LP(A) \subset B$.
+            Thus, $\overline{A} \subset B$.
+        \end{proof}
+
+\item Show that if $A,B$ are subsets of $C$ such that $A\subset B$ then, if $A $ is open,  $A\subset int(B).$
+\begin{proof}
+            \noindent We want to show $A \subset int(B)$.
+            Let $x \in A$.
+            Since $A$ is open there exists a region $R$ such that $x \in R \subset A$.
+            As $A \subset B$, we have $x \in R \subset A \subset B$.
+            The condition $x \in R \subset B$ is the definition of $x$ being an interior point of $B$.
+            Therefore, $x \in int(B)$, so $A \subset int(B)$.
+        \end{proof}
+
+\item Let $A\subset C$ and $\mathcal{F_A}=\{B \subset C\mid B \text{ is a closed set containing } A\}.$ Show that $\overline{A}=\bigcap_{B\in \mathcal{F_A}}   B.$
+\begin{proof}
+            \noindent Let $\fancyf = \{B \subset C \mid B \text{ is a closed set containing } A\}$. We want to show $\overline{A} = \bigcap_{B \in \fancyf} B$, and we will do this by showing they are contained within eachother.
+            
+            \noindent \textbf{1. Show $\overline{A} \subset \bigcap_{B \in \fancyf} B$.}
+            Let $B$ be an arbitrary set in $\fancyf$. By definition, $B$ is closed and $A \subset B$.
+            Since $B$ is closed and $A \subset B$, by part 8(a) of this exercise, $\overline{A} \subset B$.
+            Since $\overline{A}$ is a subset of every set $B$ in the collection $\fancyf$, it must be a subset of their intersection.
+            Therefore, $\overline{A} \subset \bigcap_{B \in \fancyf} B$.
+            
+            \noindent \textbf{2. Show $\bigcap_{B \in \fancyf} B \subset \overline{A}$.}
+            We know by Theorem 4.6 that $\overline{A}$ is closed.
+            Since $A \subset \overline{A}$, the set $\overline{A}$ is a member of the collection $\fancyf$.
+            Since $\overline{A}$ is one of the sets in the intersection, the intersection must be a subset of $\overline{A}$.
+            Therefore, $\bigcap_{B \in \fancyf} B \subset \overline{A}$.
+            
+            \noindent Since both inclusions hold, $\overline{A} = \bigcap_{B \in \fancyf} B$.
+        \end{proof}
+
+\item Formulate and prove a result analagous to c) for $int A.$
+\begin{theorem}
+            Let $A\subset C$ and $\fancyf=\{B\subset A\mid B \text{ is an open set contained within } A\}$. $int A=\bigcup_{B\in \fancyf}B$.
+            \begin{proof}
+            \noindent Let $\fancyf=\{B\subset A\mid B \text{ is an open set contained within } A\}$. We want to show $int A = \bigcup_{B \in \fancyf} B$, and we will do this by showing they are contained within eachother.
+            
+            \noindent \textbf{1. Show $int A \subset \bigcup_{B \in \fancyf} B$.}
+            Let $B$ be an arbitrary set in $\fancyf$. By definition, $int A$ is open and therefore, $int A \in \fancyf$, so $int A \subset \bigcup_{B \in \fancyf} B$.
+            
+            \noindent \textbf{2. Show $ \bigcup_{B \in \fancyf} B \subset int A$.}
+            To do this, we will show if $B\in \fancyf$, then $B$ is a subset of $int A$. Let us pick an arbitrary $B$. For all $x\in B$, as it is open, there exists a region $R$ such that $x\in R\subset B$. As $B\subset A$, $x\in R\subset A$, so $x$ is an interior point. Therefore, $x\in intA$, and for all $B\in \fancyf$, $B\subset intA$. This means $\bigcup_{B \in \fancyf} B\subset intA$
+            
+            \noindent Since both inclusions hold, $int A = \bigcup_{B \in \fancyf} B$.
+            \end{proof}
+        \end{theorem}
+ 
+\end{enumerate}
+
+
+
+\item Prove that 
+\begin{enumerate}
+\item[i)] $\{0\}$ is closed but not open in $\bbQ.$
+\item[ii)] Prove that $\underline{01}$ is open but not closed in $\bbQ.$
+\end{enumerate}
+
+\item Consider the set $X=\{x\in\bbQ\mid x\leq 0\}\cup\{x\in\bbQ\mid 0< x \text{ and } x^2 \leq 2\}.$ Determine whether this set is open/closed/both/neither in $\bbQ.$
+\begin{proof}
+    Let $Y=C\setminus X$. The sets $X$ and $Y$ are clopen. To prove this, we must first show that $X$ does not have a last point and $Y$ does not have a first point.
+    
+    To do this, we must show 3 claims are true.
+    \begin{enumerate}
+        \item \textbf{Claim 1: There does not exist $\mathbf{p\in \bbQ}$ such that $\mathbf{p^2=2}$}.\\
+            This claim allows us to show that $p$ is not the last point of $X$.\\
+            Assume towards contradiction such a $p$ exists. Let $p=\frac{a}{b}$ such that $\gcd(a,b)=1$. $p^2=\frac{a^2}{b^2}=2$, so $a^2=2b^2$. Therefore $a^2$ is even, so $a$ is even and can be written as $a=2k$.
+            Substituting back, $2b^2=(2k)^2=4k^2$, so $b^2=2k^2$. Therefore, $b^2$ is even, so $b$ is even.
+            However, this is a contradiction as $\gcd(a,b)=1$, but if they are both even, 2 is a common divisor.
+        
+        \item \textbf{Claim 2: $\mathbf{X}$ has no last point.}\\
+            Let us assume towards contradiction a last point $p\in X$ exists. We will construct a point $q$ such that $q>p$ and $q \in X$.\\ 
+            
+            Let us first show no negative values of $p$ exist by assuming towards contradiction $p<1$. In this case, we can take $q=1$, and $p<q, q^2=1<2$ is true so $p$ is not the last point. Now we can assume $p$ is positive.\\
+            
+            Let $p=\frac{a}{b}$. Since $p$ is positive, we can take $a,b\in \bbN$. Let $q=\frac{a}{b}+\frac{a}{10b^3}$. This is greater than $p$, so we need to prove that $q^2<2$. Since $p \in X$ and $p^2 < 2$, we have $\frac{a^2}{b^2}<2$, so $a^2<2b^2$. Since these are integers, $a^2\leq 2b^2-1$.
+                
+                Let us make some computations to simplify $q^2$:
+                \begin{align*}
+                    q^2 &= \left(\frac{a}{b}+\frac{a}{10b^3}\right)^2\\
+                    &=\frac{a^2}{b^2}\left(\frac{10b^2+1}{10b^2}\right)^2.
+                \end{align*}
+                Based on the inequality $a^2\leq 2b^2-1$, we can perform the following computations:
+                \begin{align*}    
+                    q^2 &\leq \frac{2b^2-1}{b^2}\left(\frac{100b^4+20b^2+1}{100b^4}\right)\\
+                    &\leq \frac{200b^6+40b^4+2b^2 - 100b^4 - 20b^2 - 1}{100b^6}\\
+                    &\leq \frac{200b^6 - 60b^4 - 18b^2 - 1}{100b^6}\\
+                    &\leq 2 - \frac{60b^4 + 18b^2 + 1}{100b^6} < 2.
+                \end{align*}
+                Therefore $q \in X$ and as $q > p$ there does not exist a last point in $X$.
+        
+        \item \textbf{Claim 3: $\mathbf{Y}$ has no first point.}\\
+            Let us assume towards contradiction a first point $p\in Y$ exists. We will construct a point $q$ such that $q<p$ and $q \in Y$ (implying $q^2>2$).
+            Let $p=\frac{a}{b}$ where $a,b\in \bbN$. Let $q=\frac{a}{b}-\frac{a}{10b^3}$. This is less than $p$, so we need to prove that $q^2>2$. Since $p \in Y$, $\frac{a^2}{b^2}>2$, so $a^2>2b^2$. Since these are integers, $a^2\geq 2b^2+1$.
+            
+            Let us make some computations to simplify $q^2$:
+            \begin{align*}
+                q^2 &= \left(\frac{a}{b}-\frac{a}{10b^3}\right)^2\\
+                &=\frac{a^2}{b^2}\left(\frac{10b^2-1}{10b^2}\right)^2.
+            \end{align*}
+            Based on the inequality $a^2\geq 2b^2+1$, we can perform the following computations:
+            \begin{align*}    
+                 q^2 &\geq \frac{2b^2+1}{b^2}\left(\frac{100b^4-20b^2+1}{100b^4}\right)\\
+                 &\geq \frac{200b^6-40b^4+2b^2 + 100b^4 - 20b^2 + 1}{100b^6}\\
+                 &\geq \frac{200b^6 + 60b^4 - 18b^2 + 1}{100b^6}\\
+                 &\geq 2 + \frac{60b^4 - 18b^2 + 1}{100b^6}.
+            \end{align*}
+            As $b \ge 1$, $60b^4 > 18b^2$, so the numerator of the fraction is positive and $q^2>2$. Thus $q \in Y$, so there is no first point in $Y$.
+    \end{enumerate}
+    
+    Now we can show that both $X$ and $Y$ are open.
+    Let $x\in X$. As $X$ has no last point (and $C$ has no first point), there exist $a,b\in X$ such that $a<x<b$. Therefore $x\in \underline{ab}\subset X$, so $X$ is open.
+    Let $y\in Y$. As $Y$ has no first point (and $C$ has no last point), there exist $a,b\in Y$ such that $a<y<b$. Therefore $y\in \underline{ab}\subset Y$, so $Y$ is open.
+    
+    Since $X$ is open, $Y=C\setminus X$ is closed. Since $Y$ is open, $X=C\setminus Y$ is closed. Thus $X$ is both open and closed.
+\end{proof}
+
+
+
+
+
+\item Let $R=\underline{ab}$ be a region in $C.$  Must it hold that $\overline{R}=\{x\in C\mid a\leq x\leq b\}?$ Either prove or find a counterexample.
+
+\item
+For each part, give an {\em explanation}, but you do not need to give a full proof.
+\begin{enumerate}
+	\item Give an example of a continuum $C$ and a non-empty, closed set $A \subset C$ with no limit points.
+	\item Give an example of a continuum $C$ and a non-empty, closed set $A \subset C$ with exactly one limit point.
+	\item Give an example of a continuum $C$ and a non-empty, closed set $A \subset C$ with a countably infinite set of limit points.
+	\item Give an example of a continuum $C$ and a non-empty, open set $A \subset C$ with no limit points.
+	\item Give an example of a continuum $C$ and a non-empty,  open set $A \subset C$ with exactly one limit point.\footnote{Hint: There are no such examples if $C = \bbQ$ or $\bbZ$ (think about why).  However, one may find an example by looking at a well-chosen subset of $\bbQ$.}
+	\item Give an example of a continuum $C$ and a non-empty,  open set $A \subset C$ with a countably infinite set of limit points.
+\end{enumerate}
+
+
+
+\item Let $X\subset C.$ Then if $A\subset X,$ we use $\overline{A}^X$ to denote the closure of $A$ in $X,$ i.e. $$\overline{A}^X=A\cup\{x\in X\mid x \text{ is a limit point of A}\}=(\overline{A}\cap X).$$ We say that $A$ is {\it closed  in $X$} if $\{x\in X\mid x\text{ is a limit point of A}\}\subset A.$ (Thus $A $ is closed in $X$ if it contains all its limit points in $X.$)
+We say that $A$ is {\it open in $X$} if its complement is closed in $X.$
+
+ 
+
+  We define $X$ to be disconnected if there are non-empty disjoint sets $A,B\subset X$ that are {\it open in $X$} such that $X=A\cup B.$
+  \begin{enumerate}
+  \item
+  Prove that  $X$ is disconnected if, and only if,  there are non-empty subsets $A$ and $B$ such that $X=A\cup B$ and $\overline{A}^X\cap B=\emptyset, \overline{B}^X\cap A=\emptyset.$
+  \item 
+ Prove that $X$ is disconnected if, and only if, there are non-empty disjoint sets $A,B\subset X$ that are {\it closed in $X$} such that $X=A\cup B.$
+ \end{enumerate}
+  
+
+
+\end{enumerate}
+
+
+
+\end{document}

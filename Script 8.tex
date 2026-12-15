@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+%\usepackage{dsfont}
+\usepackage{mathrsfs}
+%\usepackage{stmaryrd}
+%\usepackage[all]{xy}
+\usepackage[mathcal]{eucal} % changes meaning of \mathcal
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+
+%----------Commands----------
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+%% blackboard bold math capitals
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\O}
+
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+
+\newcommand{\sarr}{\rightarrow}
+\newcommand{\arr}{\longrightarrow}
+
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\ho}{hole}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+\numberwithin{equation}{section}
+
+%----------Editting----------
+
+%\newcommand{\hide}[1]{} % for student version
+%\newcommand{\com}[1]{} % for student version
+%\newcommand{\meta}[1]{} % for removing meta comments in the script
+
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+\newcommand{\meta}[1]{{\color{green} #1}} % for making notes about the script that are not intended to end up in the script
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+
+\head{MATH 162, Winter 2026\\
+SCRIPT 8: Intervals} 
+
+
+
+%%---  sheet number for theorem counter
+\setcounter{section}{8}   
+
+Now that we have constructed $\bbR$ and proved the fundamental facts about it, we will  work with the real numbers $\bbR$ instead of an arbitrary continuum $C$. We will leave behind Dedekind cuts and think of elements of $\bbR$ as numbers. Accordingly,  from now on we will use lower-case letters like $x$ for real numbers and will write $+$ and $\cdot$ for $\oplus$ and $\otimes$. We will also now use the standard notation $(a, b)$ for the region $\underline{ab} = \{x \in \bbR \mid a < x < b\}$. Even though the notation is the same, this is \emph{not} the same object as the ordered pair $(a, b)$.
+
+More generally, we adopt the following standard notation:
+\begin{eqnarray}
+(a, b) & = & \{x\in \bbR\mid a<x<b\} \nonumber \\
+\left[a,b\right)  & = & \{x\in \bbR\mid a\leq x<b\} \nonumber\\
+\left(a,b\right] & =& \{x\in \bbR\mid a<x\leq b\}  \nonumber  \\
+\left[a,b\right] & =& \{x\in \bbR\mid a\leq x\leq b\}  \label{*}\\
+\left(a,\infty\right) & =& \{x\in \bbR\mid a<x\} \nonumber  \\
+\left[a,\infty\right) & =& \{x\in \bbR\mid a\leq x\} \nonumber  \\
+\left(-\infty,b\right) & =& \{x\in \bbR\mid x<b\} \nonumber  \\
+\left(-\infty, b\right] & = & \{x\in \bbR\mid x\leq b\} \nonumber .
+\end{eqnarray}
+Notice that if $a=b,$ then $(a,b), [a,b)$ and $(a,b]$ are all empty, but $[a,b]=\{a\}.$ We call $[a,a]=\{a\}$ a ``degenerate'' interval. 
+
+\begin{exercise} Identify the sets in \eqref{*} that are open/closed/neither. (Don't forget to justify your answer but you should try to be as efficient as possible in so doing.)
+\end{exercise}
+\begin{proof}
+    $(a,b), (a,\infty), (-\infty, b)$ are all open, as the contain no last or first point as a continuum has no first or last point, and there are no empty regions in a connected continuum, so there is always a region which contains the point which is a subset of the set.
+
+    $[a,b], [a,\infty), (-\infty,b]$ are closed. $[a,b]$ is closed as it the closure of the region $(a,b)$ from previous scripts. The other 2 sets are closed as they are complements of $(-\infty, a)$ and $(b,\infty)$ respectively. 
+
+    The last 2 are neither open or closed. We can see $(a,b]$ has the limit point $a\notin (a,b]$ while $b$ cannot have any region constructed around it. Similarly $[a,b)$ has the limit point $b\notin [a,b)$ while $a$ cannot have any region constructed around it. 
+\end{proof}
+
+
+\begin{definition}
+A nonempty set $I\subset \bbR$ is an {\em interval} if, for all $x,y\in I,$ with $x<y,$ $[x,y]\subset I.$
+\end{definition}
+
+\begin{lemma}
+A nonempty proper set $I\subset \bbR$ is an {\em interval} if, and only if, it takes one of the eight forms in \eqref{*} above.
+\begin{proof}
+    We will first show each form is an interval. To make it easier to write the proof, we will take $x,y\in I$ such that $x<y$ where each case will be $I$ taking a different form, and $x'\in [x,y]$ and show show $x'\in I$. We know $x\leq x'\leq y$.\begin{enumerate} [1.]
+        \item $I=(a,b)$\\
+        Therefore $a<x\leq x'\leq y<b$.
+        \item $I=[a,b)$\\
+        Therefore $a\leq x\leq x'\leq y<b$.
+        \item $I=(a,b]$\\
+        Therefore $a<x\leq x'\leq y\leq b$.
+        \item $I=[a,b]$\\
+        Therefore $a\leq x\leq x'\leq y\leq b$.
+        \item $I=(a,\infty)$\\
+        Therefore $a<x\leq x'\leq y$.
+        \item $I=[a,\infty)$\\
+        Therefore $a\leq x\leq x'\leq y$.
+        \item $I=(-\infty,b)$\\
+        Therefore $x\leq x'\leq y<b$.
+        \item $I=(-\infty,b]$\\
+        Therefore $x\leq x'\leq y\leq b$.
+    \end{enumerate}
+    So in each case, $[x,y]\subset I$.
+
+    We will take cases of $I$ based on what bounds it has. First a minor proof is that if a set $X\subset \bbR$ has a lower bound, it has an infimum in a connected continuum. We can take the set of the lower bounds $A$, it is above bounded by some $x\in X$ as no value from it can be greater than $x$. Therefore it must have a supremum, which would also be a lower bound as if we assume towards contradiction $a\in X$ is such that $a<\sup A$, we know $a$ is an upper bound for $A$ as it is a member of $X$, so $\sup A$ is not the supremum. This $\sup A$ is the infimum of $X$ as it is a lower bound greater than or equal to the lower bounds.
+
+    \begin{enumerate} [1.]
+        \item I is bounded\\
+        Therefore the infimum $i$ and supremum $s$ exist. Let us divide it into sub cases.\begin{enumerate} [a)]
+            \item $i\in I, s\in I$\\
+            Therefore $[i,s]\in I$, and we need to show $I\subset [i,s]$. To do this let us assume the contrapositive of $x\in I$ implies $x\in [i,s]$. If $x\notin [i,s]$, $x<i$ or $x>s$, which means $x$ is either less than the infimum or $x$ is greater than the supremum, so it is not in the set.
+            \item [b)] $i\notin I, s\in I$\\
+            Since $i$ is the infimum and not in $I$, and $s$ is the supremum, we know $I\subset (i,s]$. Now we must show $(i,s] \subset I$. Let $x \in (i,s]$. Then $i < x \leq s$. Since $i$ is the infimum, there exists $y \in I$ such that $i < y < x$. Since $s \in I$, we have $y, s \in I$ with $y < x \leq s$. By the definition of an interval, $[y,s] \subset I$, and since $x \in [y,s]$, we have $x \in I$. Thus $I = (i,s]$.
+
+            \item [c)] $i\in I, s\notin I$\\
+            Since $s$ is the supremum and not in $I$, and $i \in I$, we know $I\subset [i,s)$. To show $[i,s) \subset I$, let $x \in [i,s)$. Then $i \leq x < s$. Since $s$ is the supremum, there exists $y \in I$ such that $x < y < s$. Since $i \in I$, we have $i, y \in I$ with $i \leq x < y$. By the interval definition, $[i,y] \subset I$, so $x \in I$. Thus $I = [i,s)$.
+
+            \item [d)] $i\notin I, s\notin I$\\
+            Based on the bounds, $I\subset (i,s)$. To show $(i,s) \subset I$, let $x \in (i,s)$. Then $i < x < s$. By the definition of infimum, there exists $y_1 \in I$ such that $i < y_1 < x$. By the definition of supremum, there exists $y_2 \in I$ such that $x < y_2 < s$. Thus $y_1, y_2 \in I$ and $x \in [y_1, y_2]$. By the interval definition, $[y_1, y_2] \subset I$, so $x \in I$. Thus $I = (i,s)$.
+        \end{enumerate}
+
+        \item I is above bounded\\
+        Then only the supremum $s$ exists. Since it is not below bounded, for any $x$ there exists $y \in I$ such that $y < x$.
+        \begin{enumerate}
+            \item [a)] $s\in I$\\
+            We know $I \subset (-\infty, s]$. Let $x \in (-\infty, s]$. Then $x \leq s$. Since $I$ is not below bounded, there exists $y \in I$ with $y < x$. Since $s \in I$, $[y,s] \subset I$, so $x \in I$. Thus $I = (-\infty, s]$.
+
+            \item [b)] $s\notin I$\\
+            We know $I \subset (-\infty, s)$. Let $x \in (-\infty, s)$. Then $x < s$. There exists $y_1 \in I$ with $y_1 < x$ (unbounded below) and $y_2 \in I$ with $x < y_2 < s$ (supremum property). Then $x \in [y_1, y_2] \subset I$. Thus $I = (-\infty, s)$.
+        \end{enumerate}
+
+        \item I is below bounded\\
+        Then only the infimum $i$ exists. Since it is not above bounded, for any $x$ there exists $y \in I$ such that $y > x$.
+        \begin{enumerate}
+            \item [a)] $i\in I$\\
+            We know $I \subset [i, \infty)$. Let $x \in [i, \infty)$. Then $x \geq i$. Since $I$ is not above bounded, there exists $y \in I$ such that $y > x$. Since $i \in I$, $[i, y] \subset I$, so $x \in I$. Thus $I = [i, \infty)$.
+
+            \item [b)] $i\notin I$\\
+            We know $I \subset (i, \infty)$. Let $x \in (i, \infty)$. Then $x > i$. There exists $y_1 \in I$ such that $i < y_1 < x$ (infimum property) and $y_2 \in I$ such that $y_2 > x$ (unbounded above). Then $x \in [y_1, y_2] \subset I$. Thus $I = (i, \infty)$.
+        \end{enumerate}
+
+        \item I is unbounded\\
+        We know $I \subset (-\infty, \infty)$. Let $x \in \bbR$. Since $I$ is not below bounded, there exists $y \in I$ such that $y < x$. Since $I$ is not above bounded, there exists $z \in I$ such that $z > x$. Therefore $x \in [y,z] \subset I$, so $x \in I$. Thus $I = (-\infty, \infty)$, so it is the entire continuum. 
+        
+    \end{enumerate}
+\end{proof}
+\end{lemma}
+
+
+It can be useful to express bounded intervals symmetrically about their center. To do this it is natural to introduce {\em absolute value}.
+
+\begin{definition}
+	The \emph{absolute value} of a real number $x$ is the non-negative number $\abs{x}$ defined by
+	\[
+		\abs{x} = \begin{cases}
+			x \quad &\text{if $x \geq 0$,} \\
+			-x \quad &\text{if $x < 0$.} 
+		\end{cases}
+	\]
+\end{definition}
+
+\begin{exercise}
+Show that $\abs{x}=\abs{-x},$ for $x\in \bbR.$  (Note that this also means that $\abs{x-y}=\abs{y-x}$ for any $x,y\in \bbR.$ )
+\begin{proof}
+    Let us take 2 cases for $x\in\bbR$. The case of $x=0$ is trivial as both sides of the equation become 0.\begin{enumerate} [1.]
+        \item $x>0$\\
+        We know $|x|=x$, and therefore $-x<0$, so $|-x|=--x=x$. Thus $|x|=|-x|$.
+        \item $x<0$\\
+        Therefore $|x|=-x$ and $-x>0$, so $|-x|=-x$. Thus $|x|=|-x|$.
+    \end{enumerate}
+    Thus for all $x\in \bbR$ that $|x|=|-x|$.
+\end{proof}
+\end{exercise}
+
+\begin{definition} 
+	\label{defn:distance}
+	The \emph{distance} between $x \in \bbR$ and $y \in \bbR$ is defined to be $\abs{x - y}$. 
+\end{definition}
+
+\begin{remark}
+It follows from Definition \ref{defn:distance} that $|x|$ is the distance between $x$ and $0.$
+\end{remark}
+
+\begin{exercise} Prove that, if $x,y$ are real numbers then
+\begin{enumerate}
+\item[a)] $|xy|=|x|\cdot |y|$
+\begin{proof}
+    We will split this into 3 cases. Any case with $x=0$ or $y=0$ is trivial as multiplication with 0 results in 0.\begin{enumerate}
+        \item $x>0, y>0$\\
+        Therefore $xy>0$ and $|xy|=xy$, as well as $|x|=x$ and $|y|=y$, so $|xy|=xy=|x|\cdot |y|$.
+        \item $x<0, y<0$\\
+        Therefore $xy>0$ and $|xy|=xy$, as well as $|x|=-x$ and $|y|=-y$, so $|xy|=xy=(-x)(-y)=|x|\cdot |y|$.
+        \item $x<0, y>0$\\
+        This is the same case as $x>0, y<0$ by the commutativity of addition. Therefore $xy<0$ and $|xy|=-xy$, as well as $|x|=-x$ and $|y|=y$, so $|xy|=-xy=|x|\cdot |y|$.
+    \end{enumerate}
+\end{proof}
+\item[b)] $x\leq |x|$ and $-x\leq |x|.$
+\begin{proof}
+    Let us take 3 cases of $x\in \bbR$.\begin{enumerate}
+        \item $x=0$\\
+        By the case hypothesis, $|x|=x=-x$, so both the inequalities are true.
+        \item $x>0$\\
+        By the case hypothesis $|x|=x$ proving the first inequality. We also know $-x<0$, so $-x<x$. Therefore $-x\leq |x|$, so both inequalities are true.
+        \item $x<0$\\
+        By the case hypothesis $|x|=-x$ proving the second inequality. We also know $-x>0$, so $-x>x$ , and thus $x\leq |x|$ so both inequalities are true.
+    \end{enumerate}
+\end{proof}
+\end{enumerate}
+\end{exercise}
+
+The following lemma is very useful in proofs involving inequalities.
+
+\begin{lemma}
+	For any real numbers $x$, $y$, and $z$, we have 
+		\begin{enumerate}[(a)]
+		\item \quad $\abs{x + y} \leq \abs{x} + \abs{y}$,
+        \begin{proof}
+        We will do this proof by taking cases for $x$ and $y$. 
+            \begin{enumerate}
+                \item $x=0$\\
+                This case is the same as if $y=0$ by the commutativity of addition. We know $|x|=0$, so $|x|+|y|=|y|$, and we can compute $|x+y|=|x|$. Since both sides are equal, the inequality holds.
+                \item $x>0, y>0$\\
+                This means that the sum $x+y>0$, so $|x+y|=x+y$. We also know $|x|=x$ and $|y|=y$, so $|x|+|y|=x+y$. Since both sides are equal, the inequality holds.
+                \item $x>0, y<0$\\
+                This case is the same as if $x<0, y>0$ by the commutativity of addition. We must divide this into 2 subcases.\begin{enumerate}
+                    \item [a)] $x+y>0$\\
+                    Therefore, $|x+y|=-x-y$, and $|y|=-y$. This means that the inequality computes to $-x-y\leq |x|-y$, which holds by the previous lemma and addition preserving the order.
+                    \item [a)] $x+y<0$\\
+                    Therefore, $|x+y|=x+y$, and $|x|=x$. This means that the inequality computes to $x+y\leq x+|y|$, which holds by the previous lemma and addition preserving the order.
+                \end{enumerate}
+            \end{enumerate}
+        \end{proof}
+		\item \quad $\abs{x - z} \leq \abs{x - y} + \abs{y - z}$
+        \begin{proof}
+            Let us take the previous result, $|a+b|\leq |a|+|b|$, with $a=x-y$ and $b=y-z$. Therefore $|x-y+y-z|\leq |x-y|+|y-z|$.
+        \end{proof}
+		\item \quad $\abs{\abs{x} - \abs{y}} \leq \abs{x-y}$.
+        \begin{proof}
+            Let us look at 2 cases for the values of $a,b$ in $|a+b|\leq |a|+|b|$. First let $a=(x-y)$ and $b=y$. Therefore, $|x-y+y|\leq |x-y|+|y|$, which implies $|x|-|y|\leq |x-y|$. Now let $a=(y-x)$ and $b=x$. Therefore, $|y-x+x|\leq |y-x|+|x|$, which implies $|y|-|x|\leq |y-x|$. 
+            
+            By exercise 8.5, $|y-x|=|x-y|$, so $|y|-|x|\leq |x-y|$. By the definition of an absolute value, $||x|-|y||$ is equal to $|x|-|y|$ or $|y|-|x|$, and we have proven both to be less than or equal to $|x-y|$, thus $||x|-|y||\leq |x-y|$.
+        \end{proof}
+	\end{enumerate}
+
+	\hint[Hint for (b) and (c)]{Use (a).}
+\end{lemma}
+\medskip
+
+Mathematicians often use the letters $\delta$ (delta) and $\epsilon$ (epsilon) to denote small positive numbers. 
+
+\begin{exercise}
+	Let $a, \delta \in \bbR$ with $\delta > 0$. Prove that
+	\[
+	(a - \delta, a + \delta) = \{x \in \mathbb{R} \mid \abs{x - a} < \delta \}.
+	\]
+\end{exercise}
+\begin{proof}
+    We want to show that $A=\{x\in \bbR\mid a-\delta<x<a+\delta\}$ is equal to $B=\{x\in\bbR\mid |x-a|<\delta\}$. We will do this by containment, first showing $A\subset B$. Let $x\in A$, and we will divide it into cases. \begin{enumerate} [Case 1]
+        \item $x=a$\\
+        This means $x-a=0$, so $|x-a|=0$, which is less than $\delta$, so $x\in B$.
+        \item $a+\delta>x>a$\\
+        Therefore, $x-a>0$, so $|x-a|=x-a$, and $|x-a|<$ so $x\in B$.
+        \item $a-\delta<x<a$\\
+        Therefore, $x-a<0$, so $|x-a|=a-x$. We know $a-\delta<x$, so $\delta -a>-x$, and thus $a-x<\delta$, so $x\in B$.
+    \end{enumerate} Therefore $x\in B$.
+    
+    Now we will show $B\subset A$, so let $x\in B$. We will take 3 cases for whether $x-a$ is positive, negative or 0. \begin{enumerate} [Case 1]
+        \item $x-a=0$\\
+        Thus $x=a$ and $a-\delta<x<a+\delta$, so $x\in A$     
+        \item $x-a>0$\\
+        That means $x-a<\delta$, so $x<\delta+a$. As $x-a>0$, $x>a$ so $x>a-\delta$. Thus $x\in A$.
+        \item $x-a<0$\\
+        This means $|x-a|=a-x$, so $a-x<\delta$. That means $x>a-\delta$. By the case hypothesis, $x<a$, so $x<a+\delta$. Thus $x\in A$
+        
+    \end{enumerate}
+\end{proof}
+
+\begin{lemma}
+	Let $I$ be an open set containing the point $p \in \bbR$. Then
+\begin{enumerate}
+\item[i)] there exists a number $\delta > 0$ such that $(p - \delta, p + \delta) \subset I$
+\begin{proof}
+    Let $I$ be an open set containing $p\in\bbR$. There exists an $a,b\in \bbR$ such that $p\in (a,b)\subset I$. We can let $\delta=min(p-a, b-p)$, which is positive as $p>a$ and $p<b$. We want to show that $(p-\delta, p+\delta)\subset(a,b)$ as then it is a subset of $I$. 
+
+    We can take 2 cases:\begin{enumerate} [1.]
+        \item $\delta = p-a$\\
+        In this case, $p-\delta =a$ and $p+\delta=2p-a$. So $x\in (p-\delta, p+\delta)$ is such that $a<x<2p-a$. For $x\in (a,b)$, $a<x<b$. As $x>a$, we must show $x<b$. To do this we will show $2p-a<b$. An equivalent statement is $p-a<b-p$, and this is from the case hypothesis as $min(p-a, b-p)=p-a$.
+        \item $\delta = b-p$\\
+        In this case, $p-\delta =2p-b$ and $p+\delta=b$. So $x\in (p-\delta, p+\delta)$ is such that $2p-b<x<b$. For $x\in (a,b)$, $a<x<b$. As $x<b$, we must show $x>2p-b$. To do this we will show $2p-b>a$. An equivalent statement is $p-b>a-p$, which is the same as $b-p<p-a$, and this is from the case hypothesis as $min(p-a, b-p)=b-p$.
+    \end{enumerate}
+\end{proof}
+\item[ii)]  there exists a natural number $N$ such that for all natural numbers $k \geq N$ we have $(p - \frac1k, p + \frac1k) \subset I$.
+\begin{proof}
+    For any rational $\delta\in \bbR$ such that $\delta>0$, by the Archimedean property, there exists $n\in\bbN$ such that $\delta>\frac{1}{n}$. We want to show $(p-\frac{1}{n}, p+\frac{1}{n})\subset (p-\delta, p+\delta)$, as this proves it is contained in $I$. Let $x\in (p-\frac{1}{n}, p+\frac{1}{n})$, so $p-\frac{1}{n}<x< p+\frac{1}{n}$. As $\delta>\frac{1}{n}$, $p-\delta<p-\frac{1}{n}<x<p+\frac{1}{n}<p+\delta$. Thus, $x\in (p+\delta,p-\delta)$.
+\end{proof}
+\end{enumerate}
+\end{lemma}
+
+We now discuss the relationship between connectedness and intervals. First however we need to introduce the subspace topogy.
+
+
+\begin{definition} Let $A\subset X\subset \bbR$. 
+We say that $A$ is {\em  open in $X$} 
+if it is the intersection of $X$ with an open set,
+and {\em closed in $X$} if it is the intersection of $X$ with a closed set. (This is called the subspace topology on $X$).
+\end{definition}
+
+
+\begin{remark}  $A\subset \bbR$ open, as defined in Script 3, is equivalent to $A$  open in $\bbR$.
+\end{remark}
+
+\begin{exercise} Let $A\subset X\subset \bbR$. Show that $X\setminus A$ is closed in $X$ if, and only if, $A$ is open in $X$.
+\begin{proof}
+    Let us take a set $A\subset X$ and assume it is such that it can be written as $A=X\cap U$, where $U\subset\bbR$. Now let us look at $X\setminus A$. It can be written as $X\setminus (X\cap U)$, and by D'Morgans laws, this is equal to $X\setminus X\cup X\setminus U$, which is equal to $X\setminus U$. We can write this in the form $X\cap (\bbR\setminus A)$, so $X\setminus A=X\cap (\bbR\setminus A)$.
+
+    Now, if $U$ is open, then $A$ is open in $X$, and $X\setminus A$ is closed in $X$ as it is the intersection of the complement of $U$. Similarly, if $X\setminus A$ is closed in $X$, then it is the intersection with the complement of $U$ and $X$, so $U$ is open and therefore $A$ is open.
+\end{proof}
+\end{exercise}
+
+\begin{exercise}
+\renewcommand{\theenumi}{\alph{enumi}}
+\begin{enumerate}
+\item[a)] Let $[a,b]\subset \bbR$. Give an example of a set $A\subset [a,b]$ such that $A$ is open in $[a,b]$ but not in $\bbR$.
+\begin{proof}
+    Let $A=[a,b]$, and $A=[a,b]\cap \bbR$ and $\bbR$ is open, so $A$ is open in $[a,b]$. However, $[a,b]$ is closed in $\bbR$ as shown in exercise 8.1. 
+\end{proof}
+\item[b)] Give an example of sets $A\subset X\subset \bbR$ such that $A$ is closed in $X$ but not in $\bbR$. 
+\begin{proof}
+    Let $a,b,c,d\in \bbR$ such that $a<b<c<d$. Let $X=(b,c)$, and $A=[a,d]\cap X$, which is equal $A=(b,c)$. This is a region, so it is open in $\bbR$, but it is closed in $A$ as it is the intersection with a closed set. 
+\end{proof}
+\end{enumerate}
+\end{exercise}
+
+
+
+Now that we have defined the subspace topology, Definition 4.22 tells us that a set $X\subset \bbR$ is {\em connected} 
+if it cannot be written as the union $X = A \cup B$ of disjoint, non-empty sets $A$ and $B$ that are open in $X$.
+
+\begin{theorem}
+Let $X\subset \bbR$ be nonempty. Then $X$ is connected if, and only if, $X$ is an interval.
+\begin{proof}
+    We know the property of an interval is for any $x,y\in I$ such that $x<y$, then $[x,y]\subset I$. 
+
+    First we will prove that if $I$ is connected, then it is an interval. We will do this by contrapositive, assume $I$ is not an interval and prove it is disconnected. If $I$ is not an interval, there exists some $x,y\in I$ such that $[x,y]\not\subset I$. So there is a $p\in [x,y]$ such that $p\notin I$. 
+
+    Let us take the 2 sets, $A=\{x\in \bbR \mid x>p\}$ and $B=\{x\in \bbR \mid x<p\}$. Therefore the 2 subsets of $I$ which are $A'=A\cap I$ and $B'=B\cap I$ are open in $I$ and disjoint. We can write these sets as $A'=\{x\in I \mid x>p\}$ and $B'=\{x\in I \mid x<p\}$. These are non empty as from earlier the $x,y\in I$ are such that $x<p<y$. And by trichotomy, if $i\in I$ we have 3 cases:\begin{enumerate}
+        \item $i=p$\\ This case does not apply as $p\notin I$.
+        \item $i<p$\\ In this case $i\in B'$.
+        \item $i>p$\\ In this case $i\in A'$.
+    \end{enumerate}
+    Therefore, $I\subset A'\cup B'$, and trivially $A'\cap B'\subset I$, so $A'\cup B'=I$. Both $A'$ and $B'$ are 2 non-empty, disjoint, and open sets in $I$ so $I$ is disconnected. Therefore, by contrapositive, if $I$ is connected then it is an interval.
+
+    Now let us prove the other direction of the bi-conditional: if $I$ is an interval, it is connected. We can do this again by contrapositive and assume $I$ is disconnected, and show it is not an interval. 
+
+    If $I$ is disconnected, there exists some $A,B\subset I$ such that both are non-empty, disjoint and open in $I$. Now we want to show that there is some $x,y\in I$ such that $x<y$ and $[x,y]\not\subset I$. Let us take an $x\in A$ and $y\in B$, and without a loss of generality, assume $x<y$. For $A, B$ to be open in $I$, there are some open sets $U, U'$ such that $A=I\cap U$ and $B=I\cap U'$. Therefore the sets $A'=U\cap (x,y)$ and $B'=U'\cap (x,y)$ should be open in $\bbR$ by the hypothesis. We will assume towards contradiction $[x,y]\subset I$.
+
+    To show this contradiction, let us look at $A'$. It is bounded by $y$, so it must have a supremum, which we will call $s$. As $s\in (x,y)$, for $[x,y]\subset I$ to be true , it must be that $s\in I$. If $s\in I$, $s\in A$ or $s\in B$. Let us take the 3 cases and show there is a contradiction.
+
+    Note before the cases begin: $(x,y)\subset I$ by the assumption towards contradiction so $A'=U\cap (x,y)=U\cap (x,y)\cap I=A\cap (x,y)$, and similarly with $B'=B\cap (x,y)$.
+    \begin{enumerate}
+        \item $s\in B$ and $s\in A$\\
+        This means $A$ and $B$ are disjoint.
+        \item $s\in A$\\
+        This implies that $s\in A'$ from the note above, and now we must prove $A'$ is not open. We will do this by showing that there is no $i,j\in \bbR$ such that $s\in (i,j)\subset A'$. Let us take any $j$ such that $j\in \bbR$ and $j>s$. Let $x'\in (s,j)$. If $x'\in A'$, then $s$ is not the supremum, so this is a contradiction. Therefore $x'\notin A'$, which contradicts the case hypothesis.
+        \item $s\in B$\\
+        This implies that $s\in B'$ from the note above, and now we must prove $B'$ is not open. We will do this by showing that there is no $i,j\in \bbR$ such that $s\in (i,j)\subset B'$. Let us take any $i$ such that $i\in \bbR$ and $i<s$. Let $x'\in (i,s)$. If $x'\notin B'$, the case hypothesis is contradicted. If $x'\in B'$, and there is not any $y'\in (x',s)$ such that $y'\in A'$ and therefore $y'\notin B'$, then $x'$ is the new supremum as it an upperbound for $A'$ less than the supremum, which is a contradiction.
+    \end{enumerate}
+    That means that $s\notin I$, or(exclusive) $I$ is not disconnected, so if $I$ is connected then $I$ is an interval by contrapositive.
+\end{proof}
+\end{theorem}
+
+
+Finally, we briefly explore functions on intervals. 
+
+\begin{definition}
+Let $I$ be an interval and let $f:I\to\bbR.$ 
+\begin{enumerate}
+\item[a)] We say that $f$ is {\em increasing} on $I$ if, whenever $x,y\in I,$ with $x<y,$ $f(x)\leq f(y).$
+\item[b)] We say that $f$ is {\em decreasing} on $I$  if, whenever $x,y\in I,$ with $x<y,$ $f(x)\geq f(y).$
+\item[c)] We say that $f$ is {\em strictly increasing} on $I$ if, whenever $x,y\in I,$ with $x<y,$ $f(x)< f(y).$
+\item[d)] We say that $f$ is {\em strictly decreasing} on $I$  if, whenever $x,y\in I,$ with $x<y,$ $f(x)> f(y).$
+\end{enumerate}
+\end{definition}
+
+
+
+
+Note that ``strictly increasing'' means the same thing as ``order preserving.''
+
+\begin{lemma} If $f$ is strictly increasing or strictly decreasing on an interval $I$ then $f$ is injective on $I.$
+\end{lemma}
+\begin{proof}
+    Let $f:I\rightarrow \bbR$ be a strictly increasing function. Let us take some $a,b\in I$ such that $a\neq b$, and without a loss of generality assume $a<b$. Therefore, $f(a)<f(b)$ and therefore $f(a)\neq f(b)$.
+
+    Let $g:I\rightarrow \bbR$ be a strictly decreasing function. Let us take some $a,b\in I$ such that $a\neq b$, and without a loss of generality assume $a<b$. Therefore, $g(a)>g(b)$ and therefore $g(a)\neq g(b)$.
+\end{proof}
+
+
+\bigskip
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+\begin{enumerate}
+
+\item Let $X\subset \bbR.$ Prove that $X$ is both open and closed in $X.$
+
+\item 
+\begin{enumerate}
+\item Let $X\subset \bbR$ be a closed set. Show that $A\subset X$ is closed in $X$ if and only if $A$ is closed in $\bbR.$ 
+\item Let $X\subset \bbR$ be an open set. Show that $A\subset X$ is open in $X$ if and only if $A$ is open in $\bbR.$
+\end{enumerate}
+
+\item
+Suppose that $A, B\subset \bbR$ are connected.
+\begin{enumerate}
+	\item Show that $A\cap B$ is connected.
+    \begin{proof}
+        If $A$ and $B$ are connected, then they are both intervals. We want to show $A\cap B$ is an interval as well. Let $x,y\in A\cap B$, so $x,y\in A$ and $x,y\in B$. Therefore $[x,y]\subset A$ and $[x,y]\subset B$, so $[x,y]\subset A\cap B$.
+    \end{proof}
+	\item Give a non-trivial\footnote{I.e.~you may not use the condition $A = B$ or the condition that either $A$ or $B$ is empty.} condition on $A$ and $B$ so that $A\cup B$ is connected.
+    \begin{proof}
+        The condition is $A\cap B\neq \emptyset$. Let us show $A\cup B$ is an interval. Let $x,y\in A\cup B$ such that $x<y$, and we will show that $[x,y]\subset A\cup B$. The cases where $x,y\in A$ or $x,y\in B$ are trivial, so let us look at the case where $x\in A$ and $y\in B$(without a loss of generality, $x<y$).
+
+        The condition is there exists some $a\in A\cap B$. There are 3 cases for this $a$:\begin{enumerate}
+            \item $a<x<y$:\\
+            This means $[x,y]\subset[a,y]\subset B$ as $a$ is a member of $A$ and $B$.
+            \item $x<a<y$:\\
+            This means $[x,a]\subset A$ and $[a,y]\subset B$ as $a$ is a member of $A$ and $B$, so $[x,a]\cup [a,y]\subset A\cup B$. Trivially, $[x,a]\cup [a,y]=[x,y]$, so $[x,y]\subset A\cup B$.
+            \item $x<y<a$:\\
+            This means $[x,y]\subset[x,a]\subset A$ as $a$ is a member of $A$ and $B$.
+        \end{enumerate}
+        Therefore in each case $[x,y]\subset B$
+    \end{proof}
+\end{enumerate}
+
+
+\end{enumerate}
+
+\end{document}
+
+
+
+
+
+

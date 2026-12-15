@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+%\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+%\usepackage{stmaryrd}
+%\usepackage[all]{xy}
+\usepackage[mathcal]{eucal} % changes meaning of \mathcal
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+
+%----------Commands----------
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+
+%% blackboard bold math capitals
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\O}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\bridge}{bridge}
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+\numberwithin{equation}{subsection}
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+
+\head{MATH 162, Winter 2026\\
+SCRIPT 11: Limits and Continuity}
+
+%%---  sheet number for theorem counter
+\setcounter{section}{11}
+\setcounter{theorem}{0}
+
+Throughout this sheet, we let $f, g\colon A \to \bbR$
+be real-valued functions with domain $A \subset \bbR$, unless otherwise specified.
+
+\begin{definition}
+	Let $a \in LP(A) \subset \bbR$. A \emph{limit} of $f$ at $a$ is a number $L \in \bbR$ satisfying the following condition: for every $\epsilon > 0$, there exists a $\delta > 0$ such that
+	\begin{center}
+		if $x \in A$ and $0 < \abs{x - a} < \delta$, \quad then $\abs{f(x) - L} < \epsilon$.
+	\end{center}
+{\em (See Additional Exercise 2 for one-sided limits.)}
+\end{definition}
+
+\begin{lemma}
+	Limits are unique: if $L$ and $L'$ are both limits of $f$ at a point $a$, then $L = L'$. 
+    \begin{proof}
+        Let $L,L'$ both be limits of $f$ at point $a$. Assume towards contradiction that $L\neq L'$, and without loss of generality assume $L>L'$. Now fix $\epsilon = \frac{L-L'}{2}$, and therefore there exists some $\delta$ and $\delta'$ for $L$ and $L'$ respectively. Take some $x\in X$ such that $0<|x-a|<\min(\delta,\delta')$ which means $|f(x)-L|<\epsilon$ and $|f(x)-L'|<\epsilon$. Now consider $L-L'=|L-L'|$, which is less than or equal to $|L-f(x)|+|f(x)-L'|=|f(x)-L|+|f(x)-L'|$. Therefore $$L-L'\leq |f(x)-L|+|f(x)-L'|<2\epsilon.$$ This would mean $L-L'<L-L'$, which is a contradiction.
+    \end{proof}
+\end{lemma}
+
+\begin{definition}
+	If $L$ is the limit of $f$ at $a$, we write
+	\[
+		\lim_{x \to a} f(x) = L.
+	\]
+\end{definition} 
+
+\newcommand{\lims}[2]{\lim\limits_{#1 \to #2}}
+
+\begin{exercise} 
+	Give an example of a set $A \subset \bbR$, a function $f\colon A \to \bbR$, and a point $a \in LP(A)$ such that $\lim\limits_{x \to a} f(x)$ does not exist.
+    \begin{proof}
+        Let $A=\{\frac{1}{n}\in\bbR\mid n\in\bbN\}$, and $f(x)=\frac{1}{x}$. $0\in LP(A)$, so we will assume towards contradiction there exists an $\lims{x}{0}=L$. Let us set $\epsilon=|m-L|$ for some $m\in\bbN$. Now we can consider $|f(x)-L|<\epsilon$. As a part of our contradiction, some $\delta$ exists, such that $0<|x-0|<\delta$. We know from the definition of $A$ $x$ can only be positive, so the inequality becomes $0<x<\delta$. Now let $B=\{x\in A\mid 0<x<\delta\}$. Let consider the cases for some $\frac{1}{b}\in B$, for $b\in \bbN$.\begin{enumerate}
+            \item $\frac{1}{b}\geq\frac{1}{m}$:\\
+                This means $\delta>\frac{1}{b}\geq\frac{1}{m}$, so $\frac{1}{m}\in B$. From the definition, $f(\frac{1}{m})=m$, so $|f(x)-L|=|m-L|$, which is not less than epsilon.
+            \item $\frac{1}{b}<\frac{1}{m}$:\\
+                We know $f(\frac{1}{b})=b$, so $|f(x)-L|=|b-L|$, and from the case assumption $m<b$, which means that $|b-L|\not <\epsilon$.
+        \end{enumerate}
+    \end{proof}
+\end{exercise}
+
+We now deduce a more concrete characterization of continuity at a point (Definition~9.9).
+\newcommand{\inv}[1]{#1^{-1}}
+\begin{theorem}
+	Let $x\in A$. Then the following are equivalent:
+	\begin{enumerate}[(i)]
+		\item $f$ is continuous at $x$.
+		\item For every $\epsilon > 0$, there exists $\delta > 0$ such that 
+		\begin{center}
+			if $y \in A$ and $\abs{y - x} < \delta$,\qquad then $\abs{f(y) - f(x)} < \epsilon$.
+		\end{center}
+		\item Either $x \notin LP(A)$ or $\displaystyle \lim_{y \to x} f(y) = f(x)$.
+	\end{enumerate}
+    \begin{proof}
+        We will do this by first proving i is equivalent to ii. Let us show this bi conditional by first showing (i) implies (ii). Let us show for some $\epsilon\in\bbR$ such that $\epsilon>0$ there exists a $\delta$ such that it meets the definition. Consider $R=(f(x)-\epsilon, f(x)+\epsilon)$, so $f(x)\in R$ and therefore the pre-image is such that there is an open set $S\subset \bbR$ such that $x\in S$ and $S\cap A\subset f^{-1}(U)$, so there exists a region $R'$ such that $x\in R'\subset S$, and therefore there exists a $\delta>0$ such that $x\in (x-\delta,x+\delta)\subset R'$. 
+
+        From previous lemmas, we know that if $y\in (x-\delta,x+\delta)$ then $|y-x|<\delta$. We want to show if $y\in A$, then $|f(y)-f(x)|<\epsilon$. We know $y\in R'\subset S$, so if $y\in A$ then $y\in A\cap S$, so $y\in \inv{f}(R)$, and therefore $f(y)\in R$. Similar to above, if $f(y)\in (f(x)-\epsilon, f(x)+\epsilon)$, then $|f(y)-f(x)|<\epsilon$. 
+
+        Now we will show the other direction of the bi conditional, (ii) implying (i). We will assume the second statemeent, and show $f$ is continuous at $x$. Let $R=(a,b)$ be a region such that $f(x)\in (a,b)$. We can say $(a,b)=(f(x)-\epsilon', f(x)+\epsilon)$, where $\epsilon'=f(x)-a$ and $\epsilon=b-f(x)$, and both are positive. Let $e=\min(\epsilon, \epsilon')$, and since $e>0$ there exists a $\delta$ which meets the requirement of statement (ii). Consider the region $R'=(x-\delta, x+\delta)$. We want to show $R'\cap A\subset \inv{f}(R)$ and it suffices to show if $y\in R'\cap A$, then $f(y)\in R$. As $|f(y)-f(x)|<b$ by the statement, $f(y)\in (f(x)-b,f(x)+b)$. We want to show this region is a subset of $R$, which is trivially true as $f(x)-\epsilon'\leq f(x)-e$ and $f(x)+e\leq f(x)+\epsilon$.
+
+        Next we will show that (ii) is equivalent to (iii), and to prove (ii) implies (iii), we will assume statement (ii) for $x$. There are 2 mutually exclusive cases for $x$ by how a set is defined: either $x\in LP(A)$ or $x\notin LP(A)$. We want to show that $x\in LP(A)$ implies $\lims{y}{x}f(y)=f(x)$, but this is given by statement (ii) as if we take $L=f(x)$, then it meets the definition in 11.1.
+
+        Now we want to show (iii) implies (ii), so we will assume (iii). There are 2 cases of (iii), so we will prove them individually.\begin{enumerate}
+            \item $x\notin LP(A)$\\
+            If $x\notin LP(A)$, then there exists a region $R$ such that $x\in R$ and there is no $y\in A$, $y\neq x$ such that $y\in R$. There exists a $\delta$ such that $(x-\delta,x+\delta)\subset R$, so let us fix this as our $\delta$, and prove it works for all $\epsilon$. The only $y\in A$ such that $|y-x|<\delta$ is $y=x$. That means $|f(y)-f(x)|=0$, which is less than $\epsilon$ as it must be positive.
+            \item $x\in LP(A)$ and $\lims{y}{x}f(y)=f(x)$\\
+            By the definition of a limit, we know that for every $\epsilon>0$, there exists a $\delta$ such that: \begin{center}
+			if $y \in A$ and $0<\abs{y - x} < \delta$, then $\abs{f(y) - f(x)} < \epsilon$.
+		\end{center}
+        This statement is almost exactly the same as (ii), so we just need to show that it also applies for $|y-x|=0$(we do not need to consider $|y-x|<0$ as this is the absolute). If $|y-x|=0$, then $y=x$, so $|f(y)-f(x)|=0$, which is less than epsilon. This proves statement (ii).
+        \end{enumerate}
+    \end{proof}
+\end{theorem}
+
+\begin{exercise}
+	\begin{enumerate}[(a)]
+		\item Let $a, b\in \bbR$ and let $f\colon \bbR \to \bbR$ be given by $f(x) = ax + b$. Show that $f$ is continuous at every $x \in \bbR$.
+        \begin{proof}
+            We can use the previous lemma to do this, and prove statement (ii) for every $x\in \bbR$. 
+            
+            Consider an $\epsilon\in \bbR$ such that $\epsilon>0$. Let $a'=|a|$ and consider a $\delta=\frac{\epsilon}{a'}$, and $y\in\bbR$ such that $|y-x|<\delta$. We can simplify $|f(y)-f(x)|=|ay-ax|=|a|\cdot |y-x|=a'\cdot |y-x|$. Now if this $|y-x|<\frac{\epsilon}{a'}$, which means $a'\cdot |y-x|<\epsilon$. This proves that there exists a $\delta$ for every $\epsilon>0$ such that $|f(y)-f(x)|<\epsilon$.
+        \end{proof}
+		\item Let $f\colon \bbR \to \bbR$ be given by $f(x) = 
+		\begin{cases}
+			1 & \text{if } x \neq 0 \\
+			0 & \text{if }x = 0.
+		\end{cases}$ \hspace{10pt}
+		Show that $f$ is not continuous at $0$.
+        \begin{proof}
+            To do this, we will show statement (ii) is false at $0$. Consider an $\epsilon=0.5$, and assume towards contradiction there exists a $\delta$ such that if $|y-0|<\delta$ then $|f(y)-f(0)|<\epsilon$. If $|y|<\delta$, then we know there $y\in (-\delta, \delta)$ such that $y\neq 0$ since there exists a $y\in(0,\delta)$. $f(y)=1$, so $|f(y)-f(0)|=1\not <\epsilon$. 
+        \end{proof}
+	\end{enumerate}
+\end{exercise} 
+
+\begin{exercise}
+	Show that the absolute value function $f\colon \bbR \to \bbR$, $f(x) = \abs{x}$ is continuous.
+    \begin{proof}
+        We will again show statement (ii). Let $x\in \bbR$, and $\epsilon\in \bbR$ such that $\epsilon>0$. We can consider a $\delta=\epsilon$, and $y\in\bbR$ such that $|y-x|<\delta$. By the definition, $|f(y)-f(x)|=||y|-|x||$, and by lemma 8.9c, $||y|-|x||\leq |y-x|<\delta$, so $|f(y)-f(x)|<\epsilon$. 
+    \end{proof}
+\end{exercise}
+
+Given real-valued functions $f$ and $g$, we define new functions $f + g$, $fg$ and $\frac{1}{f}$ by
+\begin{itemize}
+	\item $(f + g)(x) = f(x) + g(x)$;
+	\item $(f g)(x) = f(x) \cdot g(x)$; and
+	\item $\frac{1}{f}(x) = \frac{1}{f(x)}$, provided that $f(x) \neq 0$.
+\end{itemize}
+We wish to understand the limits of $f + g$, $fg$ and $\frac{1}{f}$ in terms of the limits of $f$ and $g$. 
+
+
+\begin{lemma} \label{lemma10.7}
+ If $\displaystyle \lim_{x\to a} f(x)=L>0$ then there exists a $\delta>0$ such that $f(x)>\frac{L}{2}$ for all
+$x\in A \cap [(a-\delta,a+\delta)\setminus\{a\}].$  The analogous statement is true if $\displaystyle \lim_{x\to a} f(x)=L< 0$. 
+\begin{proof}
+    As $L>0$, we can consider an $\epsilon=\frac{L}{2}$. For this, we know there exists a $\delta\in\bbR^+$ such that if $x\in A$ such that $0<|x-a|<\delta$, then $|f(x)-L|<\frac{L}{2}$. 
+    
+    First we will show that if $x\in A\cap [(a-\delta,a+\delta)\setminus\{a\}]$, then $x\in A$ such that $0<|x-a|<\delta$. Next we will show that $|f(x)-L|<\frac{L}{2}$ implies $f(x)>\frac{L}{2}$.
+
+    To prove the first part, let suppose $x\in  A\cap [(a-\delta,a+\delta)\setminus\{a\}]$. This means $x\in A$, $x\in (a-\delta,a+\delta)$, and $x\neq a$. The first part of what we need to prove is directly shown by this, so we want to show $0<|x-a|<\delta$. We have proven if $x\in (a-\delta,a+\delta)$ then $|x-a|<\delta$, and by the definition of the absolute $0\leq |x-a|<\delta$. If $|x-a|=0$, then $x-a=0$, so $x=a$ which is a contradiction. Thus $0< |x-a|<\delta$.
+
+    Now we will show $|f(x)-L|<\frac{L}{2}$ implies $f(x)>\frac{L}{2}$. To do this we will consider 2 cases.\begin{enumerate}
+        \item $|f(x)-L|=f(x)-L$\\
+        For this case, $f(x)-L\geq 0$ must be true, so $f(x)\geq L$. As $L>0$, $L>\frac{L}{2}$, so $f(x)>\frac{L}{2}$.
+        \item $|f(x)-L|=L-f(x)$\\
+        In this case, $L-f(x)<\frac{L}{2}$, which implies $L-\frac{L}{2}<f(x)$, so $f(x)>\frac{L}{2}$.
+    \end{enumerate}
+
+    The analogous statement to be proved is if $\lims{x}{a}f(x)=L<0$, then there exists a $\delta>0$ such that $f(x)<\frac{L}{2}$ for an $x$ meeting the same condition. Consider an $\epsilon=-\frac{L}{2}$, for which an appropriate $\delta$ exists. The first part of the proof of the original statement shows that $x$ meeting the condition in the statement meets the condition given by the definition of a limit.
+
+    We will show $|f(x)-L|<-\frac{L}{2}$ implies $f(x)<\frac{L}{2}$. To do this we will again consider 2 cases.\begin{enumerate}
+        \item $|f(x)-L|=f(x)-L$\\
+        In this case, $f(x)-L<-\frac{L}{2}$, which implies $L-\frac{L}{2}>f(x)$, so $f(x)<\frac{L}{2}$.
+        \item $|f(x)-L|=L-f(x)$\\
+        For this case, $f(x)-L< 0$ must be true, so $f(x)< L$. As $L<0$, $L<\frac{L}{2}$, so $f(x)<\frac{L}{2}$.
+    \end{enumerate}
+\end{proof}
+\end{lemma}
+
+
+
+\begin{theorem}
+	Suppose that $\lim\limits_{x \to a} f(x) = L$ and $\lim\limits_{x \to a} g(x) = M$. Then,
+	\begin{enumerate}[(a)]
+		\item $\displaystyle\lim_{x \to a} (f + g)(x) = L + M$.
+        \begin{proof}
+            Let us take an $\epsilon>0$, and consider the $\delta$ and $\delta'$ appropriate for $\frac{\epsilon}{2}$ such that by the limit definition, $|f(x)-L|<0.5\epsilon$ and $|g(x)-M|<0.5\epsilon$. Take $0<|x-a|<\min(\delta,\delta')$, so both these conditions are met, and set $\delta_\epsilon=\min(\delta,\delta')$. Now, $|f(x)-L|+|g(x)-M|<\epsilon$, and by the triangle inequality, $|f(x)-L+g(x)-M|\leq |f(x)-L|+|g(x)-M|$, so $|(f+g)(x)-(L+M)|<\epsilon$.
+        \end{proof}
+		\item $\displaystyle\lim_{x \to y} (f g)(x) = L \cdot M$.
+        \begin{proof}
+            Note: Instead of taking the limit to $a$, I took it to $y$ since I used $a$ and $b$ as variables by mistake.
+        
+            To do this proof, let us first take an $\epsilon>0$. Let us fix an $a\in(0,\frac{\epsilon}{|L|})$, and a $b=\frac{\epsilon-a|L|}{a+|M|}$. We know that $|a|$ is positive, and we will show $|b|$ is positive. This can be done from the following series of implications by the fact that $a<\frac{\epsilon}{|L|}$:\begin{align*}
+                &a\cdot|L|<\epsilon\\\implies&
+                \epsilon-a\cdot|L|<0\\\implies&
+                \frac{\epsilon-a\cdot|L|}{a+|M|}<0.           
+            \end{align*}
+            The last step is only possible as $a>0$ and $|M|>0$, so $a+|M|>0$.
+
+            Now we know that there exists a $\delta$ such that for $0<|x-y|<\delta$, $|f(x)-L|<b$ and a $\delta'$ such that for $0<|x-y|<\delta'$, $|g(x)-M|<a$. Now take $0<|x-y|<\min(\delta,\delta')$ and set the $\delta_\epsilon=\min(\delta,\delta')$, so now it meets both conditions. For simplicity of writing, we will take $F=f(x)$ and $G=g(x)$. Now consider the following series of computations and implications, based on the triangle inequality.\begin{align*}
+                |FG-LM|&=0.5[|FG-LM|+|FG-LM|]\\&
+                \leq0.5[|FG-GL|+|GL-LM|+|FG-FM|+|FM-LM|]\\&
+                =0.5[|G||F-L|+|L||G-M|+|F||G-M|+|M||F-L|]\\&
+                =0.5[(|G|+|M|)|F-L|+(|F|+|L|)|G-M|]\\&
+                \leq 0.5[(|G-M|+2|M|)|F-L|+(|F-L|+2|L|)|G-M|]\\&
+                <0.5[(a+2|M|)b+(b+2|L|)a]\\&
+                =0.5[ab+2b|M|+ab+2a|L|]\\&
+                =ab+b|M|+a|L|\\&
+                =b(a+|M|)+a|L|\quad\text{Plug in value of b}\\&
+                =\epsilon-a|L|+a|L|\\&
+                =\epsilon.
+            \end{align*}
+            Therefore $|f(x)g(x)-LM|<\epsilon$, and $L\cdot M$ is a limit of $fg(x)$.
+        \end{proof}
+		\item Suppose that $\lim\limits_{x \to a} \, f(x) = L \neq 0$. Then $\lim\limits_{x \to a} \frac{1}{f}(x) = \frac{1}{L}$.
+        \begin{proof}
+            Let $\epsilon\in\bbR$ such that $\epsilon>0$, and show $|\frac{1}{f}-\frac{1}{L}|<\epsilon$. Firstly, we can compute that $$|\frac{1}{f}-\frac{1}{L}|=|\frac{L-f}{fL}|=\frac{|f-L|}{|f||L|}.$$ Now let $a=\frac{\epsilon|L|^2}{2}$, and since $|L|$ is positive and not equal to $0$, $a>0$. That means there exists a $\delta$ such that $|f(x)-L|<a$, and a $\delta'$ such that $|f|>\frac{|L|}{2}$ from the lemma 11.8(the analogous statement shows the case where $L$ and $f(x)$ are less than $0$). We can select the $\delta_\epsilon=\min(\delta,\delta')$ so $f(x)$ meets both conditions. 
+
+            Now as $|f|>\frac{|L|}{2}$, $\frac{1}{|f|}<\frac{2}{|L|}$, and therefore $\frac{1}{|f||L|}>\frac{2}{|L|^2}$. And as $|f-L|<\frac{\epsilon|L|^2}{2}$, we can multiply both the inequalities to get the result $\frac{|L-f|}{|f||L|}<\epsilon$. Therefore, for an arbitrary $\epsilon>0$, we can construct a $\delta$ such that if $0<|x-a|<\delta$, then $|\frac{1}{f(x)}-\frac{1}{L}|<\epsilon$, so $\frac{1}{L}$ is the limit of $\frac{1}{f}$ at $a$.
+        \end{proof}
+	\end{enumerate}
+\end{theorem}
+
+\begin{corollary}
+	If $f$ and $g$ are continuous at $a$, then $f + g$ and $fg$ are continuous at $a$. Also, $\frac{1}{f}$ and $\frac{g}{f}$ are continuous at $a$, provided that $f(a) \neq 0$.
+    \begin{proof}
+        We will show this by proving that statement (iii) is true, which is that exactly one of $a\notin LP(A)$ or $\lims{x}{a}f(x)=f(a)$.
+
+        First we will show $f+g$. At $a\in LP(A)$, the limit of $f+g$ is $f(a)+g(a)$ by the previous theorem and the fact that $f$ and $g$ are continuous at $a$. By the definition, $(f+g)(a)=f(a)+g(a)$, so $\lims{x}{a}(f+g)(x)=(f+g)(a)$.
+
+        Now we will show $fg$. At $a\in LP(A)$, the limit of $fg$ is $f(a)g(a)$ by the previous theorem and the fact that $f$ and $g$ are continuous at $a$. By the definition, $fg(a)=f(a)g(a)$, so $\lims{x}{a}(fg)(x)=(fg)(a)$.
+
+        Next we will show $\frac{1}{f}$ is continuous at $a$ for $f(a)\neq 0$. At $a\in LP(A)$, the limit of $\frac{1}{f}$ is $\frac{1}{f(a)}$ by the previous theorem, $f(a)\neq 0$, and the fact that $f$ is continuous at $a$. By the definition, $\frac{1}{f}(a)=\frac{1}{f(a)}$, so $\lims{x}{a}\frac{1}{f}(x)=\frac{1}{f}(a)$.
+
+        We can now combine the previous 2 results within this lemma for $\frac{1}{f}$ and $g$ and by them, $\frac{g}{f}$ is continuous at $a$ for $f(a)\neq 0$.
+    \end{proof}
+\end{corollary}
+
+\begin{definition}
+	A \emph{polynomial in one variable with real coefficients} is a function $f$ of the form 
+	\[
+		f(x) = a_n x^n+a_{n-1}x^{n-1}+\cdots+a_1 x+a_0
+	\]
+	for some $n \in \bbN \cup \{0\}$, where $a_i \in \bbR$ for $0\leq i\leq n$. A \emph{rational function in one variable with real coefficients} is a function of the form $h(x) = \frac{f(x)}{g(x)}$ where $f$ and $g$ are polynomials in one variable with real coefficients.
+\end{definition}
+
+\begin{corollary}
+	Polynomials in one variable with real coefficients are continuous. A rational function in one variable with real coefficients $h(x) = \frac{f(x)}{g(x)}$ is continuous at all $a \in \bbR$ where $g(a) \neq 0$.
+    \begin{proof}
+        Let us take a function $f(x)=rx$ for some $r\in\bbR$, and show this continuous at all points $a\in A$. If we do that, then the previous lemma applies and we can multiply $f(x)$ with itself $n$ times to get a function with $x^n$ which is continuous. The polynomial is just a sum of $f(x)$ raised to different powers, which would all be continuous so the polynomial is also continuous. Then the rational $h(x)$ is also continuous, as it is one continuous function dividing another with a denominator that is non 0.
+
+        The way we will prove that $f(x)$ is continuous at all $a\in A$ is to use statement (iii). Let $a\in A$, and take some $\epsilon\in \bbR$ such that $\epsilon>0$. We want to show there exists some $\delta$ such that if $0<|x-a|<\delta$ then $|f(x)-f(a)|<\epsilon$. Consider $\delta=\frac{\epsilon}{|r|}$. If $|x-a|<\frac{\epsilon}{|r|}$, then $|r||x-a|<\epsilon$, so $|rx-ra|<\epsilon$, and therefore $|f(x)-f(a)|<\epsilon$.
+    \end{proof}
+\end{corollary} 
+
+Now we want to look at limits of the composition of functions. We assume here (for \ref{comp1} - \ref{comp3}) that  $a\in A,$ $g\colon A\to \bbR$ and $f\colon I\to \bbR$, where $I$ is an open interval containing $\overline{g(A)}.$  
+It is not quite true in general that if
+$\lim\limits_{x\to a} g(x) = M$ and $\lim\limits_{y\to M} f(y) = L$,
+then $\lim\limits_{x\to a} f(g(x)) = L$, but it is true in some cases. 
+\begin{theorem} \label{comp1}
+	If $\lim\limits_{x\to a} g(x) = M$ and $f$ is continuous at $M$, then
+	$\lim\limits_{x\to a} f(g(x)) = f(M)$. 
+    \begin{proof}
+        Let $\epsilon > 0$. We want to show there exists a $\delta > 0$ such that if $x \in A$ and $0 < |x-a| < \delta$, then $|f(g(x))-f(M)| < \epsilon$. 
+        
+        Since $f$ is continuous at $M$, we know by statement (ii) of Theorem 11.5 that for our $\epsilon > 0$, there exists a $\delta' > 0$ such that if $y \in I$ and $|y-M| < \delta'$, then $|f(y)-f(M)| < \epsilon$. 
+
+        Now, because $\lim_{x \to a} g(x) = M$ and $\delta' > 0$, there exists a $\delta > 0$ such that if $x \in A$ and $0 < |x-a| < \delta$, then $|g(x)-M| < \delta'$. 
+        
+        Let $x \in A$ such that $0 < |x-a| < \delta$. By the definition of $g$, we know $g(x) \in g(A) \subset I$. Let $y = g(x)$. Since $y \in I$ and $|y-M| = |g(x)-M| < \delta'$, it follows from our continuity condition for $f$ that:
+        \[
+        |f(g(x)) - f(M)| < \epsilon.
+        \]
+        Therefore, $\lim_{x\to a} f(g(x)) = f(M)$.
+    \end{proof}
+\end{theorem}
+
+\begin{remark} \label{comp2}
+	This theorem can also be rewritten as
+	\[
+		\lim\limits_{x\to a} f(g(x)) = f\left(\lim\limits_{x\to a} g(x)\right),
+	\]
+	which can be remembered as ``limits pass through continuous functions.''
+\end{remark}
+
+\begin{corollary}\label{comp3}
+	If $g$ is continuous at $a$ and $f$ is continuous at $g(a)$, then $f\circ g$ is continuous at $a$.
+    \begin{proof}
+        To prove $(f\circ g)(x)=f(g(x))$ is continuous, we will show if $a\in LP(A)$, then $\lims{x}{a}(f(g(x))=f(g(a))$. As $g$ is continuous at $a$, $\lims{x}{a}g(x)=g(a)$. Now since $f$ is continuous at $g(a)$, we can use the previous theorem for the result that $\lims{x}{a}(f(g(x))=f(\lims{x}{a}g(x))=f(g(a))$.
+    \end{proof}
+\end{corollary}
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+\begin{enumerate}
+
+\item Find the following limits, stating clearly which results you are using.
+\begin{enumerate}
+\item[a)] $\displaystyle \lim_{x\to 2} \frac{x^3-8}{x-2}.$
+\item[b)] $\displaystyle\lim_{h\to 0} \frac{\sqrt{a+h}-\sqrt{a}}{h}.$
+\end{enumerate}
+
+
+
+\item Let $A\subset \bbR$ be an open set, $f\colon A\to\bbR,$ and $a\in A.$ Since $A$ is open there is a region $R\subset A$ containing $a.$ Prove that 
+$$\lim_{x\to a} f(x) = \lim_{x\to a} f|_R (x).$$
+(Note that this should be interpreted as meaning that one limit exists if, and only if, the other limit exists, and if the limits exist, they are equal.) 
+
+
+\item {\em (The Sandwich/Squeeze Theorem)} Let $A\subset \bbR$ be an open set. Let $a\in A.$ Suppose that $f,g,h\colon A\to \bbR$ satisfy
+$$f(x)\leq g(x)\leq h(x),\quad \text{for all } x\in A,$$
+and $\displaystyle \lim_{x\to a}f(x)$ and $\displaystyle \lim_{x\to a} h(x)$ both exist and equal $L.$ Then $\displaystyle \lim_{x\to a} g(x)$ also exists and equals $L.$
+\begin{proof}
+    Let us prove $L$ is the limit of $g(x)$ at $a$. Let us choose an $\epsilon\in\bbR$ such that $\epsilon>0$. For both $f$ and $h$ there exists a $\delta'',\delta'\in \bbR^+$ respectively, and we can set $\delta=\min(\delta'',\delta')$. Now take an $x\in A$ such that $0<|x-a|<\delta$, and we want to show that $|g(x)-L|<\epsilon$. Let us split this into 2 cases.\begin{enumerate}
+        \item $g(x)-L>0$\\
+        By the case hypothesis, $|g(x)-L|=g(x)-L$. Since $h(x)\geq g(x)$, $h(x)-L\geq g(x)-L$, so $h(x)-L>0$, and therefore $|h(x)-L|=h(x)-L$. That means $|g(x)-L|\leq|h(x)-L|<\epsilon$, as $|h(x)-L|<\epsilon$ by the definition of limit.
+        \item $g(x)-L<0$\\
+        By the case hypothesis, $|g(x)-L|=L-g(x)$. Since $f(x)\leq g(x)$, $f(x)-L\leq g(x)-L$, so $f(x)-L<0$ and $L-f(x)\geq L-g(x)$, and therefore $|f(x)-L|=L-f(x)$. That means $|g(x)-L|\leq|h(x)-L|<\epsilon$, as $|f(x)-L|<\epsilon$ by the definition of limit.
+    \end{enumerate}
+\end{proof}
+\item
+Let $f:A\longrightarrow \bbR$ be a real-valued function with domain $A\subset \bbR,$ $A$ an open set. Let $a\in\bbR$ and let 
+$b\in\bbR$ be such that $(a,b)\subset A.$ The {\it right-hand limit} of $f$ at $a$ is a real number $L$ satisfying the following condition: for all $ \epsilon>0,$ there is some $\delta>0$ such that if $x\in A$ and $0<x-a<\delta,$ then $|f(x)-L|<\epsilon.$
+If such an $L$ exists we write this as 
+$$\lim_{x\longrightarrow a^+} f(x)=L.$$
+\begin{enumerate}
+\item[a)] Formulate an analogous definition for the limit from below/left-hand limit of $f$ at $b,$ written $\displaystyle \lim_{x\longrightarrow b^-} f(x).$ 
+\begin{proof}
+    The {\it left-hand limit} of $f$ at $a$ is a real number $L$ satisfying the following condition: for all $ \epsilon>0,$ there is some $\delta<0$ such that if $x\in A$ and $\delta<x-a<0,$ then $|f(x)-L|<\epsilon.$
+\end{proof}
+\item[b)] Let $x_0\in A.$ Prove that $\displaystyle \lim_{x\longrightarrow x_0} f(x)$ exists and equals $L$ if, and only if, $\displaystyle \lim_{x\longrightarrow x_0^+} f(x)$ and
+$\displaystyle \lim_{x\longrightarrow x_0^-}f(x)$ both exist and equal $L.$
+\begin{proof}
+    We will prove the biconditional by showing each direction individually. Let $a\in A$ and first assume that $\lims{x}{a}f(x)$ exists, and we will show $\lims{x}{a^+}f(x)$ and $\lims{x}{a^-}f(x)$ exist. Take some $\epsilon>0$, and we know a delta exists such that $0<|x-a|<\delta$ such that $|f(x)-L|<\epsilon$. This $|x-a|$ splits into 2 cases, $x-a<0$ and $x-a>0$. If $x-a>0$, then the inequality becomes $0<x-a<\delta$ and if $x-a<0$, then $0<a-x<\delta$, so $-\delta<x-a<0$. Therefore for this arbitrary $\epsilon$ we can take $\delta$ for the right hand limit and $\delta'$ for the left hand limit. 
+
+    Now assume the other statement: a right hand and a left hand limit exist and both equal $L$. Take some $\epsilon>0$, and there exists a $\delta'$ and $\delta''$ for the right and left respectively, and take $\delta=\min(\delta', |\delta''|)$. From the definitions of the right hand and left hand limit, $\delta'<x-a<0<x-a<\delta''$, and from its construction, $-\delta<x-a<0<x-a<\delta$, and this implies $0<|x-a|<\delta$ would mean $|f(x)-L|<\epsilon$.
+\end{proof}
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item Show that $f(x)=\sqrt{x}$ is continuous at $x=1.$
+\begin{proof}
+    We want to show that $\lims{x}{1}f(x)=\sqrt{1}=1$. Let us take an $\epsilon>0$, and we want to show there exists a $\delta$ such that $|f(x)-1|<\epsilon$. Let $\delta=\epsilon$ From the definition, $$|f(x)-1|=|\sqrt{x}-1|=|\frac{(\sqrt{x}-1)(\sqrt{x}+1)}{\sqrt{x}+1}|=|\frac{x-1}{\sqrt{x}+1}|.$$ Now by definition, $\sqrt{x}>1$ and therefore $1+\sqrt{x}\geq1$, so $|\frac{x-1}{\sqrt{x}+1}|<|x-1|<\delta$, so $|f(x)-1|<\epsilon$.
+\end{proof}
+\item Show that $f(x)=x^2$ is continuous at $x=2.$
+\begin{proof}
+    We can do this using exercise 11.7 and 11.10. The function $g(x)=|x|$ is continuous, and $f=gg$ [as $x^2=(-x)(-x)=(x)(x)$], so it is continuous
+\end{proof}
+\end{enumerate}
+
+\item Consider functions $f,g,h:\bbR\to\bbR$ such that, for all $x\neq 1,$ 
+$$|f(x)-2|<|x-1|^2,\quad |g(x)-3|<2|x-1|,\quad |h(x)-5|<|x-1|.$$
+\begin{enumerate}
+\item Find a $\delta>0$ such that if $0<|x-1|<\delta,$ then $|f(x)g(x)-h(x)-1|<\frac{1}{1000}.$
+\item Prove that $\displaystyle \lim_{x\to 1} (f(x)g(x)-h(x))=1.$
+\end{enumerate}
+
+\item (From Spivaks' Calculus)
+In each of the following, justify your answer fully.
+\begin{enumerate}
+\item[a)] If $\displaystyle \lim_{x\longrightarrow a} f(x)$ and $\displaystyle \lim_{x\longrightarrow a}g(x)$ do not exist, can $\displaystyle \lim_{x\longrightarrow a}[f(x)+g(x)] $ exist? Can $\displaystyle \lim_{x\longrightarrow a}[f(x)g(x)] $ exist?
+\begin{proof}
+    For the first part, the limit can exist. Consider the functions $f(x)=\frac{1}{x}$ or $g(x)=1-\frac{1}{x}$. Neither of the limits $\lims{x}{0}f(x)$ or $\lims{x}{0}g(x)$ exist, however, $f(x)+g(x)=1$ and the limit $\lims{x}{0}f(x)+g(x)=1$.
+
+    Now for the second statement, consider the functions $f,g:\bbR\to\bbR$ such that $f(x)=\begin{cases}
+			1 & \text{if } x < 0 \\
+			0 & \text{if }x \geq 0
+		\end{cases}$ and $g(x)=\begin{cases}
+			0 & \text{if } x < 0 \\
+			1 & \text{if }x \geq 0
+		\end{cases}$, then $f(x)g(x)=\begin{cases}
+			1\cdot0 & \text{if } x < 0 \\
+			0\cdot1 & \text{if }x \geq 0
+		\end{cases}$. This simplifies to $f(x)g(x)=0$, and the limit of this function at $0$ is $0$. 
+
+        We want to show neither the limits of $f$ or $g$ exist. The left hand limit at $0$ for $f$ is $1$ and for $g$ is it $0$, and the right hand limit at $0$ for $f$ is $0$ and for $g$ it is $1$, which means that the limit for either function cannot exist as the right and left hand limits are inequal.
+\end{proof}
+\item[b)] If $\displaystyle \lim_{x\longrightarrow a} f(x)$ exists and $\displaystyle \lim_{x\longrightarrow a}[f(x)+g(x)]$ exists, must $\displaystyle \lim_{x\longrightarrow a}g(x)$ exist?
+\begin{proof}
+    Yes it must be the case that it exists as we can use exercise 11.9 to get the result that $g(x)=[f(x)+g(x)]-f(x)$, so this limit must exist and it is one limit subtracted from another.
+\end{proof}
+\item[c)] If $\displaystyle \lim_{x\longrightarrow a}f(x)$ exists and $\displaystyle \lim_{x\longrightarrow a}[f(x)g(x)]$ exists, does it follow that $\displaystyle \lim_{x\longrightarrow a}g(x)$ exists?
+\begin{proof}
+    No it does not necessarily exist. If $f(x)=0$, then even if $g(x)$ does not have a limit at a point $a$, $\lims{x}{a}f(x)g(x)=\lims{x}{a}0$, which does exist.
+\end{proof}
+\end{enumerate}
+
+\item
+Give an example to show that 
+$\displaystyle\lim_{x\longrightarrow a}f(g(x))=f (\displaystyle\lim_{x\longrightarrow a}g(x))$ need not hold when
+$f$ is not continuous.
+\begin{proof}
+    Let us define 2 functions $f,g$ from $\bbR\to\bbR$. Let us define these as $g(x)=x$ and $f(x)=\begin{cases}
+        1&x\neq 0\\
+        0&x=0
+    \end{cases}.$ Now consider the limit $\lims{x}{a}f(g(x))=\lims{x}{a}f(x)=1$. This can be seen by picking some $\epsilon>0$, and then taking any $\delta>0$. Now if $0<|x-0|<\delta$, then $x\neq 0$, so $f(x)=1$, and $|f(x)-1|=0<\epsilon$. However, $g(x)=x$ is continuous, so $f(\lims{x}{0}g(x))=f(0)=0$. Therefore $f(\lims{x}{0}g(x))\neq \lims{x}{0}f(g(x))$.
+\end{proof}
+
+\item
+	Define the function $f: \bbR \to \bbR$ as
+	\[
+		f(x) := 
+		\begin{cases}
+			0, \qquad &\text{ if } x \in \bbR\setminus \bbQ,\\
+			\frac{1}{q}, \qquad &\text{ if } x = \frac{p}{q} \text{ where } q \in \bbN \text{ and } \gcd(p,q) = 1,\\
+			1, \qquad & \text{ if } x=0.
+		\end{cases}\]
+	(Note that $\gcd(p,q) = 1$ implies that $x= p/q$ is in its most reduced form.)  Where is $f$ continuous?
+\begin{proof}
+    This function is only continuous at irrational numbers. We will split it into 2 cases based on the piecewise definition of the function, and show that at any of these points $\lims{x}{a}f(x)\neq f(a)$ to show it is not continuous in the other cases.\begin{enumerate}
+        \item $x=0$\\
+            Therefore $f(x)=1$. Consider $\epsilon=0.5$, and assume towards contradictions there exists a $\delta>0$ such that if $0<|x-0|<\delta$ then $|f(x)-1|<0.5$. Between any $\delta$ and $0$ there must exist some irrational number $x'$, so $f(x')=0$, so $|0-1|\not <0.5$.
+        \item $x\in\bbQ$\\
+        	Now $f(x)=\frac{1}{n}$ for some $n\in\bbN$. Consider $\epsilon = \frac{1}{n}$. Now assume towards contradiction some $\delta$ exists. There must exist some $x'\in\bbR\setminus\bbQ$ such that $0<|x'-x|<\delta$, by $|f(x')-f(x)|=|0-\frac{1}{n}|=\frac{1}{n}\not <\frac{1}{n}$.
+    \end{enumerate}
+    Now we will show it is continuous at irrationals. Let $x'\in \bbR\setminus\bbQ$, and take some $\epsilon>0$ and prove a delta exists such that if $0<|x-x'|<\delta$ then $|f(x)-f(x')|<\epsilon$. As $x'$ is irrational, we want to show $|f(x)|<\epsilon$ .
+    
+    Any irrational number $x$ will maintain this relation as then $f(x)=0$. We want to exclude the rationals that break this inequality. There must exist a $N\in \bbN$ such that $\frac{1}{N}<\epsilon$, and there are a finite number of $n\in \bbN$ such that $n<N$. Now consider some $n\in \bbN$ such that $n<N$. Consider which functions which will map to $\frac{1}{n}$ and since $\frac{1}{n}>\frac{1}{N}$, these may break the inequality. However we can show that we can exclude these. 
+
+    Consider some $a>0$ as the bound. Now $0<|x-x'|<a$, so $x\neq x'$, $x'-a<x<x'+a$, and since this is a rational, it can be written as a rational $x=\frac{p}{q}$, for some $p\in\bbZ$, $q\in\bbN$ and $\gcd(p,q)=1$. Therefore, $(x'-a)q<p<(x'+a)q$, and this is finite. Now since there are a finite number of $n\in \bbN$ such that $n<N$, and there are a finite number of $\frac{p}{q}$ for each $n$ that map to $\frac{1}{n}$, we can consider the set of all of these and call it $Q$. Now we can consider the set $P=\{|q-x'|\mid q\in Q\}$, which is also finite, and let $\delta=\min(\min(P), |0-x'|)$.
+
+    now if $0<|x-x'|<\delta$, then $|x-x'|$ is less than the distance between $x'$ and the smallest rational that could break the inequality $|f(x)-f(x')|<\frac{1}{N}<\epsilon$.
+\end{proof}
+
+\item Consider an increasing function $f\colon \mathbb{R} \longrightarrow \mathbb{R}.$ Prove that the set of points, where $f$ is not continuous, is countable.
+\begin{proof}
+    As this function is increasing, if $x,x'\in \bbR$ such that $x>x'$, then $f(x)\geq f(x')$. Now let us consider the points $x'$ at which this function is not continuous, ie when there exists an $\epsilon>0$ for which no $\delta>0$ exists where if $0<|x-x'|<\delta$ then $|f(x)-f(x')|<\epsilon$(all points in $\bbR$ are limit points, so the limit of the function at the point must be equal to the mapping). 
+    
+    For this to be the case, there must exist a region on one side of $f(x')$ which has no mappings: consider the $\epsilon$ which exists in this manner. Then consider the region $(f(x')-\epsilon, f(x')+\epsilon)$. There can be 3 cases for which no $\delta$ exists because the function is increasing:\begin{enumerate}
+        \item There is no $f(x)\in (f(x')-\epsilon, f(x')+\epsilon)$
+        \item There is no(if $x\neq x'$) $f(x)\in (f(x')-\epsilon, f(x')]$
+        \item There is no(if $x\neq x'$) $f(x)\in [f(x'), f(x')+\epsilon)$
+    \end{enumerate}
+    We can also show all these regions are disjoint, that is a single point with a mapping must exist between any 2 such regions. Take some $y,y'\in \bbR$ and assume $f$ is discontinuous at these points. Without a loss of generality, assume $y<y'$, and therefore there exists a $z\in\bbR$ such that $y<z<y'$. Now the mappings must be such that $f(y)\leq f(z)\leq f(y')$. Now $f(z)$ cannot be in the either interval belonging to $f(y), f(y')$, so it must be between both and therefore the intervals are disjoint.
+
+    Now select a rational in each region. As there are a countable number of rational numbers, there must be a countable number of these regions, so the number of points which are not continuous are countable.
+\end{proof}
+\begin{proof}
+    We first want to show as this is an increasing function, for any point $x \in \bbR$, the left-hand limit $f(x^-) = \lim_{t \to x^-} f(t)$ and the right-hand limit $f(x^+) = \lim_{t \to x^+} f(t)$ must both exist. Furthermore, because $f$ is increasing, it must be true that $f(x^-) \leq f(x) \leq f(x^+)$. 
+
+    First, we show the existence of the left-hand limit. Let $c\in\bbR$ and consider the set of values $S_L = \{f(x) : x < c\}$. Since $f$ is an increasing function, for any $x < c$, we have $f(x) \leq f(c)$. Thus, the set $S_L$ is bounded above by $f(c)$, so a supremum exists, which we will denote $L$
+
+    We want to show that $\lim_{x \to c^-} f(x) = L$. Let us take some $\epsilon > 0$,. Since $L$ is the least upper bound, $L - \epsilon$ is not an upper bound of $S_L$. Therefore, there exists some $x' < c$ such that $L - \epsilon < f(x')<L$. Because $f$ is increasing, for all $x$ such that $x' < x < c$, we have:
+\[ L - \epsilon < f(x') \leq f(x)\implies L-\epsilon<f(x).\]
+    Let $\delta = x'-c$, and consider $x$ such that $\delta<x-c<0$. This is equivalent to $x'<x<c$, and for this $x$, since $L-\epsilon<f(x)$, we have $\epsilon>L-f(x)$. Now $L\geq f(x)$, so $|f(x)-L|=L-f(x)$, and therefore $|f(x)-L|<\epsilon$.
+    
+    Thus, $f(c^-) = L$ exists. Furthermore, since $f(c)$ is an upper bound for $S_L$ and $L$ is the \textit{least} upper bound, it follows that $f(c^-) \leq f(c)$.
+
+    Now we can make a symmetric argument for the right hand limit using $L$ as the infimum of $S_U = \{f(x) : x > c\}$. Now take some $\epsilon>0$, and take $x'>c$ such that $L<f(x')<L+\epsilon$, and again since $x$ is increasing for all $x$ such that $x'>x>c$, we have that $$f(x)\leq f(x')<L+\epsilon\implies f(x)<L+\epsilon.$$ 
+
+    Set $\delta=c-x'$, which would be positive, and if $x$ is such that $0<x-x'<\delta$, then $x'<x<c$, so $L-\epsilon<f(x)$, which means $L-f(x)<\epsilon$. Now since $L\geq f(x)$, $|f(x)-L|=L-f(x)$, and therefore $|f(x)-L|<\epsilon$.
+
+    And again, for the same reason as above, $f(c)\leq f(c^+)$.
+
+    Combining these results, we conclude that both one-sided limits exist and:\[ f(c^-) \leq f(c) \leq f(c^+) \]
+    
+    Now let us consider the points $x$ at which this function is not continuous. This is only the case when $f(x^-)\neq f(x^+)$ or with gained specificity $f(x^-)<f(x^+)$, there exists a region—specifically, the open interval $(f(x^-), f(x^+))$—which represents a gap in the mappings of the function. This function is only discontinuous when the limit does not exist as if $f(x^-)=f(x^+)$, then the supremum of $S_L$ and the infimum of $S_U$ would be equal, and the value of both would be $f(c)$, so the function would be continuous.
+    
+    We can show that for any two distinct points of discontinuity, their corresponding regions are disjoint. Take some $y, y' \in \bbR$ and assume $f$ is discontinuous at these points. Without loss of generality, assume $y < y'$. By the density of the real numbers, there exists a $z \in \bbR$ such that $y < z < y'$. 
+    
+    Because $f$ is an increasing function, the values of $f$ must preserve this order. Therefore, the highest possible value approaching $y$ from the right cannot exceed $f(z)$, and the lowest possible value approaching $y'$ from the left cannot be less than $f(z)$. Mathematically, this means:
+    \[ f(y^+) \leq f(z) \leq f(y'^-) \]
+    
+    Because the upper bound of $y$'s gap region is less than or equal to the lower bound of $y'$'s gap region, the interval $(f(y^-), f(y^+))$ and the interval $(f(y'^-), f(y'^+))$ cannot overlap. Thus, all such regions are mutually disjoint.
+
+    Now, select a rational number in each region. Because the rational numbers $\bbQ$ are dense in $\bbR$, every non-empty open interval contains at least one rational number. Since all the gap regions are strictly disjoint, choosing one rational number for each point of discontinuity creates a one-to-one (injective) mapping from the set of discontinuous points to $\bbQ$. As the set of rational numbers is countable, any set that injectively maps into it must also be countable. Therefore, the set of points at which $f$ is not continuous is countable.
+\end{proof}
+\end{enumerate}
+
+
+
+\end{document}

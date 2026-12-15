@@ -1,0 +1,632 @@
+ \documentclass[11pt]{article}
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage[all]{xy}
+\usepackage[mathcal]{eucal}
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+
+%----------Commands----------
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+\newcommand{\psub}{\subsetneq}
+%% bold math capitals
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+
+%% blackboard bold math capitals
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+%% script math capitals
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+%\newcommand{\_}[1]{\underline{#1}}
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\O}
+
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\sm}{\setminus}
+
+
+\newcommand{\sarr}{\rightarrow}
+\newcommand{\arr}{\longrightarrow}
+
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+%\newcommand{\hide}[1]{} % for student version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+%\newcommand{\com}[1]{} % for student version
+\newcommand{\meta}[1]{{\color{green} #1}} % for making notes about the script that are not intended to end up in the script
+%\newcommand{\meta}[1]{} % for removing meta comments in the script
+
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\ho}{hole}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{axiom}{Axiom}
+\setcounter{axiom}{4}
+\newtheorem*{axiom4}{Axiom 4}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+\numberwithin{equation}{subsection}
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+	
+
+\head{ MATH 161/162, Autumn 2025/Winter 2026\\
+	SCRIPT 6: Construction of the Real Numbers }
+
+
+
+
+\setcounter{section}{6}
+\setcounter{theorem}{0}
+
+In this sheet we define the real numbers, $\bbR.$  
+
+\begin{definition} 
+	A subset $A$ of $\bbQ$ is said to be a \emph{cut} (or \emph{Dedekind cut}) if it satisfies the following: 
+	\begin{enumerate}[(a)]
+		\item $A \neq \emptyset$ and $A \neq {\mathbb Q}$.
+		\item If $r \in A$ and $s \in \bbQ$ satisfies $s < r$, then $s \in A$.
+		\item $A$ does not have a last point; i.e., if $r\in A$ then there is some $s \in A$ with $s > r$.
+	\end{enumerate}
+	We denote the collection of all cuts by $\bbR$.
+\end{definition}
+
+\begin{lemma}
+	Let $A$ be a Dedekind cut and $x\in \bbQ.$ Then $x \notin A$ if, and only if, $x$ is an upper bound for $A$.
+    \begin{proof}
+        We will prove the biconditional by showing both directions.\\
+        \textbf{If $x\notin A$, then $x$ is an upper bound for $A$:}\\
+        Assume the hypothesis that $x\notin A$, and assume towards contradiction $x$ is not an upper bound for $A$. Then there exists an $r\in A$ such that $x<r$, so by the definition of a cut, $x\in A$ which contradicts the hypothesis.\\
+        \textbf{If $x$ is an upper bound for $A$, then $x\notin A$:}\\
+        Assume the hypothesis that $x$ is an upper bound for $A$, and assume towards contradiction that $x\in A$. Then $x$ is a last point which contradicts the hypothesis that $A$ is a dedekind cut.
+    \end{proof}
+\end{lemma}
+
+\begin{corollary}
+Let $A$ be a Dedekind cut. Then $A$ is bounded above in $\bbQ,$ but is not bounded below.
+\begin{proof}
+    \textbf{We will first prove that $A$ is bounded above in $\bbQ$.}\\
+    $A$ is non trivial, so $\bbQ\setminus A\neq\emptyset$. Therefore, there exists an $x\notin A$ and according to the previous lemma it is an upper bound.\\
+    \textbf{We will now prove that $A$ is not bounded below in $\bbQ$.}\\
+    Let $x,y,z\in\bbQ$ such that $x<y<z$. Assume that $z\in A$, which we know exists as $A$ is non-empty, and assume towards contradiction $y$ is a lower bound. $x$ exists as a continuum has no first point. By definition of a dedekind cut as $x<z$, $x\in A$. This is a contradiction as $x<y$, so $y$ is not a lower bound.
+\end{proof}
+\end{corollary}
+
+\begin{exercise}
+	\begin{enumerate}[(a)]
+		\item Prove that, for any $q\in \bbQ,$ the set $$D_q = \{x\in\bbQ\mid x< q\}$$ is a Dedekind cut. We call $D_q$ a {\em rational cut}.  We also define  $\mathbf{0} = D_0.$
+        \begin{proof} We will prove each property from the definition.
+            \begin{enumerate}[(a)]
+                \item There exists an $x,y\in \bbQ$ such that $x<q<y$, so $x\in D_q$ and $y\notin D_q$, so $D_q$ is non-trivial.
+                \item Let $r\in D_q$ and $s\in\bbQ$ such that $s<r$. As $r\in A$, $r<q$, so $s<r<q$, so $s\in D_q$,
+                \item Let $x\in A$. Therefore, $x<q$ and it is a property of the rationals that there exists an $r\in\bbQ$ such that $x<r<q$. $r\in D_q$, so no point in $D_q$ can be a last point.
+            \end{enumerate}\end{proof}
+		\item Prove that $A=\{x \in \bbQ \mid x \leq 0\}$ is not a Dedekind cut.
+        \begin{proof}
+            We will show that this set violates part (c) of the definition and has a last point $0$. Let $x\in\bbQ$. If $x>0$, by trichotomy, $x\neq 0$ or $x\not <0$, so $x\notin A$. As $0\in A$, and no element greater than $0$ is in $A$, $A$ has a last point $0$.
+        \end{proof}
+		\item Prove that $A=\{x\in\bbQ\mid x<0\}\cup\{x\in\bbQ\mid x^2<2\}$ is a Dedekind cut. 
+        \begin{proof}
+            We will prove each property from the definition.
+            \begin{enumerate}[(a)]
+                \item $0\in A$ and $5\notin A$ so $A$ is non-trivial.
+                \item Let $r\in A$ and $s\in \bbQ$ such that $s<r$. As $r\in A$, $r<0$ or $r^2<2$. In the case of $r<0$, $s<0$ so $s\in A$. If $r^2<2$ and $s\geq 0$, $s^2<2$ so $s\in A$. If $s<0$, $s\in A$.
+                \item We have proved this in the homework.
+            \end{enumerate}
+        \end{proof}
+	\end{enumerate}
+\end{exercise}
+
+\begin{definition}
+	If $A, B \in \bbR$, we say that $A < B$ if $A$ is a proper subset of $B$. (Recall from Script 1 that $A$ is a proper subset of $B$ if $A \subset B$ but $A \neq B$.)
+\end{definition}
+
+\begin{exercise} 
+	Show that $\bbR$ satisfies Axioms 1,2 and 3.
+    \begin{proof}
+        \textbf{Axiom 1: $\bbR$ is non empty.}\\
+        We have shown that atleast one dedekind cut exists in exercise 6.4.\\
+        \textbf{Axiom 2: $\bbR$ has an ordering $<$.}\\
+        To prove trichotomy, let $x,y\in\bbR$. We need to show that exactly one of $x=y$, $x>y,$ or $ x<y$ is true. First we will show that these are exclusive. \begin{enumerate}
+            \item [\textbf{Case 1:}]$x=y$\\
+            As $x=y$, $x\not\subsetneq y$ and $y\not\subsetneq x$ so $x\not <y$ and $x\not>y$.
+            \item [\textbf{Case 2:}]$x>y$\\
+            Therefore $y\subsetneq x$, so $x\neq y$ and $x\not\subsetneq y$ and thus $x\not <y$. This same proof applies to $x<y$.
+        \end{enumerate}
+        Now we will show that at least one is true. Let us assume towards contradiction that $X,Y\in \bbR$ such that $X\neq Y,X\not >Y$ and $X\not <Y$. This means there exists both an $x\in X$ such that $x\notin Y$ and $y\in Y$ such that $y\notin Y$, as if either $x$ or $y$ did not exist then one would be a proper subset of the other and if both did not exist $X=Y$. \\ Both $x,y\in\bbQ$ therefore trichotomy holds. $x\neq y$ as that disputes our assumption as $x\in Y$ and $y\in X$. If $x<y$, by definition of a Dedekind cut, $x\in Y$, and if $x>y$, by definition of a Dedekind cut, $y\in X$ which is a contradiction.\\
+
+        To prove transitivity let $a,b,c\in \bbR$ such that $a<b$ and $b<c$. Therefore $a\psub b$ and $b\psub c$ which means for all $x\in a$ $x\in b$ and therefore $x\in c$, thus $a\psub c$.
+        \textbf{Axiom 3: $\bbR$ has no first or last point:}.
+        Assume towards contradiction there exists an $A\in\bbR$ such that $A$ is a last point. As $A$ is non trivial, we know there exists an $a\notin A$ which is an upper bound for $A$. Let $q=a+1$, and $D_q$ is a rational cut from 6.4(a). $a\in D_q$ as $a<q$ so $A\neq D_q$, and since all elements in $A$ are less than $a$, they are also elements of $D_q$, so $A\psub D_q$ and $A<D_q$ so $A$ is not a last point.\\
+
+        Assume towards contradiction there exists an $A\in\bbR$ such that $A$ is a first point. Take some fixed $a\in A$ and the rational cut $D_a$. There exists $b\in A$ such that $b>a$, so all elements in $D_a$ are less than $b$ and therefore in $A$ so $D_a\subset A$, and since $b\notin D_a$ $D_a\psub A$. Therefore $D_a<A$ and $A$ is not a first point.
+    \end{proof}
+\end{exercise}
+
+\begin{lemma}
+	A nonempty subset of $\bbR$ that is bounded above has a supremum.
+    \begin{proof}
+        Let $X\subset \bbR$ and $S=\bigcup_{Y\in X}Y$ so $S$ is the union of the dedekind cuts in $X$. We want to show this is a dedekind cut and is the supremum. To prove it is a dedekind cut we will show it has the properties in the definition.\begin{enumerate}[(a)]
+            \item As $X$ is non empty, $S$ is non empty. As the set is bounded above, there exists $A\in\bbR$ such that for all $Y\in X$, $A\geq Y$. As the 3rd axiom is satified, there exists $B\in\bbR$ such that $B>A$ so $B>Y$. Therefore there exists an 
+            \item Let $x\in S$ and $q\in\bbQ$ such that $x>q$. There exists a $Y\in X$ such that $x\in Y$, so $q\in Y$ and therefore $q\in S$.
+            \item Assume towards contradiction $s\in S$ is a last point. There exists a $Y\in X$ such that $s\in Y$ so there must exist a $y\in Y$ such that $y>s$. $y\in S$, therefore $s$ cannot be the last point.
+        \end{enumerate}
+        $S$ is an upper bound as all $Y\in X$ are such that $Y\subset S$. Therefore for any $Y$, either $Y\psub S$ or $Y=S$, so $S$ is an upper bound.\\
+        To show it is the supremum, let us assume towards contradiction that there exists $U\in\bbR$ such that $U$ is an upper bound of $X$ and $U<S$. Therefore $U\psub S$ and there exists a $y\in S\setminus U$. There is a $Y\in X$ such that $y\in Y$, but since $y\notin U$, $Y\not\psub U$ so $U$ is not an upperbound.\\
+        Therefore $S$ is the supremum.
+    \end{proof}
+\end{lemma}
+
+\begin{exercise}
+	Show that $\bbR$ satisfies Axiom~4.{\em  (Hint: Additional Exercise 4 of Script 5 is very useful here.)} 
+    \begin{proof}
+        We have proved every non-empty above bounded subset has a supremum so to prove it is connected we must show all regions are non empty. We will instead establish this as a lemma. [Could not figure out the LaTeX numbering, calling this lemma 6.8]
+        \setcounter{theorem}{7}
+        \begin{lemma}\label{lem:6.8.1}
+            Between any 2 points in $\bbR$, there exists a rational cut.
+            \begin{proof}
+                Let us pick some arbitrary $a,b\in \bbR$ such that $a<b$. We must show $\_{ab}\neq\emptyset$. As $a<b$, $a\psub b$. Therefore there exists some $q'\in b\setminus a$. This $q'$ is an upperbound for $a$ and is not in $a$, and there also exists a $q\in b$ such that $q>q'$ as $b$ has no last point. We will show the rational cut $D_q$ in the region $\_{ab}$. There exists $p\in b$ such that $p>q$, so $p\notin D_q$ and therefore $D_q\neq b$. As $p>q$ and $p\in b$, all elements in $D_q$ are in $b$, so $D_q\psub b$ and thus $D_q<b$.\\ As $q'<q$ and $q'$ is an upperbound for $a$, all elements in $a$ are in $D_q$, so $a\subset D_q$. And as $q'\in D_q$ but $q'\notin a$, $a\psub D_q$ thus $a<D_q$. Therefore $D_q\in\_{ab}$
+            \end{proof}
+        \end{lemma}
+        Using this lemma, we know all regions are non-empty. To show it is connected, assume towards contradiction there exists 2 non-empty disjoint open sets $A,B\subset C$ such that $A\cup B=C$. Let $a\in A$ and $b\in B$, and without loss of generality assume $a<b$. Let $X=A\cap (a,b)$ and $Y=B\cap(a,b)$. Both $X$ and $Y$ are open as they are the intersection of 2 open sets.
+
+        To show $X$ is non empty, assume towards contradiction it is empty. We will show you cannot construct a region around $a$ such that is contained within $A$. Our a there is no element $x\in A$ such that $x\in (a,b)$. Let $c,d\in C$ such that $c<a<d$. There are 2 cases for $d$.\begin{enumerate}
+            \item [Case 1:] $d>b$: $b\in (c,d)$, so this is a contradiction.
+            \item [Case 2:] $d<b$: $x\in (a,d)$ as no region is empty and $x\in (a,b)\subset Y$, so this is a contradiction.
+        \end{enumerate}
+
+        To show $Y$ is non empty, assume towards contradiction it is empty. We will show you cannot construct a region around $b$ such that is contained within $B$. That means there is no element $x\in A$ such that $x\in (a,b)$. Let $c,d\in C$ such that $c<a<d$. There are 2 cases for $c$.\begin{enumerate}
+            \item [Case 1:] $c<a$: $a\in (c,d)$, so this is a contradiction.
+            \item [Case 2:] $c>a$: $x\in (c,a)$ as no region is empty and $x\in (a,b)\subset X$, so this is a contradiction.
+        \end{enumerate}
+
+        The set $X$ is bounded above as $b$ is an upper bound. It is a subset of the reals so it must therefore have a supremum $s$. There are 2 cases for $s$.\begin{enumerate}[Case 1:]
+            \item $s\in X$\\
+                Let $(c,d)$ be any region around $s$. It must contain atleast one $x\in (s,d)$, $x\notin X$, so $X$ is not open, which contradicts that $A$ is open. 
+            \item $s\in Y$
+                Let $(c,d)$ be any region around $s$. If for all $x\in (c,s)$ $x\notin X$, there exists an upperbound for $X$ which is less than $s$, so $s$ is not a supremum. Therefore, atleast one $x\in (c,s)$ is in $X$ so $Y$ is not open which contradicts that $B$ is open.
+        \end{enumerate}
+    \end{proof}
+\end{exercise}
+
+Is there only one continuum satisfying Axioms~1--4? We have constructed one such continuum, but it turns out there are others. Consequently, we add one more axiom. There is only one continuum that satisfies all five axioms, and as we'll see, it's $\bbR$.
+
+
+\begin{definition}
+Let $C$ be a continuum satisfying Axioms 1-4.	Consider a subset $X \subset C.$ We say that $X$ is \emph{dense} in $C$ if every $a \in C$ is a limit point of $X$.
+\end{definition}
+
+\begin{lemma} Let $X$ be a subset of $C.$ Then the following are equivalent:
+\begin{enumerate}
+\item[a)] X is dense in $C$
+\item[b)]$\overline{X} = C$
+\item[c)] Given $a,b \in C$ with $a < b$ there is some $x\in X$ such that $a<x<b.$
+\end{enumerate} 
+\begin{proof}
+    To do this proof, we will show that (a) implies (b), which implies (c), which implies (a).\begin{enumerate}
+        \item [(a) implies (b)]:\\
+        By the definition of density, $C\subset LP(X)$, so $C\subset\overline{X}$ as $\overline{X}=X\cup LP(X)$. $X\subset C$ by hypothesis, and $LP(X)\subset C$ by definition of limit points as being points in the continuum.
+        \item [(b) implies (c)]:\\
+        Let us assume (b), and assume towards contradiction that there is no point in the region $p\in\_{ab}$ such that $p\in X$. As this is continuum is connected, this region is non-empty. There exists atleast one $q\in\_{ab}$, and if this region does not contain any points from $X$, then $q$ cannot be a limit point. $q\notin X$ by our assumption towards contradiction, so $q\in C$ and $q\notin \overline{X}$ so $C\neq \overline{X}$ which is a contradiction.
+        \item [(c) implies (a)]:\\
+        Let us take an arbitrary $p\in C$, and a region $\_{ab}\subset C$ such that $p\in \_{ab}$. To show this $p$ is a limit point, we must show $\_{ab}\cap X\setminus\{p\}\neq\emptyset$. We know based on (c) that the region $\_ap$ contains a point $x\in X$, so $x\in \_{ab}\cap X\setminus\{p\}$ and $p$ is a limit point of $X$.
+    \end{enumerate}
+\end{proof}
+\end{lemma}
+
+
+
+Our next goal is to prove that $\bbQ$ is dense in $\bbR$. Just to make sense of that statement, we need to decide how to think of $\bbQ$ as a subset of $\bbR$.  For every rational number $q\in\bbQ$, define the corresponding real number as the Dedekind cut
+\begin{align*}
+	i(q) = D_q =  \{x\in\bbQ\mid x<q\}.
+\end{align*}
+For example, $\mathbf{0} = i(0)$. Check that this gives a well-defined injective function $i\colon \bbQ \arr \bbR$. We identify $\bbQ$ with its image $i(\bbQ)\subset\bbR$ so that the rational numbers $\bbQ$ are a subset of the real numbers $\bbR$. (Similarly $\bbN $ and $\bbZ$ can also be understood as subsets of $\bbR$.)
+
+
+
+\begin{theorem}\label{density}
+	$i(\bbQ)$ is dense in $\bbR$.
+    \begin{proof}
+        We have shown that between any 2 elements $a,b\in C$ there exists a rational cut in Lemma 6.8. This is equivalent to statement (c) in 6.10, so $i(\bbQ)$.
+    \end{proof}
+\end{theorem}
+We finish this section with several useful consequences of the density of the rationals in the reals. 
+
+\begin{corollary}[The Archimedean Property]
+	Let $A \in \bbR$ be a positive real number. Then there exist nonzero natural numbers $m, n \in \bbN$ such that  $i(\frac{1}{n}) < A <i(m)$.
+	
+	Similarly, if $A\in\bbR$ is a negative real number, then there exist nonzero natural numbers $m,n\in\bbN$ such that $i(-m)<A<i(-\frac{1}{n}).$
+    \begin{proof}
+        First we will show there exists an $m\in\bbN$ such that $i(m)>A$. There exists a $B\in\bbR$ such that $A<B$, and a rational $i(q)\in(A,B)$ such that $A<i(q)$. From Script 3 additional exercise 2, there exists atleast one natural number $m\in \bbN$ such that $m>q$, so $A<i(m)$.
+
+        Now we will show there exists an $n\in\bbN$ such that $i(\frac{1}{n})<A$. There exists a rational $i(q)\in (0,A)$ and this can be written as $q=\frac{a}{b}$, where $a,b\in\bbN$. If $a=1$, this is rational is in the format $i(\frac{1}{n})$. If $a>1$, then $\frac{1}{b}<\frac{a}{b}$ as $b<ab$, so $i(\frac{1}{b})<A$.
+
+        By a similar argument you can prove that for all negative $A\in\bbR$ there exists an $m,n\in\bbN$ such that $i(-m)<A<i(-\frac{1}{n})$ exists. 
+
+        First we will show there exists an $m\in\bbN$ such that $i(-m)>A$. There exists a $B\in\bbR$ such that $A>B$, and a rational $i(q)\in(B,A)$ such that $A>i(q)$. From Script 3 additional exercise 2, there exists atleast one natural number $m\in \bbN$ such that $m>-q$, so $i(-m)<i(q)<A$.
+
+        Now we will show there exists an $n\in\bbN$ such that $i(-\frac{1}{n})>A$. There exists a rational $i(q)\in (A,0)$ and this can be written as $q=-\frac{a}{b}$, where $a,b\in\bbN$. If $a=1$, this is rational is in the format $i(-\frac{1}{n})$. If $a>1$, then $\frac{1}{b}<\frac{a}{b}$  as $b<ab$, so $-\frac{1}{b}>-\frac{a}{b}$, so $i(-\frac{1}{b})>i(q)>A$.
+    \end{proof}
+\end{corollary}
+
+\begin{corollary}
+	$i(\bbN)$ is an unbounded subset of $\bbR$.
+    \begin{proof}
+        Assume towards contradiction $A\in\bbR$ is an upper bound for $i(\bbN)$. According to 6.12, there exists an $n\in i(\bbN)$ such that $n>A$, so $A$ is not an upper bound.
+    \end{proof}
+\end{corollary}
+
+
+\begin{corollary}
+	If $A \in \bbR$ is a real number, then there is a unique  integer $n$ such that $i(n-1) \leq A<i(n)$. Similarly, there is a unique integer $m$ such that $i(m-1)<A\leq i(m).$ 
+    \begin{proof}
+        Let $A\in\bbR$ and $X=\{x\in i(\bbZ)\mid x>A\}$. We want to show there exists an $n\in X$ such that $n$ is the least element of $X$. To do this, there are 3 cases of $A$. \begin{enumerate} [Case 1:]
+            \item $A=0$\\
+            $X=i(\bbN)$, and $n=1$.
+            \item $A>0$\\
+            The Archimedean property states that there exists at least one element in this set. $X\subset i(\bbN)$ as there are no negative integers in this set so the well ordered theorem applies and $n$ exists.
+            \item $A<0$\\
+            Let $Y=\{x\in i(\bbZ)\mid x\leq A\}$. This $Y$ is non-empty from the Archimedean property, and also contains $A$ if $A\in i(\bbZ)$. Let $Y'=\{x\in i(\bbZ)\mid -x\in Y\}$. This contains the positive counterparts of each element in $X$, and the least element is given by the well ordered theorem, call it $n'$. Then we can construct $n=-n'+1$, which we want to show is the least element of $X$. Assume towards contradiction there is an $a\in X$ such that $a<n$. Therefore $a<-n'+1$, and since these are integers, $a\leq -n'$. As $-n'\in Y$, $-n'\leq A$, so $a\leq n'\leq A$, and therefore $a\not > A$ and $a\notin X$.
+        \end{enumerate}
+        Now we want to show $n$ is such that $i(n-1)\leq A<i(n)$. This is trivial, $i(n)>A$ by construction of $X$, and $i(n-1)\not >A$ as $i(n-1)<n$, so it would be the least element in $X$ if  $i(n-1)>A$. Therefore $i(n-1)\leq A<i(n)$. 
+        To find $m\in\bbZ$ such that $i(m-1)< A\leq i(m)$, we can split it into 2 cases.
+        \begin{enumerate} [Case 1:]
+            \item $A\notin i(\bbZ)$\\
+            In this case, $m=n$. As $A\notin i(\bbZ)$, $A\neq i(m)$, so $A<i(m)$. And as $i(n-1)=i(m-1)\not >A$, $i(m-1)\leq A$.
+            \item $A\in i(\bbZ)$\\
+            In this case, $m=n-1$. $A=n-1=m$ as there is no $z\in i(\bbZ),z\neq i(n-1)$ such that $i(n-1)\leq z<i(n)$. This obliviously meets the condition $i(m-1)<A\leq i(m)$.
+        \end{enumerate}
+
+        We must also now show $m$ and $n$ are unique. Assume towards contradiction that there exists some $m',n'\in \bbZ$ such that $m'\neq m$ and $n'\neq n$ which satisfy the property $i(m'-1)<A\leq i(m')$ and $i(n'-1)\leq A<i(n')$. 
+        
+        There are 2 cases for $m'$:\begin{enumerate} [Case 1:]
+            \item $m'>m$:\\
+            Therefore, $m'=m+k$ where $k\in\bbN$. It is trivial that $i(m+k-1)\geq i(m)$, so therefore $A\not > i(m'-1)$. This shows $m'$ does not meet the condition.
+            \item $m'<m$:\\
+            Therefore, $m'=m-k$ where $k\in\bbN$. It is trivial that $i(m-k)\leq i(m-1)$, so therefore $A\not < i(m')$. This shows $m'$ does not meet the condition.
+        \end{enumerate}
+
+        There are 2 cases for $n'$:\begin{enumerate} [Case 1:]
+            \item $n'>n$:\\
+            Therefore, $n'=n+k$ where $k\in\bbN$. It is trivial that $i(n+k-1)\geq i(n)$, so therefore $A\not > i(n'-1)$. This shows $n'$ does not meet the condition.
+            \item $n'<n$:\\
+            Therefore, $n'=n-k$ where $k\in\bbN$. It is trivial that $i(n-k)\leq i(n-1)$, so therefore $A\not < i(n')$. This shows $m'$ does not meet the condition.
+        \end{enumerate}
+    \end{proof}
+\end{corollary}
+
+Since $\bbQ$ is a countable set, Theorem~\ref{density} motivates one more (and last) axiom.
+
+\setcounter{axiom}{4}
+\begin{axiom}
+	The continuum contains a countable dense subset.
+\end{axiom}
+
+
+We just showed that $\bbR$ satisfies Axiom~5. In the rest of this sheet, we will show that the real numbers $\bbR$ are the {\em ``only''} continuum. Exactly what we mean by this is specified in Theorem~\ref{6.18}.
+
+
+\begin{definition}
+	Let $X$ and $Y$ be sets with orderings $<_X$ and $<_Y$, respectively. A function $f\colon X \arr Y$ is \emph{order-preserving} if for all $r, s \in X$,
+	\begin{align*}
+		r <_X s \Longrightarrow f(r) <_Y f(s).
+	\end{align*}
+\end{definition}
+
+Note that the function $i\colon \bbQ \arr \bbR$ discussed above is order-preserving.
+
+\begin{exercise}
+	Let $C$ satisfy Axioms~1--5. Let $K \subset C$ be a countable dense subset of $C$. Construct an order-preserving bijection $f\colon \bbQ \arr K$. 
+\end{exercise}
+\begin{proof}
+    First, let us prove some properties of $K$. We need to show it has no first or last point, as well as that it has non-empty regions.
+    \begin{enumerate} [Property 1:]
+        \item \textbf{$K$ has no last point}\\ Assume towards contradiction $K$ has a last point $l\in K\subset C$. A continuum $C$ has no last point, so there exists a $c\in C$ such that $c>l$. As $K$ is dense in $C$, by 6.10 there is a point $c'\in K$ such that $l<c'<k$, which is a contradiction with $l$ being a last point.
+        \item \textbf{$K$ has no first point}\\ Assume towards contradiction $K$ has a first point $l\in K\subset C$. A continuum $C$ has no first point, so there exists a $c\in C$ such that $c<l$. As $K$ is dense in $C$, by 6.10 there is a point $c'\in K$ such that $c<c'<l$, which is a contradiction with $l$ being a first point.
+        \item \textbf{$K$ has non-empty regions}\\
+        Assume towards contradiction there exists $a,b\in K$ such that $(a,b)\cap K=\emptyset$, which is assuming an empty region. We know that a continuum must have non empty regions for it to be connected, so there exists a $c\in C$ such that $c\in (a,b)$. However, this means $c$ is not a limit point of $K$, which is a contradiction with the hypothesis that it is dense in $C$.
+    \end{enumerate}
+
+    There exists a bijection $f:\bbN\rightarrow\bbQ$ and a bijection $h:\bbN\rightarrow K$. Therefore, we can write the sets as the following: $\bbQ=\{a_1,a_2,...a_n\}$ where $a_n=f(n)$ and $K=\{b_1,b_2,...b_n\}$ where $b_n=h(n)$. Let us define a function $g:\bbQ\rightarrow\bbN$ recursively, starting with $g(a_1)=b_1$. 
+    
+    To define $g(a_n)$ where $n\in\bbN,n>1$, let us consider the set $A=\{a_k\mid k\in[n]\}$ and $B=\{g(a_n)\mid k\in[n-1]\}$. These are both finite subsets of the continuum, so they can be written in an order according to theorem 3.5. Let us create a $B'_n$ of possible solutions to $g(a_n)$. \begin{enumerate} [Case 1:]
+        \item \textbf{There exists an $i,j\in[n-1]$ such that $a_i<a_n<a_j$}\\
+        In this case, $B'_n=\{x\in K\mid x\in (f(a_i),f(a_j)\}$
+        \item \textbf{There only exists an $i\in[n-1]$ such that $a_i<a_n$}\\
+        In this case, $B'_n=\{x\in K\mid x>f(a_i)\}$
+        \item \textbf{There only exists an $j\in[n-1]$ such that $a_n>a_j$}\\
+        In this case, $B'_n=\{x\in K\mid x<f(a_i)\}$
+    \end{enumerate}
+
+    Each element in $B'_n$ enumerated by $\bbN$, so let $n'$ be the least element of the enumerations of $B'_n$, and let us then map $g(a_n)=b_{n'}$. Let us also call $B'_n$ the set of all possible solutions at a stage $n$.
+
+    Let us show that it is an order preserving injection. Let $a_i,a_j\in\bbQ$ such that(without loss of generality) $a_i<a_j$. We want to show $g(a_i)<g(a_j)$. In the case $i<j$, $g(a_i)$ has already been defined. Therefore when mapping $g(a_j)$, the function would choose a value such that $g(a_j)>g(a_i)$. By trichotomy, $g(a_j)\neq g(a_i)$, so it is an injection. In the case $j<i$, $g(a_j)$ has already been defined. Therefore when mapping $g(a_i)$, the function would choose a value such that $g(a_i)<g(a_j)$. By trichotomy, $g(a_i)\neq g(a_i)$, so it is an injection.
+
+    Now we must show a surjection. Assume towards contradiction there is an $x\in\bbN$ such that $b_x\not\in g(\bbQ)$. We have defined 2 elements $a_1,a_2\in\bbQ$ as $g(a_1),g(a_2)\in K$. To show a contradiction, we must first prove that the most number of times $b_x$ can be found in $B'_n$ for all $n\in\bbN$ is at most $x-1$. If $b_x\in B'_n$ but is not chosen, there exists an $y\in\bbN$ such that $y<x$ which is chosen. Once we have chosen $b_y$, it will not appear in $B'_n$ again as this is an injection, so it is not a possible solution. There are only $x-1$ possible values of $y$, so if $b_x$ appears $x$ times, there is no $y$ left to be chosen and it therefore would be chosen.
+
+    Now we will show that $b_x$ must appear in $b_n$ at an infinite number of stages. We will assume towards contradiction that stage $n'\in\bbN$ was the last time $b_x$ appeared. There are 3 cases for $b_x$ at any stage beyond this $n'$.\begin{enumerate}
+        [Case 1:]
+        \item \textbf{There exists an $i,j\in[n-1]$ such that $g(a_i)<b_x<g(a_j)$}\\
+        This would mean that there is no $a_y\in\bbQ$ such that $a_i<a_y<a_j$, as it would appear in the stage where $g(a_y)$ is being chosen. Therefore, $\bbQ$ would have an empty region $(a_i,a_j)$
+        \item \textbf{There only exists an $i\in[n-1]$ such that $g(a_i)<b_x$}\\
+        This would mean that there is no $a_y\in\bbQ$ such that $a_i<a_y$, as it would appear in the stage where $g(a_y)$ is being chosen. Therefore, $\bbQ$ would have a last point $a_i$.
+        \item \textbf{There only exists an $j\in[n-1]$ such that $g(a_j)>b(x)$}\\
+        This would mean that there is no $a_y\in\bbQ$ such that $a_y<a_j$, as it would appear in the stage where $g(a_y)$ is being chosen. Therefore, $\bbQ$ would have a first point $a_j$.
+    \end{enumerate}
+    Therefore, $b_x$ has to appear an infinite number of times(as $n'$ was any natural number), but we have also proved it only can appear $x-1$ times, which is a contradiction, and therefore $b_x$ does not exist and this is a surjective function.
+\end{proof}
+
+\begin{exercise}
+	Let $f\colon \bbQ \arr K$ be an order-preserving bijection, as found in the previous exercise. Let $A \in \bbR$. Then $A \subset \bbQ$ and so $f(A) \subset K \subset C$. Define $F\colon \bbR \arr C$ by 
+	\begin{align*}
+		F(A) = \sup f(A).
+	\end{align*}
+	\begin{enumerate}[(a)]
+		\item Show $\sup f(A)$ exists, so $F$ is well-defined.
+		\begin{proof}
+		    From 6.3, we know all Dedekind cuts are bounded above in $\bbQ$. Let $x\in\bbQ$ such that $x$ is an upper bound of $A\in\bbR$. We want to show $f(A)$ is bounded by $f(x)$. Assume towards contradiction $f(a)\in f(A)$ is such that $f(a)>f(x)$. Therefore, $a>x$ as $f$ is order preserving so $x$ is no an upper bound of $A$. From 5.16, we know that if a set is bounded above in a continuum it has a supremum, so $f(A)$ has a supremum.
+		\end{proof}
+		\item Show $F$ is injective and order-preserving.
+        \begin{proof}
+            Let $A,B\in\bbR$ such that $A\neq B$, and without loss of generality assume $A<B$. Let $x\in B\setminus A$, and as $x\notin A$, $x$ is an upperbound for $A$(theorem 6.2). We know $f(x)$ is therefore an upperbound for $f(A)$, and $f(x)\in f(B)$. Therefore, $\sup f(A)\leq f(x)$, and since $x\in B$, $x$ cannot be an upperbound(6.2) so $\sup f(B)>f(x)$. Therefore $\sup f(B)>\sup f(A)$, and this is an order preserving injection.
+        \end{proof}
+	\end{enumerate}
+\end{exercise}
+
+\begin{theorem}\label{6.18}
+	Suppose that $C$ is a continuum satisfying Axioms~1--5. Then $C$ is isomorphic to the real numbers $\bbR$; i.e.,
+	there is an order-preserving bijection $F\colon \bbR \arr C$.
+	\label{thm:Axioms 1-5 isomorphic to real numbers}
+    \begin{proof}
+        We have shown that $F:\bbR\rightarrow C$ is a well defined isomorphic injection, so we must show it is a surjection.
+
+        Assume towards contradiction there exists a $c\in C$ such that there does not exist an $A\in\bbR$ such that $F(A)=c$. Let us construct the set $D=\{x\in K\mid x<c\}$. Let us first prove a few properties of $D$.\begin{enumerate} [Property 1:]
+            \item \textbf{$D$ has no last point}\\
+            Let us pick an arbitrary $k\in D$. $k<c$, and as $K$ is dense in $C$, there must exist a point $k'\in K$ such that $k<k'<c$, so $k'\in D$. This means for any point in $D$ there is a point greater than it.
+            \item \textbf{$\sup D=c$}\\
+            $c$ is trivially an upperbound for $D$, as by construction all points in $D$ are less than $c$. Let us assume towards contradiction there exists an upperbound for $D$, $s\in C$ such that $s<c$. As $K$ is dense in $C$, there exists a $k\in K$ such that $s<k<c$, so $k\in D$ and $s$ is not an upperbound of $D$.
+        \end{enumerate}
+        
+        We also know there exists an $f^{-1}:K\rightarrow \bbQ$ as $f$ is a bijection. Let $A=f^{-1}(D)$, and now we will show $A$ is a dedekind cut. Once we have shown this, $F(A)=\sup f(A)=\sup D=c$. We can do this by showing $A$ has all the properties of a dedekind cut.\begin{enumerate}
+            \item \textbf{Non-Trivial}\\
+            $A\neq\emptyset$ as trivially there exists a $k\in D$, and since $f^{-1}$ is a well defined function, $f^{-1}(k)\in A$.
+
+            $A\neq\bbQ$ as there is some $k\in K$ such that $k>c$, so $k\notin D$, and therefore $f^{-1}(k)\notin A$
+            \item \textbf{No last point}\\
+            Let $a\in A$. Therefore, $f(a)\in D$, and we know there exists an $f(a')\in D$ such that $f(a')>f(a)$. Since $f$ is order preserving and by the construction of $A$, $a'\in A$ and $a'>a$. Therefore there is no last point in $A$.
+            \item \textbf{Downward Closure}\\
+            Let $r,s\in\bbQ$ such that $r<s$ and $s\in A$. We know that $f(r)<f(s)<c$, so $f(r)<c$ and therefore $f(r)\in D$. Thus $r\in A$.
+        \end{enumerate}
+    \end{proof}
+\end{theorem}
+
+Theorem~\ref{thm:Axioms 1-5 isomorphic to real numbers} says that Axioms~1--5 completely characterize the continuum, so we can say that the real numbers are the ``only'' continuum. As a consequence, we will no longer refer to $C$ as anything but $\bbR$. 
+\bigskip
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+\begin{enumerate}
+\item
+	Show that if $A \in \bbR$ and $\mathbf{0} < A$, then $0 \in A$.
+	
+\item Let $X=\{\frac{m}{2^n}\mid m,n\in\bbZ\}.$ Prove that $X$ is dense in $\bbR.$  ( $X$ is called the set of {\em dyadic rationals}.)	
+
+\begin{proof}
+    First we will show this is dense in $\bbQ$, and translate that over to $\bbR$.
+    
+    Let us take arbitrary points $a,b\in\bbQ$ such that $a<b$. We want to show there exists an $x\in X$ such that $x\in(a,b)$. Let $c=b-a$. $c$ is a positive rational number, and we can say there exists some $n\in\bbN$ such that $\frac{1}{2^n}<c$, as for any positive rational there exists some $n\in\bbN$ such that $\frac{1}{n}<c$, and $\frac{1}{2^{n}}<\frac{1}{n}$ as $2^n>n$.
+
+    Let $z\in\bbZ$ such that $i(z-1)\leq i(a)<i(z)$. Therefore, $z-1\leq a<z$. Let, for $t\in\bbN$, $d=(z-1)+\frac{t}{2^n}$. Let $T\subset\bbN$ be such that for all $t\in T$, $d>a$. This contains at least one element as $t=2^n$ means that $d=z$, and $a<z$. By the well ordered principle, this subset also has a smallest element $t'\in T$.
+\end{proof}
+
+\item 	
+Define the {\em frontier} of a subset $X\subset \bbR$ to be the set $\partial X=\overline{X}\cap \overline{(\bbR\setminus X)}.$
+\begin{enumerate}
+\item Show that $\partial X$ is closed.
+\begin{proof}
+    Intersection of 2 closed sets is closed.
+\end{proof}
+\item Find examples where $\partial X$ is finite, infinite, and empty. 
+\begin{proof}
+    It is finite when $X=\{0\}$, as $\overline{X}=\{0\}$, and $\overline{\bbR\setminus X}=\bbR$(trivially as the set of $\frac{1}{n}$ is a subset of the complement, and $0$ is a limit point of this set), so the intersection $\partial X=\{0\}$ and is closed.
+
+    It is infinite when the set $X=\bbN$. $\overline{X}=\bbN$, and $\overline{\bbR\setminus X}=\bbR$, so $\partial X=\bbN$.
+
+    It is empty when $X=\emptyset$, as then $\overline{X}=\emptyset$, so $\partial X=\emptyset$.
+\end{proof}
+\item Is it true that $\partial X\supset \overline{X}\setminus X$ or $\partial X\subset \overline{X}\setminus X?$ 
+\begin{proof}
+    The first statement is true, the second statement is not. Let $x\in \overline X\setminus X$. Therefore, $x\in (X\cup LP(X))\setminus X=LP(X)\setminus X$. This means that $x\in LP(X)\cap (\bbR\setminus X)$. We also know that $$\partial X=(X\cup LP(X))\cap ((\bbR\setminus X)\cup \overline{\bbR\setminus X})=(X\cap ((\bbR\setminus X)\cup \overline{\bbR\setminus X}))\cup (LP(X)\cap ((\bbR\setminus X)\cup \overline{\bbR\setminus X}))$$ which can be further written out to $$\partial X=(X\cap ((\bbR\setminus X)\cup \overline{\bbR\setminus X})) \cup (LP(X)\cap (\bbR\setminus X))\cup (LP(X)\cap\overline{\bbR\setminus X})$$. Therefore, $x\in \partial X$.
+
+    To disprove the second statement, we will use a counterexample. Let $X=[a,b]$ so $Y=\bbR\setminus X =\ext(a,b)$. The closure of $Y=\ext(a,b)\cup\{a,b\}$ so $\partial X=\{a,b\}$, but $\overline X\setminus X=\emptyset$.
+\end{proof}
+\item Can $\partial X$ be dense in $\bbR$? 
+\begin{proof}
+    Yes it can be. Let $X=\{i(\frac{m}{2^n})\in\bbR\mid m,n\in\bbZ\}$. We have proved the closure of this set $\overline{X}=\bbR$. We want to show the closure $\overline{\bbR\setminus X}=\bbR$, as then $\partial X=\bbR$ which is dense in itself. To do this we can show that every region, $a,b\in\bbR$ such that $a<b$, with $(a,b)$ containing $i(x)\in X$ contains some $r\in \bbR\setminus X$. Every region in a connected continuum is infinite, therefore there exists atleast one element $i(y)\in(a,b)$ such that $y\neq x$. Without a loss of generality, assume $y>x$. We are assuming towards contradiction that this set does not contain any elements from the complement of $X$, so $i(y)\in X$.
+    
+    As both elements are dyadic rationals, they are in the format $x=\frac{m}{2^n}, y=\frac{m'}{2^{n'}}$. $c=y-x$, and since this is a rational, there exists some $b\in\bbN$ such $\frac{1}{b}<c$. If $b$ is a power of $2$, then we can take $\frac{1}{b+1}$ which is also less than $c$ and not a power of $2$, so we can assume $b$ is not a power of $2$. 
+
+    Now let us take the sum $d=x+\frac{1}{b}=\frac{mb+2^n}{2^nb}$. As $x<d<y$, $i(d)\in(a,b)$ since this translates over to the reals as $a<i(x)<i(d)<i(y)<b$. For $i(d)$ to be a member of $X$, $2^n$ would need to be divisible by $b$ but as $b$ is not a power of $2$, it contains at least one prime factor which is not $2$, and therefore is a member of $\bbR \setminus X$. 
+\end{proof}
+\end{enumerate}
+	
+\item In this exercise, we will prove that $\bbR$ is uncountable.
+  \begin{enumerate}
+  \item Prove that $\wp(\bbN)$ is uncountable (recall that $\wp(\bbN)$ is the set of all subsets of $\bbN$), if not done already in {\em Additional Exercise 1.12}.
+  \begin{proof}
+      In exercise 1.12 we have proved there is no bijection between a set and its power set.
+  \end{proof}
+  \item For $A\subset\bbN$ and $n\in\bbN$, let
+    \begin{align*}
+      C_{A,n}
+      & =
+      \left\{p\in\bbQ\;\middle\vert\; p < \sum_{i\in[n]\cap A} 10^{-i}\right\}.
+    \end{align*}
+    (Note that the sum above is finite.)
+
+    Prove that the set $C_A=\bigcup_{n\in\bbN} C_{A,n}$ is a Dedekind cut.
+    \begin{proof}
+        The sum is finite, and since each term in it is a rational, the sum is also a rational number. Therefore for $A\subset\bbN$ and $n\in\bbN$, let $q=\sum_{i\in[n]\cap A} 10^{-i}$ where $q\in \bbQ$. Therefore, $C_{A,n}=D_q$. Now we will show this union is a Dedekind Cut. To prove it is a Dedekind cut we will show it has the properties in the definition.\begin{enumerate}[(a)]
+            \item Non-trivial:
+            For some $A\subset \bbN$, $n\in\bbN$. $C_{A,n}$ is non empty, therefore $C_A$ is non empty.
+            \item Let $x\in C_A$ and $q\in\bbQ$ such that $x>q$. Then there exists a $n\in\bbN$ such that $x\in C_{A,n}$, so $q\in C_{A,n}$ and therefore $q\in C_a$.
+            \item Assume towards contradiction $s\in C_a$ is a last point. There exists a $n\in \bbN$ such that $s\in C_{A,n}$ so there must exist a $y\in C_{A,n}$ such that $y>s$. $y\in C_a$, therefore $s$ cannot be the last point.
+        \end{enumerate}
+    \end{proof}
+  \item Prove that if $A,B\subset\bbN$ are such that $A\neq B$, then $C_A\neq C_B$. Conclude that $\bbR$ is uncountable. 
+
+    \emph{Hint:} Let $m$ be the minimum element of the symmetric difference of $A$ and $B$, suppose 
+    without loss of generality that $m\in A\setminus B$, let
+    \begin{align*}
+        q_m = \frac{10^{-m}}{9} + \sum_{i\in[m-1]\cap A} 10^{-i}.
+    \end{align*}
+    and prove that $q_m\in C_A\setminus C_B$. 
+    \begin{proof}
+        Assume the hint. As $m\in A$, $C_{A,m}=\{p\in\bbQ\mid p < 10^{-m}+\sum_{i\in[m-1]\cap A} 10^{-i}\}$. Trivially, $\frac{10^{-m}}{9}<10^{-m}$, so $q_m\in C_{A,m}$ and therefore $q_m\in C_A$. Now we want to show that $q_m\notin C_B$. 
+        
+        As $m$ is the minimum of the symmetric difference, $[m-1]\cap A=[m-1]\cap B$. We also know that if $n,n'\in\bbN$ such that $n>n'$,(assuming that $([n]\setminus [n'])\cap A\neq\emptyset$) then the sum in the definition of $C_{A,n}$ is more than that of $C_{A,n'}$, as there are more terms added. Therefore, if we prove that $q_m\notin C_{B,m-1}$, it will not be in any set $C_{A,n}$ for $n\in\bbN$ such that $n<m$. This is trivially proven as $q_m>\sum_{i\in[m-1]\cap A} 10^{-i}=\sum_{i\in[m-1]\cap B} 10^{-i}$. 
+
+        Now we must prove that it is not an element, for any $n\in\bbN$ such that $n>m$, in $C_{B,n}$. We will assume that every $n>m$ is an element of $B$, as this would increase the sum at each step so this would be the maximum possible sum for each series. 
+        
+        Let us do this by induction on $n$, with the base case as $n=m+1$. In the base case $C_{B,n}=\{p\in\bbQ\mid p < \sum_{i\in[m+1]\cap B} 10^{-i}\}=\{p\in\bbQ\mid p < 10^{-m-1}+\sum_{i\in[m-1]\cap B} 10^{-i}\}$. As $10^{-m-1}<10^{m}/9$, $q_m\notin C_{B,n}$
+    \end{proof}
+  \end{enumerate}
+  \com{Of course, the exercise above also works replacing $10$ with any other natural that is at
+    least $3$. Replacing $10$ with $2$ still yields an uncountable subset of $\bbR$, but one has to
+    be careful as there are countably many collisions: for a finite nonempty set $A$, we have $C_A = C_B$ where $B = (A\setminus\{\max A\})\cup\{n\in\bbN \mid n > \max A\}$.}
+	
+	
+
+
+
+
+
+\end{enumerate}
+
+
+\end{document}

@@ -1,0 +1,834 @@
+\documentclass[11pt]{article}
+
+\usepackage{color}
+%\input{rgb} 
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage[all]{xy}
+\usepackage[mathcal]{eucal}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+%----------Commands----------
+
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+
+
+
+
+%% bold math capitals
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+
+%% blackboard bold math capitals
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+%% script math capitals
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+
+
+\renewcommand{\phi}{\varphi}
+
+\renewcommand{\emptyset}{\O}
+
+\providecommand{\abs}[1]{\lvert #1 \rvert}
+\providecommand{\bbNorm}[1]{\lVert #1 \rVert}
+
+
+\providecommand{\x}{\times}
+
+
+
+
+\providecommand{\ar}{\rightarrow}
+\providecommand{\arr}{\longrightarrow}
+
+
+
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+
+
+%----------Theorems----------
+
+%\newtheorem*{theorem}{Theorem}
+\newtheorem*{axiom}{Axiom}
+\newtheorem*{axioms}{Axioms}
+\newtheorem*{principle}{PMI} 
+%\newtheorem*{remark}{Remark}
+
+%\newtheorem*{definition}{Definition}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+
+
+\newcommand{\hide}[1]{{\color{red} #1}} 
+\newcommand{\com}[1]{{\color{blue} #1}} 
+\newcommand{\meta}[1]{{\color{green} #1}} 
+
+\numberwithin{equation}{subsection}
+
+%----------Title-------------
+
+%----------QED symbol and macros used in my journal work----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+
+\pagestyle{plain}
+
+\setcounter{section}{0} 
+%%---  sheet number for theorem counter
+
+\head{ MATH 161, Autumn 2025\\ SCRIPT 0: The Natural Numbers and Mathematical Induction} 
+
+
+We let ${\mathbb N} $ denote the {\em natural numbers}. So $${\mathbb N}=\{1,2,3,\cdots,n,\cdots\}.$$
+
+
+\begin{principle}[Principle of Mathematical Induction]  For each natural number $n$, let $P(n)$ be a proposition. 
+Suppose the following two results:
+\begin{center}
+\begin{tabular}{ll}
+(A) & $P(1)$ is true. \\
+(B) & For each natural number $k,$ if $P(k)$ is true, then $P(k+1)$ is also true. \\
+\end{tabular}
+\end{center}
+Then $P(n)$ is true for all natural numbers $n.$
+\end{principle}
+
+Statement (A) is called the base case and statement (B) is called the inductive step.  The assumption that $P(n)$ is true is called the inductive hypothesis.\medskip
+
+We assume that we have defined addition, multiplication and order on $\bbN$ so that all the usual properties hold (see Exercise 8 in the Additional Exercises section below).
+
+
+\begin{exercise}
+ Prove that for all natural numbers $n$,   
+\[
+6\left( 1^2 + 2^2 + 3^2 + \dotsm + n^2\right)  =n(2n + 1)(n + 1).
+\]
+\end{exercise}
+\begin{proof}
+    $\forall n \in \mathbb{R}, 6(1^2+2^2+3^2+...+n^2) = n(2n+1)(n+1)$
+    To prove this, we will use induction\\
+    The base case is n=1
+    \begin{equation}
+        6(1^2) = 1(2 \cdot 1+1)(1+1)\\
+        \iff 6=3\cdot2\\
+        \iff 6=6
+    \end{equation}
+    This shows the base case holds
+
+    The induction hypothesis is the assumption that the following statement is true
+    \begin{equation}
+        6(1^2+2^2+3^2+...+k^2) = k(2k+1)(k+1)
+    \end{equation}
+    To prove the inductive step, the following statement needs to be proved as a result of the inductive hypothesis
+    \begin{equation}
+        6(1^2+2^2+3^2+...+k^2+(k+1)^2) = (k+1)(2(k+1)+1)((k+1)+1)
+    \end{equation}
+    \begin{align}
+        &6(1^2+2^2+3^2+...+k^2+(k+1)^2)\\
+        &=6(1^2+2^2+3^2+...+k^2)+6(k+1)^2
+    \end{align}
+    Using the inductive hypothesis, we can substitute the first part of the statement
+    \begin{align}
+        &=k(2k+1)(k+1)+6(k+1)^2\\
+        &=(k+1)(k(2k+1)+6(k+1))\\
+        &=(k+1)(2k^2+k+6k+6)\\
+        &=(k+1)(2k^2+4k+3k+6)\\
+        &=(k+1)(2k+3)(k+2)\\
+        &=(k+1)(2(k+1)+1)((k+1)+1)
+    \end{align}
+    This shows that the inductive step is true, and the statement 
+    \begin{equation}
+        \forall n \in \mathbb{R}, 6(1^2+2^2+3^2+...+n^2) = n(2n+1)(n+1)
+    \end{equation}\\\\
+\end{proof}
+
+
+\begin{exercise}
+ Prove 
+\[
+\mbox{
+If $x>-1$, then $(1+x)^n\geq 1+nx$ for any natural number $n$.}
+\]
+(Note that although this script is focused on the natural numbers, your argument should hold for any real number $x>-1.$)
+
+\end{exercise}
+\begin{proof}
+    $x>-1 \implies (1+x)^n\ge 1+nx$\\
+    To prove this, we will use induction.\\
+    The base case is n=1
+    \begin{equation}
+        (1+x)^1\ge1+1\cdot x\\
+        \iff 1+x \ge 1+x\\
+    \end{equation}
+    This shows the base case holds.\\
+    The inductive hypothesis is the assumption that the following statement is true
+    \begin{equation}
+        x>-1\implies (1+x)^n\ge 1+nx
+    \end{equation}
+    To prove the inductive step, the following statement needs to be proved as a result of the inductive hypothesis
+    \begin{equation}
+        (1+x)^{n+1}\ge 1+nx
+    \end{equation}
+    \begin{align}
+        &(1+x)^{n+1} \ge 1 + (n+1)x\\
+        &\implies (1+x)^n(1+x) \ge 1 +(n+1)x        
+    \end{align}
+    Using the inductive hypothesis, we can make a substitution and the following statement
+    \begin{equation}
+        (1+nx)(1+x) \ge 1 +(n+1)x 
+    \end{equation}
+    If this statement is true, it implies the inductive step is true, as (according to inductive hypothesis)
+    \begin{equation}
+        (1+x)^{n}(1+x) \ge(1+nx)(1+x) \ge 1 +(n+1)x 
+    \end{equation}
+    This is the proof for the statement.
+    \begin{align}
+        &(1+nx)(1+x) \ge 1 +(n+1)x \\
+        &\implies 1+nx+x+nx^2 \ge 1 + nx+x\\
+        &\implies nx^2 \ge 0
+    \end{align}
+    This implies the inductive step is true, therefore by induction the proposition statement is true.\\\\
+\end{proof}
+
+
+
+\begin{exercise}
+ Prove  that if $A$ is a non-empty subset of $\bbN,$ then 
+ $A$ has a least element, i.e. there is some $n_0\in A$ such that for all $n$ in $A$ we have $n_0\leq n.$
+ 
+ {\it Hint: Argue by contradiction. Let $P(n)$ be the proposition that $1,2,\cdots, n \not\in A$.}
+\end{exercise}
+\begin{proof}
+    If $A\subset \mathbb{N}, A \ne \emptyset$ then $\exists n_0 \in A $ such that $\forall n \in A, n_0 \leq n$
+    To prove this, we will argue by contradiction, and prove by induction that if A has no least value, A must be empty. Let the proposition P(n) be
+    \begin{equation}
+        1,2,3,...,n \not \in A, 
+    \end{equation}
+    The base case is P(1), $1 \not \in A$\\
+    If one is an element in A, it must be the least value as there is no natural number less than one, therefore the base case holds.\\\\
+    The inductive hypothesis is the assumption P(n) is true which is $1, 2, 3,...,n \not \in A$.\\
+    This shows that $n+1\not \in$ A as there is no $m\in A$ such that $m<n+1$, so n+1 would be the least value. \\This proves the inductive step, and therefore if there is no least value, the set must be empty, proving that each set of natural numbers must have a least value.\\\\
+\end{proof}
+
+
+
+\begin{exercise}
+ Prove that if $n\geq 4$, then $n^2\leq 2^n$.
+\end{exercise}
+\begin{proof}
+    Let the proposition statement P(n) be ff $ \space n \in \mathbb{N}, n\ge 4,$ then $\space n^2 \leq 2^n$ \\
+    Induction will be used for this proof\\
+    The base case is P(4)
+    \begin{equation}
+        4^2 \leq 2^4 \leftarrow 16 \leq 16
+    \end{equation}
+    Therefore, the base case holds.\\
+    The inductive hypothesis is the assumption that the following statement which is P(k) is true.
+    \begin{equation}
+        k^2\leq 2^k
+    \end{equation}
+    The statement we need to prove is
+    \begin{align}
+        &(k+1)^2\leq2^{k+1}\\
+        &\iff k^2+2k+1\leq 2(2^k)\\
+        &\iff 2k+1\leq 2^k +(2^k-k^2)
+    \end{align}
+    Based on our assumption, $2^k-k^2\ge0$, so the following statement can be made
+    \begin{align}
+        &2k+1\leq 2^k \\ &\implies 2k+1\leq 2^k +(2^k-k^2)
+    \end{align}
+    Based on our assumption, $2k+1\leq k^2$ will imply the 1.0.25 is true as $2k+1\leq k^2 \leq 2^k $.\\
+    To prove the proposition Q(k) that for $k\in \mathbb{N}, k\ge4$ then $2k+1\leq k^2$ we will use induction.\\
+    The base case is Q(4).
+    \begin{align}
+        &2\cdot4+1\leq4^2\\
+        &\iff 8+1\leq 16\\
+        &\iff 9\leq16
+    \end{align}
+    Therefore, the base case is true.
+    The inductive hypothesis is the assumption that Q(m) is true. 
+    \begin{equation}
+        2m+1\leq m^2 \iff m^2-2m-1\ge 0
+    \end{equation}
+    To show the inductive step is true, we must prove Q(m+1), which is the following statement.
+    \begin{align}
+        &(m+1)^2-2(m+1)-1\ge 0\\
+        &\iff m^2+2m+1-2m-2-1\ge0\\
+        &\iff (m^2-2m-1) + (2m-1)\ge 0
+    \end{align}
+    Our inductive hypothesis says the first part of the statement $(m^2-2m-1) \ge 0$, and for $m\ge4, 2m-1$ is greater than 0. \\This shows the inductive step is true, and therefore so is the proposition Q(l), proving our original statement P(n)\\\\
+\end{proof}
+
+
+
+
+\begin{remark}
+From now on we assume that all the usual properties of $\bbN$ and $\bbZ$ hold. These are stated below. 
+\end{remark}
+
+
+
+Using $\bbN$ we can construct 
+$$\bbZ=\{\cdots,-3,-2,-1,0,1,2,3,\cdots\}= (-\bbN)\cup\{0\}\cup(\bbN),$$
+ where $-\bbN=\{-1,-2,-3,\cdots\}.$   We extend the definitions of addition and multiplication from $\bbN$ to $\bbZ$ in the usual way. 
+ (We omit the details. The method needed is similar to one we will
+ see when we construct $\bbQ$ from $\bbZ$ in a
+ rigorous manner.)
+ We define an ordering on $\bbZ$ as follows:  if  $a,b\in\bbZ$ then we define $a<b$ if $b=a+c,$ for some $x\in\bbN.$ 
+ We will also adopt the usual notation that $a<b$ is equivalent to $b>a.$ \newpage
+
+
+ {\bf Defining Properties of $\bbZ$.}
+
+  
+  \begin{enumerate}
+  \item If $n,m\in\bbZ$ then $n+m\in\bbZ$ and $n\cdot m\in\bbZ.$ \qquad {\bf Closure of addition and multiplication} \qquad
+  \item $n+m=m+n,$ for all $n,m\in \bbZ$\qquad{\bf Commutativity of addition}
+  \item $(n+m)+l=n+(m+l),$ for all $n,m,l\in\bbZ$ \qquad {\bf Associativity of addditon}
+  \item$m+0=m,$ for all $m\in\bbZ$\qquad  {\bf Existence of an additive identity}
+  \item $m+(-m)=0,$ for all $m\in \bbZ$\qquad {\bf Existence of additive inverses}
+  \item $m\cdot n=n\cdot m,$ for all $m,n\in\bbZ$\qquad {\bf Commutativity of multiplication}
+  \item $m\cdot(n\cdot l)=(m\cdot n)\cdot l,$ for all $m,n,l\in\bbZ$ \qquad {\bf Associativity of multiplication}
+  \item$m\cdot 1=m,$ for all $m\in\bbZ$\qquad {\bf Existence of a multiplicative identity}
+  \item$m\cdot (n+l)=m\cdot n+m\cdot l,$ for all $m,n,l\in\bbZ$ \qquad {\bf Distributivity} 
+  \item If $a>b$ and $c\in\bbZ$ then $a+c>b+c$. Moreover, if $a>0$ and $b>0,$ then $a+b>0.$
+  \item If $a>b$ and $c>0$ then $ac>bc$.
+  \item For any two integers $a,b\in\bbZ,$ exactly one of $a<b,a=b,$ or $a>b$ is true. \qquad{\bf Trichotomy}
+  \item The set $\bbN\subset\bbZ$ (which consists exactly of those integers greater than $0$)
+ satisfies the {\bf Principle of Mathematical Induction}.
+ \end{enumerate}   
+
+
+\begin{remark} These are ``defining properties'' in the  sense that
+any structure satisfying these properties must have a one-to-one correspondence with $\bbZ$ that respects $+$, $\cdot$ and $<$. (The definition of 
+a one-to-one correspondence will be formalized 
+in Script 1.)
+Some consequences of the defining properties are given in the additional exercises below. In particular Additional Exercise 2 includes the cancellation properties for the integers.
+\end{remark}
+  \newpage
+ 
+
+
+\begin{center}
+ {\em Additional Exercises}
+ 
+ {\em In all exercises you are expected to prove your answer, unless explicitly stated otherwise.}
+ 
+ \end{center}
+ \begin{enumerate}
+ 
+
+\item Prove the following variants of the Principle of Mathematical Induction:
+\begin{enumerate}
+\item For each $n\in {\mathbb N}$, let $P(n)$ be a proposition and let $n_0$ be some natural number. 
+Suppose the following two results:
+\begin{center}
+\begin{tabular}{ll}
+(A) & $P(n_0)$ is true. \\
+(B) & For each natural number $k\geq n_0,$ if $P(k)$ is true, then $P(k+1)$ is also true. \\
+\end{tabular}
+\end{center}
+Then $P(n)$ is true for all natural numbers $n$ such that $n\geq n_0.$
+\begin{proof}
+    A variant of induction where P(n) is true for all $n\ge n_0, n\in \mathbb{N}$.\\
+    The following statements can be assumed.\\
+    1. Induction is a method of proof for $n>1$.\\
+    2. P($n_0$) is true.\\
+    3. For $k\in \mathbb{N}, k \ge n_0$ if P(k) is true, P(k+1) is true.\\\\
+    The proof for this is the following.\\
+    For $n\in \mathbb{N}$, let G(n) be the proposition that $P(n+n_0-1)$ is true.\\
+    G(1) is true, as it is the proposition that $P(n_0)$ is true, so it is correct.\\
+    $G(n) \implies G(n+1)$ is true as is means $P(n+n_0-1)\implies P(n+n_0)$, which can be rewritten as $P(k)\implies P(k+1)$ where $k=n+n_0-1$. As induction is a valid method of proof, $G(n)$ is true, and therefore $P(n)$ is true for the same range.\\
+    This shows that induction starting for natural numbers $n\ge n_0$ is correct.
+\end{proof}
+
+\item 
+For each $n\in {\mathbb N}$, let $P(n)$ be a proposition. 
+Suppose the following two results:
+\begin{center}
+\begin{tabular}{ll}
+(A) & $P(1)$ is true. \\
+(B) & For each natural number $k,$ if $P(r)$ is true for all $r$ such that $1\leq r\leq k$, \\  & then $P(k+1)$ is true.
+\end{tabular}
+\end{center}
+Then $P(n)$ is true for all natural numbers $n.$
+\begin{proof}
+    A variant of induction where P(n) is true for all n if for all $k\in \mathbb{N}, 1\leq r\leq k$ P(r) is true, P(k+1) is true\\
+    The following statements can be assumed.\\
+    1. Induction is a method of proof.\\
+    2. P($n_0$) is true.\\
+    3. For $k\in \mathbb{N}, 1\leq r \leq k$ if P(r) is true, P(k+1) is true.\\\\
+    The proof for this is the following.\\
+    For $n\in \mathbb{N}$, let G(n) be the proposition that $P(1), P(2), P(3)....P(n)$ is true.\\
+    G(1) is true, as it is the proposition that $P(1)$ is true, so it is correct.\\
+    $G(n) \implies G(n+1)$ is true as is means $P(1), P(2),...,P(n)\implies P(n+1)$, which can be rewritten as $\forall r\in \mathbb{N},1\leq r \leq k P(r)\implies P(k+1)$, which is one of the assumptions.\\
+    As we know induction is true $G(n)$ is true, which proves $P(n)$ will also be true.
+\end{proof}
+
+
+\end{enumerate} 
+ 
+ 
+ \item Using the Defining Properties of ${\mathbb Z},$ prove each of the following:
+  \begin{enumerate}
+  \item[a)] Given $m,n,l\in\bbZ$, if $m+n=l+n$ then $m=l$ \qquad {\bf Cancellation law for addition}
+  \item[b)] Given $m,n,l\in\bbZ, n\neq 0,$ if $m\cdot n=l\cdot n$ then $ m=l$\qquad {\bf Cancellation law for multiplication}
+   \item[c)] $m\cdot 0=0,$ for all $m\in\bbZ$ 
+  \item[d)] $m\cdot (-1)=-m,$ for all $m\in \bbZ$
+  \item[e)] If $ab=0$ then  $a=0 $ or $b=0.$ 
+\item[f)] The additive and multiplicative identities are unique, as are additive inverses. 
+ \end{enumerate} 
+
+
+ 
+ \item Show that, for every natural number $n,$
+ \begin{enumerate}
+ \item[i)] $$\sum_{i=1}^n i =\frac{n(n+1)}{2}$$
+\begin{proof}
+    For every natural number n let P(n) be the following proposition.
+    \begin{equation}
+        \sum_{i=1}^ni = \frac{n(n+1)}{2}
+    \end{equation}
+    The proof will be done through induction. The base case is P(1).
+    \begin{align}
+        &\sum_{i=1}^1i = \frac{1(1+1)}{2}\\
+        &\iff 1 = \frac{1\cdot2}{2}\\
+        &\iff 1=1
+    \end{align}
+    The base case holds. The inductive hypothesis is the assumption that the following statement, which is P(k), is true.
+    \begin{equation}
+        \sum_{i=1}^ki = \frac{k(k+1)}{2}
+    \end{equation}
+    To prove the inductive step the following statement, P(k+1), must be proved.
+    \begin{equation}
+        \sum_{i=1}^{k+1}i = \frac{(k+1)((k+1)+1)}{2}
+    \end{equation}
+    The expansion of the sum on the left side would be the following sequence
+    \begin{equation}
+        \sum_{i=1}^{k+1}i
+        =1+2+3+...+k+(k+1)
+    \end{equation}
+    Using the inductive hypothesis, we can make a substitution.
+    \begin{align}
+        &\sum_{i=1}^{k+1}i
+        =\frac{k(k+1)}{2}+k+1\\
+        &=\frac{k(k+1)}{2}+\frac{2(k+1)}{2}\\
+        &=\frac{(k+2)(k+1)}{2}\\
+        &=\frac{(k+1)((k+1)+1)}{2}
+    \end{align}
+    This shows the inductive step is true, therefore by mathematical induction P(n) is true for all natural numbers.
+\end{proof}
+
+ \item[ii)] $$\sum_{i=1}^n i^3 = \frac{n^2 (n+1)^2}{4}.$$
+\begin{proof}
+    For every natural number n let P(n) be the following proposition.
+    \begin{equation}
+        \sum_{i=1}^ni^3 = \frac{n^2(n+1)^2}{4}
+    \end{equation}
+    The proof will be done through induction. The base case is P(1).
+    \begin{align}
+        &\sum_{i=1}^1i^3 = \frac{1^2(1+1)^2}{4}\\
+        &\iff 1 = \frac{1\cdot2^2}{4}\\
+        &\iff 1=\frac{4}{4}\\
+        &\iff 1=1
+    \end{align}
+    The base case holds. The inductive hypothesis is the assumption that the following statement, which is P(k), is true.
+    \begin{equation}
+        \sum_{i=1}^ki^3 = \frac{k^2(k+1)^2}{4}
+    \end{equation}
+    To prove the inductive step the following statement, P(k+1), must be proved.
+    \begin{equation}
+        \sum_{i=1}^{k+1}i = \frac{(k+1)^2((k+1)+1)^2}{4}
+    \end{equation}
+    The expansion of the sum on the left side would be the following sequence
+    \begin{equation}
+        \sum_{i=1}^{k+1}i
+        =1^3+2^3+3^3+...+k^3+(k+1)^3
+    \end{equation}
+    Using the inductive hypothesis, we can make a substitution.
+    \begin{align}
+        &\sum_{i=1}^{k+1}i^3
+        =\frac{k^2(k+1)^2}{4}+(k+1)^3\\
+        &=\frac{k^2(k+1)^2}{4}+\frac{(4k+4)(k+1)^2}{4}\\
+        &=\frac{(k^2+4k+4)(k+1)^2}{4}\\
+        &=\frac{(k+1)^2(k+2)^2}{4}\\
+        &=\frac{(k+1)^2((k+1)+1)^2}{4}
+    \end{align}
+    This shows the inductive step is true, therefore by mathematical induction P(n) is true for all natural numbers.
+\end{proof}
+
+ \end{enumerate}
+ 
+ \item Show that
+\[1+3+3^2+\ldots +3^{n-1}=\frac{3^n-1}{2}\]
+for every natural number $n.$
+Give two proofs of this:
+one by induction and one not.
+
+More generally, show that if $x\neq 1$ is a real number and $n$ is a natural number, then
+\begin{align*}
+  1 + x + x^2 + \cdots + x^{n-1} = \frac{x^n - 1}{x - 1}.
+\end{align*}
+\begin{proof}
+    Let P(n) be the following proposition for $n\in \mathbb{N}, x\in \mathbb{R}, x\not =1$\\
+    \begin{equation}
+        1 + x + x^2 + \cdots + x^{n-1} = \frac{x^n - 1}{x - 1}
+    \end{equation}
+    First, proof by induction.\\\\
+    The base case P(1)\\
+    \begin{align}
+        &1=\frac{x^1-1}{x-1}\\
+        &\iff 1=1
+    \end{align}
+    The base case holds. The inductive hypothesis is that the following statement, P(k), is true.
+    \begin{equation}
+         1 + x + x^2 + \cdots + x^{k-1} = \frac{x^k - 1}{x - 1}
+    \end{equation}
+    To prove the inductive step, we need to prove the following statement.
+    \begin{equation}
+        1 + x + x^2 + \cdots + x^{k-1} +x^k = \frac{x^{k+1} - 1}{x - 1}
+    \end{equation}
+    A substitution can be made on the left side of the equation based on the inductive hypothesis.
+    \begin{align}
+        &\frac{x^k - 1}{x - 1} +x^k\\
+        &=\frac{x^k - 1}{x - 1} +\frac{x^k(x - 1)}{x - 1}\\
+        &=\frac{x^k - 1+x^{k+1}-x^k}{x - 1}\\
+        &=\frac{x^{k+1}-1}{x - 1}
+    \end{align}
+    Therefore, the inductive step holds and the statement is true.\\\\
+    To prove it by an alternative method, we can rewrite it as the following summation.
+    \begin{equation}
+        \sum^n_{i=1}x^{i-1} =  \frac{x^n - 1}{x - 1}
+    \end{equation}
+    The following operations can be followed the left side
+    \begin{align}
+        \sum^n_{i=1}x^{i-1}&=\sum^n_{i=1}\frac{x^{i-1}(x-1)}{x-1}\\
+        &=\sum^n_{i=1}\frac{x^i-x^{i-1}}{x-1}\\
+        &=\sum^n_{i=1}\frac{x^i}{x-1}-\sum^n_{i=1}\frac{x^{i-1}}{x-1}
+    \end{align}
+    Each summation has its own sequence.
+    \begin{equation}
+        \sum^n_{i=1}\frac{x^{i}}{x-1} = \frac{1}{x-1}\cdot(x+x^2+\cdots+x^{n-1}+x^n)
+    \end{equation}
+    \begin{equation}
+        \sum^n_{i=1}\frac{x^{i-1}}{x-1} = \frac{1}{x-1}\cdot(1+x+x^2+\cdots+x^{n-1})
+    \end{equation}
+    When the summations are subtracted from each other, the terms group up and equate to 0, leaving 2 terms at the end.
+    \begin{align}
+        &\sum^n_{i=1}\frac{x^i}{x-1}-\sum^n_{i=1}\frac{x^{i-1}}{x-1}\\&=\frac{1}{x-1}\cdot(-1+(x-x)+(x^2-x^2)+\cdots+(x^{n-1}-x^{n-1})+x^n)\\
+        &=\frac{1}{x-1}\cdot(x^n-1)\\
+        &=\frac{x^n-1}{x-1}
+    \end{align}
+\end{proof}
+
+\item Show that any natural number $n\geq 22$
+can
+be written
+as $3a+11b$
+where $a$ and $b$ are both integers.
+
+\item Let $n$ be a natural number and let $k$ be either $0$ or a natural number with $k\leq n.$ Define
+$$ \left(\begin{array}{c} n\\ k\end{array}\right)=\frac{n!}{k!(n-k)!},$$
+where $k!=1\times 2\times\times\cdots \times k,$ for $k\geq 1,$ and $0!=1.$ 
+Show that 
+
+$$
+(x+y)^n  = \sum_{k=0}^n  \left(\begin{array}{c} n\\ k\end{array}\right) x^{n-k}y^k,$$
+for all $n\in\bbN.$
+\begin{proof}
+    $\forall n \in \mathbb{N}$ let P(n) be the proposition for $x, y \in \mathbb{R}$ 
+    \begin{equation}
+        (x+y)^n  = \sum_{k=0}^n  \left(\begin{array}{c} n\\ k\end{array}\right) x^{n-k}y^k
+    \end{equation}
+    Worked on this with Gaston\\
+    Let us prove this equation first.
+    \begin{equation}
+        \left(\begin{array}{c} n\\ k\end{array}\right) + \left(\begin{array}{c} n\\ {k+1}\end{array}\right) = \left(\begin{array}{c} {n+1}\\ {k+1}\end{array}\right)
+    \end{equation}
+    The left side can be rewritten using the the definition provided.
+    \begin{align}
+        &\left(\begin{array}{c} n\\ k\end{array}\right) + \left(\begin{array}{c} n\\ {k+1}\end{array}\right)\\
+        &=\frac{n!}{k!(n-k)!}+\frac{n!}{(k+1)!(n-k-1)!}\\
+        &=\frac{n!(k+1)}{(k+1)!(n-k)!}+\frac{n!(n-k)}{(k+1)!(n-k)!}\\
+        &=\frac{n!(k+1+n-k)}{(k+1)!(n-k)!}\\
+        &=\frac{n!(n+1)}{(k+1)!((n+1)-(k+1))}\\
+        &=\frac{(n+1)!}{(k+1)!((n+1)-(k+1))}\\
+        &=\left(\begin{array}{c} {n+1}\\ {k+1}\end{array}\right)
+    \end{align}
+    To do the induction on P(n), lets start with P(1). 
+    \begin{align}
+        &(x+y)^1=\sum_{k=0}^1\left(\begin{array}{c} 1\\ k\end{array}\right) x^{1-k}y^k\\
+        \iff&x+y=\left(\begin{array}{c} 1\\ 0\end{array}\right)\cdot x^1y^0+\left(\begin{array}{c} 1\\ 1\end{array}\right)\cdot x^0y^1\\
+        \iff&x+y=x+y
+    \end{align}
+    Therefore, the base case holds. The inductive hypothesis is the assumption that the following statement, P(n), is true for all $n\in \mathbb{N}$
+    \begin{equation}
+        (x+y)^n  = \sum_{k=0}^n  \left(\begin{array}{c} n\\ k\end{array}\right) x^{n-k}y^k
+    \end{equation}
+    To prove the inductive step, we need to prove the following equation.
+    \begin{equation}
+        (x+y)^{n+1}  = \sum_{k=0}^{n+1}  \left(\begin{array}{c} n+1\\ k\end{array}\right) x^{n+1-k}y^k
+    \end{equation}
+    To do this, we will begin by rewriting the left side of the equation, followed by a substitution based on the hypothesis.
+    \begin{align}
+        (x+y)^{n+1}&=(x+y)^n(x+y)\\
+        &=(x+y)\cdot\sum_{k=0}^n  \left(\begin{array}{c} n\\ k\end{array}\right) x^{n-k}y^k\\
+        &=\sum_{k=0}^n  \left(\begin{array}{c} n\\ k\end{array}\right) x^{n+1-k}y^k+\sum_{k=0}^n  \left(\begin{array}{c} n\\ k\end{array}\right) x^{n-k}y^{k+1}
+    \end{align}
+    We can remove the first term of the first summation and the last term of the second summation, followed by a re-index of the summations.
+    \begin{align}
+        &=x^{n+1}+\sum_{k=1}^n  \left(\begin{array}{c} n\\ k\end{array}\right) x^{n+1-k}y^k+\sum_{k=0}^{n-1}  \left(\begin{array}{c} n\\ k\end{array}\right) x^{n-k}y^{k+1} + y^{n+1}\\
+        &=x^{n+1}+\sum_{k=1}^n  \left(\begin{array}{c} n\\ k\end{array}\right) x^{n+1-k}y^k+\sum_{k=0}^{n-1}  \left(\begin{array}{c} n\\ k-1\end{array}\right) x^{n-k-1}y^{k} + y^{n+1}\\
+        &=x^{n+1}+\sum_{k=1}^n  (\left(\begin{array}{c} n\\ k\end{array}\right)+\left(\begin{array}{c} n\\ k-1\end{array}\right)) x^{n+1-k}y^k+y^{n+1}\\
+    \end{align}
+    Using the equation we proved earlier, this can be simplified.
+    \begin{equation}
+        =x^{n+1}+\sum_{k=1}^n  \left(\begin{array}{c} n+1\\ k\end{array}\right) x^{n+1-k}y^k+y^{n+1}
+    \end{equation}
+    We can then recombine the terms into this sequence, and re index the summation.
+    \begin{equation}
+        \sum_{k=0}^{n+1}  \left(\begin{array}{c} n+1\\ k\end{array}\right) x^{n+1-k}y^k
+    \end{equation}
+    This proves the inductive step, therefore P(n) is true for all $n\in \mathbb{N}$
+\end{proof}
+
+
+
+
+\item Let $a,b\in\bbZ.$ We say that $b$ is {\em divisible} by $a$ if there is an integer $m$ such that $b=ma.$ It is easily shown that
+\begin{enumerate}
+\item[i)] if both $b_1$ and $b_2$ are divisible by $a,$ then so is their sum;
+\item[ii)] if $b$ is divisible by $a,$ then so is $kb,$ for any integer $k.$
+\end{enumerate}
+Assuming these two results, prove that $2^{n+2}+3^{2n+1}$ is divisible by 7 for all natural numbers $n.$
+
+
+
+
+\item {\em The point of this problem is to introduce the axiomatic definition of the natural numbers and the formal definitions of addition, multiplication and order for the natural numbers and prove some of their basic properties. Consequently you should only work with the definition of $\bbN$ and the definitions/information given in the question and should NOT be appealing to the defining 
+properties of the integers given above in the script.}
+
+
+
+
+\begin{axioms}[Peano's Postulates]
+The natural numbers are defined as a set ${\mathbb N}$ together with a unary 
+``successor" function $S:{\mathbb N}\rightarrow {\mathbb N}$
+and a special element $1\in {\mathbb N}$ satisfying the following postulates:
+
+\begin{tabular}{ll}
+I.  & $1\in {\mathbb N}$.  \\
+
+II. &  If $n\in {\mathbb N}$, then $S(n)\in {\mathbb N}$.  \\
+
+III.  &  There is no $n\in {\mathbb N}$ such that $S(n)=1$.  \\
+
+IV.  &  If $n, m\in {\mathbb N}$ and $S(n)=S(m)$, then $n=m$.  \\
+
+V. &  If $A\subset {\mathbb N}$ is a subset satisfying the two properties: \\
+& \phantom{MMM}  $\bullet$ $1\in A$ \\
+
+& \phantom{MMM} $\bullet$ if $n\in A$, then $S(n)\in A$, \\
+
+& then $A={\mathbb N}$. \\
+\end{tabular}
+\end{axioms}
+
+\begin{enumerate}
+
+
+
+
+
+\item  
+
+Define a special element $0\not\in\bbN$ and define $\bbN_0=\bbN\cup\{0\}.$  Let $s:\bbN_0 \longrightarrow \bbN$ be defined by 
+\begin{eqnarray*}
+s(0) & = & 1\\
+s(n) & = & S(n),\ \text{for}\ n\in\bbN,
+\end{eqnarray*}
+where $S$ is the successor function defined in Peano's Postulates.
+
+\begin{definition}
+We define addition $x+y,$ for $x,y\in \bbN_0,$ inductively on $y$ by 
+\begin{eqnarray*}
+x+0 & = & x\\
+x+s(y) & = & s(x+y).
+\end{eqnarray*}
+\end{definition}
+
+Prove that $x+1=s(x),$ for all $x\in \bbN_0.$
+
+\item Prove that the Principle of Mathematical Induction follows from Peano's Postulates.
+
+
+\begin{theorem} The following facts all hold.  
+ \begin{enumerate}
+ \item If $x,y\in \bbN_0$ then  $x+y\in  \bbN_0.$
+ \item $0+x=x,$ for all $x\in \bbN_0.$
+ \item (Commutative Law) $x+y=y+x,$ for all $x,y\in  \bbN_0.$
+ \item (Associative Law) $x+(y+z)=(x+y)+z,$ for all $x,y,z\in  \bbN_0.$
+ \item Given $x,y,z\in\bbN_0,$ if  $x+y=x+z$ then $y=z.$
+ \end{enumerate} 
+ \end{theorem}
+ 
+ \begin{proof}  The proof of each part involves induction. Try it! 
+ \end{proof}
+ 
+ \item 
+ \begin{definition}
+ We define multiplication $x\cdot y,$ for $x,y\in \bbN_0,$ inductively on $\bbN_0$ by
+ \begin{eqnarray*}
+ x\cdot 0 & = & 0\\
+ x\cdot s(y) & = & x\cdot y + x.
+ \end{eqnarray*}
+ \end{definition}
+ 
+
+ 
+ Prove that $x\cdot 1=x,$ for all $x\in \bbN_0.$
+ 
+( Note: you may use any results that you like from the theorem in part a) above.  Induction isn't necessary.)
+
+ 
+\item
+ 
+ \begin{definition}
+ We define $<$ on $\bbN_0$ by 
+ $$x<y\ \text{ if, and only if,}\  y=x+u,\text{ for some }u\in\bbN.$$
+ \end{definition}
+ \begin{enumerate}
+	\item Prove that $1<n$ for all $n\in\bbN, n\neq 1.$
+	\item Prove that if $a, x, y\in\bbN$ with $x < y$ then $a\cdot x < a \cdot y$.
+\end{enumerate}
+
+\item
+
+\begin{definition}
+For $n\in \bbN$ and $k\in\bbN_0,$ we define $n^k$ inductively by
+\[n^0=1,\]
+\[n^{k+1}=n\cdot n^k.\]
+\end{definition}
+ 
+
+\begin{enumerate}
+\item Prove that $n<n^2$ for all $n\in\bbN\backslash\{1\}.$  
+\item Prove that $n^k<n^{k+1}$ for all $n\in\bbN\backslash\{1\}.$
+\end{enumerate}
+
+
+
+
+\end{enumerate}
+ 
+ \end{enumerate}
+
+
+
+
+\end{document}

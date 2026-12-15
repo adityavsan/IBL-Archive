@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+%\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+%\usepackage{stmaryrd}
+%\usepackage[all]{xy}
+\usepackage[mathcal]{eucal} % changes meaning of \mathcal
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim} %%includes comment environment
+\usepackage{fullpage} %%smaller margins
+
+%----------Commands----------
+%%penalizes orphans
+\clubpenalty = 9999
+\widowpenalty = 9999
+
+%% blackboard bold math capitals
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\O}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\bridge}{bridge}
+
+% Start for Sheet 14
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vz}{\mathbf{z}}
+\newcommand{\va}{\mathbf{a}}
+% End for Sheet 14
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+\numberwithin{equation}{subsection}
+
+%----------Editting----------
+
+%\newcommand{\hide}[1]{} % for student version
+%\newcommand{\com}[1]{} % for student version
+%\newcommand{\meta}[1]{} % for removing meta comments in the script
+
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+\newcommand{\meta}[1]{{\color{green} #1}} % for making notes about the script that are not intended to end up in the script
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+	
+
+\head{Math 163, Spring 2026\\ SCRIPT 14: Integrals and Derivatives}
+
+%%--- sheet number for theorem counter
+\setcounter{section}{14}
+\setcounter{theorem}{0}
+
+\newcommand{\lims}[2]{\lim\limits_{#1 \to #2}}
+
+\begin{theorem} 
+	Suppose that $f$ is integrable on $[a, b]$. Define $F\colon [a, b] \to \bbR$ by
+	\[
+		F(x) = \int_{a}^{x} f.
+	\]
+	If $f$ is continuous at $p \in (a, b)$, then $F$ is differentiable at $p$ and
+	\[
+		F'(p) = f(p).
+	\]
+	If $f$ is continuous at $a,$ $F'_{+}(a)$ exists and equals $f(a).$ Similarly, if $f$ is continuous at $b,$ $F'_{-}(b)$ exists and equals $f(b).$ 
+    \begin{proof}
+        We want to show that $F'(p)=\lims{x}{p}\frac{\int_{a}^{x} f-\int_{a}^{p} f}{x-p}$ is $f(p)$. Take an $\epsilon>0$, and we can simplify \begin{equation}
+            \int_{a}^{x} f-\int_{a}^{p} f=\int_{a}^{x} f-\int_{a}^{x}f-\int_{x}^{p} f=-\int_{x}^{p} f=\int^x_pf.
+        \end{equation}
+
+        Let $A=\frac{\int^x_pf}{x-p}$. Therefore we can show this limit by showing that there exists a $\delta$ such that if $0<|x-p|<\delta$, then $|A-f(p)|<\epsilon.$ We want to show the first term in the absolute of the inequality $|A-f(p)|<\epsilon$ is below bounded by $i=\inf(\{f(y)\mid y\text{ is between $x$ and $p$}\}$ and $s=\sup(\{f(y)\mid y\text{ is between $x$ and $p$}\}$. Consider a partition $P=\{x,p\}$, and we can split this into 2 cases:\begin{enumerate}
+            \item $x<p$\\
+            If $x<p$, then we have that $A=\frac{-\int^p_xf}{x-p}$ We can see based on the partition that $m_i(f)(p-x)\leq\int^p_xf\leq M_i(f)(p-x)$, and we can divide the number by $p-x$, and we get $m_i(f)\leq A\leq M_i(f)$.
+            \item $x>p$\\
+            When $x>p$, we get $m_i(f)(x-p)\leq\int^x_pf\leq M_i(f)(x-p)$, so $m_i(f)\leq A\leq M_i(f)$.
+        \end{enumerate}
+        
+
+        Now we can use the continuity of $f$ to choose the $\delta$. Let us set $\delta$ such that if $0<|y-p|<\delta$, then $|f(y)-f(p)|<0.5\epsilon$. This means that $s\leq f(p)+0.5\epsilon$, and $i\geq f(p)-0.5\epsilon$. Now $s\leq f(p)+0.5\epsilon$ implies $s-f(p)\leq 0.5\epsilon$, and as $A\leq s$, $A-f(p)\leq 0.5\epsilon<\epsilon$. The other inequality rearanges to $f(p)-i\leq 0.5\epsilon$, and as $i\leq A$ which means $-i\geq -A$, $f(p)-A\leq 0.5\epsilon<\epsilon$. This means that for this $\delta$, we have $|A-f(p)|<\epsilon.$
+
+        Now we will assume $f$ is continuous at $a$, and show $F'_+(a)=f(a)$. Consider an $\epsilon>0$, and we want to show there is a $\delta$ such that if $0<x-a<\delta$, then $|\frac{\int^x_af-\int^a_af}{x-a}-f(a)|<\epsilon$. Let $A=\frac{\int^x_af-\int^a_af}{x-a}=\frac{\int^x_af}{x-a}$. Let $i$ and $s$ be the infimum and supremum of $f([a,x])$. From a similar proof as the second case of the first part, we get $i\leq A\leq s$. We can use the continuity of $f$ at $a$ to select the $\delta$ again such that $|f(y)-f(a)|<0.5\epsilon$. This means $s\leq f(a)+0.5\epsilon$ and $i\geq f(a)-0.5\epsilon$. And we can do the same proof as above to show $|A-f(a)|<\epsilon$ for this $\delta.$
+
+        Now assume $f$ is continuous at $b$, and we will show $F'_-(b)=f(b)$. The proof is similar to what we have done before, and using the same simplification we did in statement 14.0.1, we just need to show for an arbitrary $\epsilon>0$, there exists a positive $\delta$ such that if $-\delta<x-b<0$, then, for $A=\frac{\int^b_xf}{b-x}$, $|A-f(b)|<\epsilon$. Let $s$ and $i$ be the supremum and infimum of $f([x,b])$, and we can show these bound it with the partition $P=\{x,b\}$. We can compute $L(f,P)=i(b-x)$ and $U(f,P)=s(b-x)$, and divide the inequality $L(f,P)\leq \int^b_xf\leq U(f,P)$ through by $b-x$ to get $i\leq A\leq s$ . Again, set the $\delta$ such that $|f(y)-f(b)|<0,5\epsilon$, and we can do the same proof as above to get $|A-f(b)|<\epsilon.$
+    \end{proof}
+\end{theorem}
+
+\begin{proof}
+    Let $\epsilon > 0$. Because $f$ is continuous at $p \in [a, b]$, there exists a $\delta > 0$ such that for all $t \in [a, b]$ with $|t - p| < \delta$, we have $|f(t) - f(p)| < \epsilon$.
+
+    For any $x \in [a, b]$ with $0 < |x - p| < \delta$, we can express the constant $f(p)$ as $\frac{1}{x - p} \int_{p}^{x} f(p)$. Using the linearity of integrals, we rewrite the difference quotient as:
+    $$ \left| \frac{F(x) - F(p)}{x - p} - f(p) \right| = \left| \frac{1}{x - p} \int_{p}^{x} f(t) - \frac{1}{x - p} \int_{p}^{x} f(p) \right| = \left| \frac{1}{x - p} \int_{p}^{x} (f(t) - f(p)) \right| $$
+
+    By applying the triangle inequality for integrals and leveraging our $\delta$ bound, we get:
+    $$ \left| \frac{F(x) - F(p)}{x - p} - f(p) \right| \leq \frac{1}{|x - p|} \left| \int_{p}^{x} |f(t) - f(p)| \right| < \frac{1}{|x - p|} \left| \int_{p}^{x} \epsilon \right| = \epsilon $$
+
+    This immediately proves that $\lim_{x \to p} \frac{F(x) - F(p)}{x - p} = f(p)$, so $F'(p) = f(p)$.
+
+    Because this bound holds for any $x, t \in [a, b]$ strictly within $\delta$ of $p$, restricting $x > a$ directly proves the right-sided limit $F'_{+}(a) = f(a)$, and restricting $x < b$ directly proves the left-sided limit $F'_{-}(b) = f(b)$ without needing separate proofs.
+\end{proof}
+
+\begin{remark}
+
+Thus we have that if $f$ is continuous on $[a,b],$ 
+$F$ is differentiable on $[a,b]$ and $F'(p)=f(p),$ for all $p\in [a,b],$ (where at the endpoints we understand that the derivative should be interpreted as the one-sided derivative).
+\end{remark}
+
+
+\begin{corollary}
+	Let $f$ be continuous on $[a, b]$. Suppose that there is a function $G$ that is continuous on $[a, b]$ and differentiable on $(a, b)$ and such that $f = G'$ on $(a, b)$. Then
+	\[
+		\int_{a}^{b} f = G(b) - G(a).
+	\]
+    \begin{proof}
+        If $f$ is continuous on $[a,b]$, we know it is integrable from theorem 13.19. We can then apply theorem 14.1 to get, for $F:[a,b]\to \bbR$, defined as $F(x)=\int^x_af$, the result that $F'=f$ and $$\int^b_af=\int^b_af+\int^a_af=F(b)-F(a).$$
+
+        Based on a previous theorem, as $G'=F'$, $G(x)+c=F(x)$ for some $c\in\bbR$, so we can use this to rewrite the above equality:$$\int^b_af=F(b)-F(a)=G(b)+c-G(a)-c=G(b)-G(a).$$
+    \end{proof}
+\end{corollary} 
+
+We now prove a more general version of this corollary, relaxing the condition on $f$ from continuity to integrability. The following lemma will be useful.
+
+
+
+\begin{lemma} 
+	Suppose that $f\colon [a, b] \to \bbR$ is integrable and that $\Omega$ is a number satisfying
+	\[
+		L(f, P) \leq \Omega \leq U(f, P) \qquad \text{for every partition $P$ of $[a, b]$.}
+	\]
+
+	Then 
+	\[
+		\int_{a}^{b} f = \Omega.
+	\]
+    \begin{proof}
+        The condition $\Omega$ satisfies is also statisfied by $U(f)$ and $L(f)$. Now assume towards contradiction that $U(f)\neq \Omega$. We can divide this into cases.\begin{enumerate}
+            \item $\Omega>U(f)$\\
+            There must exist some $P$ such that $\Omega>U(f,P)\geq U(f)$ from the properties of the infimum, so this is a contradiction.
+            \item $\Omega<L(f)$\\
+            There must exist some $P$ such that $\Omega<L(f,P)\leq L(f)$ from the properties of the supremum, so this is a contradiction.
+        \end{enumerate}
+    \end{proof}
+\end{lemma}
+
+\begin{theorem} 
+	Let $f$ be integrable on $[a, b]$. Suppose that there is a function $G$ that is continuous on $[a, b]$ and differentiable on $(a, b)$ and such that $f = G'$ on $(a, b)$. Then
+	\[
+		\int_{a}^{b} f = G(b) - G(a).
+	\]
+    \begin{proof}
+        We want to show that $G(b)-G(a)=\Omega$ in the previous lemma. To do that, consider an arbitrary partition $P$, and the value of $U(f,P)$. We can compute this to $$U(f,P)=\sum^n_{i=1}M_i(f)(t_i-t_{i-1}).$$ Now we can use the mean value theorem to get, for $\lambda_i\in [t_{i-1},t_i]$, $G(t_i)-G(t_{i-1})=G'(\lambda_i)(t_i-t_{i-1})$. As $G'=f$, we know that $$G(b)-G(a)=\sum^n_{i=1}G(t_i)-G(t_{i-1})=\sum^n_{i=1}f(\lambda_i)(t_i-t_{i-1}).$$
+        As $\lambda_i\in [t_{i-1},t_i]$, we know $M_i(f)\geq f(\lambda_i)$ since $M_i(f)$ is the supremum. This means $U(f,P)\geq G(b)-G(a)$ as each component of the sum of $U(f,P)$ is greater than the the sum of $G(b)-G(a).$
+
+        Similarly, $L(f,P)=\sum^n_{i=1}m_i(f)(t_i-t_{i-1}).$, and $m_(f)\leq f(\lambda_i)$, so $L(f,P)\leq G(b)-G(a)$.
+
+        As $P$ was arbitrary, $\Omega$ from the previous lemma is equal to $G(b)-G(a)$, and therefore $\int^b_af=G(b)-G(a).$
+    \end{proof}
+\end{theorem}
+
+
+
+\begin{corollary} 
+
+	Let $f, g$ be functions defined on some open interval containing $[a, b]$ such that $f'$ and $g'$ exist and are continuous on $[a, b]$. Then
+	\[
+		\int_a^b fg' = [f(b)g(b) - f(a)g(a)] - \int_a^b f' g.
+	\]
+    \begin{proof}
+        Let us define $G(x)=f(x)g(x)$. We have shown $G'=f'g+fg'$, and since all these functions are continuous, $G'$ is continuous on $[a,b]$. This means it is integrable on $[a,b]$, which means $\int^b_aG'=G(b)-G(a)$. We can rearrange this to get our desired result.\begin{align*}
+            &\int^b_afg'+f'g=f(b)g(b)-f(a)g(a)\\
+            \implies&\int^b_afg'+\int^b_af'g=[f(b)g(b)-f(a)g(a)]\\
+            \implies&\int^b_afg'=[f(b)g(b)-f(a)g(a)]-\int^b_af'g.
+        \end{align*}
+    \end{proof}
+\end{corollary} 
+\newpage
+\begin{corollary} 
+	Let $g$ be a function defined on some open interval containing $[a, b]$ such that $g'$ is continuous on $[a, b]$. Suppose that $g([a, b]) \subset [c, d]$ and $f\colon [c, d] \to \bbR$ is continuous. Define $F\colon [c, d] \to \bbR$ by $F(x) = \int_c^x f$.
+	Then
+	\[
+		\int_a^b f(g(x)) \cdot g'(x) \, dx = F(g(b)) - F(g(a)).
+	\]
+    \begin{proof}
+        Let $G=F\circ g$. Similar to above, we have proved $G'=(F'\circ g)\cdot g'$. Now $F'=f$, and as the component functions of $G'$ are continuous on the appropriate domains($f'$ on $[c,d]$, $g$ and $g'$ on $[a,b]$) we know $G'$ is continuous on $[a,b]$ and therefore integrable. Therefore from corollary 14.5, $$\int^b_af(g(x))\cdot g'(x)=F(g(b))-F(g(a)).$$
+    \end{proof}
+\end{corollary}\bigskip
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+	
+\begin{enumerate}
+
+
+
+\item
+	What is wrong with the following argument? If $F(x)=\frac{1}{1 - x}$ then $F'(x)=\frac{1}{(1 - x)^2}$ and hence
+	\[
+		\int_0^2 \frac{1}{(1 - x)^2}\,dx = F(2) - F(0) = -2.
+	\]
+    \begin{proof}
+        We cannot integrate $F'$ on $[0,2]$ as $F'(1)$ does not exist. 
+    \end{proof}
+	
+\item Assume $f$ is integrable on $[a,b]$ and let $F:[a,b]\to \bbR$ be such that 
+$$F(x)=\int_a^x f(s)ds.$$
+Give an example of an $f$ for which $F$ is {\em not} differentiable at $p$ for some given $p\in (a,b).$
+\begin{proof}
+    We can use the floor function, we showed in 13.22 is integrable. Let $a=0, b=2$ and $f(s)=\floor{s}$. We know this is integrable, and we can calculate $\int^x_0f(s)ds.$ For $x<1$, $\int^x_af(s)ds=\int^x_a0=0$. For $x\geq 1$, we split it into 2 $\int^x_0f(s)ds=\int^1_00+\int^x_11=x-1$. Therefore, $F(x)=\begin{cases}
+        0&x<1\\
+        x-1&x\geq 1
+    \end{cases}.$ We can consider the left and right hand limits of the derivative to show it cannot be differentiated at 1.\begin{align*}
+        \lims{x}{0^-}\frac{F(1+h)-F(1)}{h}=\lims{x}{0^-}\frac{0-0}{h}=0\\
+        \lims{x}{0^+}\frac{F(1+h)-F(1)}{h}=\lims{x}{0^-}\frac{h-0}{h}=1.
+    \end{align*}
+    Therefore, the function cannot be differentiated. 
+\end{proof}
+
+\item Using integration by parts, compute Euler's integral 
+$$B(m,n)=\int_{0}^{1}x^{m-1}(1-x)^{n-1}\ dx$$
+for $m, n\in \mathbb{N}.$
+
+\item\label{exer:one-over-x}
+	\begin{enumerate}[(a)]
+      \item Let $f(x) = 1/x$. Show that $f$ is integrable on $[1, L]$ and $[L^{-1}, 1]$ for any
+        $L>1$. Define the function $\log: (0,\infty) \to \bbR$ by
+	    \[
+		\log(x) = \int_1^x f(t) dt, \qquad \text{ for any } x>0.
+	    \]
+		\item Prove that, for any $a, b\in (0,\infty)$ we have
+		  \[
+          \log(ab) = \log(a) + \log(b)
+          \]
+
+          Hint: First show that
+          \[
+		  \int_1^a \frac{1}{x}\,dx=\int_b^{ab}\frac{1}{x}\,dx.
+		  \]
+        \item Show that $\log$ is continuous, unbounded, strictly increasing and the image of $\log$
+          is $\log((0,\infty))=\bbR$.
+	\end{enumerate}
+
+\item
+\begin{definition}
+	We say that $\displaystyle \lim_{x \to \infty} f(x)=L$ if, for every $\epsilon>0$, there is a real number $X$ such that if
+	$x\geq X$ then  $\abs{f(x)-L}<\epsilon$. (There is an analogous definition of limit as $x\to -\infty$.)
+\end{definition}
+
+\begin{definition}
+	Suppose that $f\colon [a,b]\to \bbR$ is integrable for every $b>a$, where $a$ is fixed. If $\displaystyle \lim_{b\to \infty} \int_a^b f(x)\,dx$ exists, we denote it by $\displaystyle \int_a^\infty f(x)\,dx$ and call it
+	an ``improper'' integral.
+\end{definition}
+
+
+	\begin{enumerate}
+		\item[a)] Prove that $\displaystyle \lim_{x\to \infty}\frac{1}{x^n}=0$, for any $n\in\bbN$. 
+        \begin{proof}
+            Let us take an $\epsilon>0$, and construct an $X$ such that if $x\geq X$, $|\frac{1}{x^n}-0|<\epsilon$. This means $|\frac{1}{x^n}|<\epsilon$, and if I take $X\geq 0$, then $|\frac{1}{x^n}|=\frac{1}{x^n}$. So we must take an $X$ such that $x^n>\frac{1}{\epsilon}$, so $X=\epsilon^{-\frac{1}{n}}$.
+        \end{proof}
+		\item[b)] Find $\displaystyle \int_1^\infty \frac{1}{x^2} \,dx$.
+        \begin{proof}
+            If $F(x)=-\frac{1}{x}$, then $F'(x)=\frac{1}{x^2}$, so $\int^b_1\frac{1}{x^2}dx=\frac{-1}{b}-(\frac{-1}{1})=1-\frac{1}{b}$. When evaluating the limit of $b\to \infty$, this becomes 1.
+        \end{proof}
+		\item[c)] Use Exercise~\ref{exer:one-over-x} to deduce that $\displaystyle\int_1^\infty \frac{1}{x}\,dx$ does not exist.
+	\end{enumerate}
+	
+\item
+	In this problem, you may assume that $\sin$, $\cos$, and $\arctan$ are differentiable functions with domain $\bbR$ satisfying $\frac{d}{dx} \sin x = \cos x$, and  $\frac{d}{dx} \cos x = - \sin x$, and $\frac{d}{dx} \arctan x = \frac{1}{1 + x^2}$. You may also assume that 
+	$\frac{d}{dx}(x^\alpha)=\alpha x^{\alpha -1},$ for any $\alpha\in\bbR.$ 
+
+	\begin{enumerate}[(a)]
+		\item Find $\displaystyle \int_1^2 t^2\sqrt{t^3 -1}\,dt$.
+		\item Find $\displaystyle \frac{d}{dx} \int_0^1 \frac{(\sin t)(\cos t)}{t^3 + 1} \, dt$.
+		\item Find $\displaystyle \frac{d}{dx} \int_0^{\cos x} \frac{1}{t^4 + 1} \, dt$.
+		\item For $a, b \in \bbR$, find $\displaystyle \int_a^b \frac{\cos x}{\sqrt[4]{\sin x + 9}} \, dx$.
+		\item Find $\displaystyle \int_0^{\pi/2} \left(\frac{\pi}{2} - x\right) (\cos x) \, dx$.
+		\item Find $\displaystyle \int_0^x t (\arctan t) \, dt$.
+	\end{enumerate}
+
+\item In this exercise you may assume familiarity with the trigonometric functions, the logarithmic/exponential functions and their derivatives. Compute  the following integrals:
+\begin{enumerate}
+\item $\displaystyle\int\frac{x dx}{3-2x^2}, $
+
+\item $\displaystyle\int \frac{x dx}{4+x^4}, $
+
+\item $\displaystyle\int \frac{e^x dx}{2+e^x}, $
+
+\item $\displaystyle\int \tan(x) dx, $
+
+\item $\displaystyle\int \frac{ dx}{1+e^x}, $
+
+\item $\displaystyle\int_{-1}^{1} \frac{ xdx}{x^2+x+1}, $
+
+\item $\displaystyle\int_{0}^{a} x^2 \sqrt{a^2-x^2}dx.$
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

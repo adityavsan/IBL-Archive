@@ -1,0 +1,571 @@
+\documentclass[11pt]{article}
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+%\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+%\usepackage{stmaryrd}
+%\usepackage[all]{xy}
+\usepackage[mathcal]{eucal} % changes meaning of \mathcal
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim} %%includes comment environment
+\usepackage{fullpage} %%smaller margins
+
+%----------Commands----------
+%%penalizes orphans
+\clubpenalty = 9999
+\widowpenalty = 9999
+
+%% blackboard bold math capitals
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\O}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\bridge}{bridge}
+
+% Start for Sheet 14
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vz}{\mathbf{z}}
+\newcommand{\va}{\mathbf{a}}
+% End for Sheet 14
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+\numberwithin{equation}{subsection}
+
+%----------Editting----------
+
+%\newcommand{\hide}[1]{} % for student version
+%\newcommand{\com}[1]{} % for student version
+%\newcommand{\meta}[1]{} % for removing meta comments in the script
+
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+\newcommand{\meta}[1]{{\color{green} #1}} % for making notes about the script that are not intended to end up in the script
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+	
+\head{MATH 162, Winter 2026\\
+SCRIPT 12: Derivatives}
+
+%%--- sheet number for theorem counter
+\setcounter{section}{12} 
+%\setcounter{theorem}{-1}
+
+
+Throughout this sheet, we let $f\colon A \to \bbR$ be a real valued function with domain $A \subset \bbR$. We also now assume the domain $A \subset \bbR$ is open. 
+\begin{definition}\label{deriv}
+	The \emph{derivative} of $f$ at a point $a \in A$ is the number $f'(a)$ defined by the following limit:
+	\[
+		f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}, 
+	\]
+	provided the limit on the right hand side exists.
+	If $f'(a)$ exists, we say that $f$ is \emph{differentiable at $a$}. If $f$ is differentiable at all points of its domain, we say that $f$ is \emph{differentiable}. In this case, the values $f'(a)$ define a new function $f'\colon A \to \bbR$ called the \emph{derivative} of $f$.
+\end{definition}
+
+\begin{remark} If $A$ is not open the limit in Definition \ref{deriv} may not exist. For example, if $f\colon [a,b]\to \bbR$ then we cannot define the derivative at the endpoints. 
+ For any $c$ in the domain of $f,$ we define the {\em right-hand-derivative} $f'_{+}(c)$ and the {\em left-hand-derivative} $f'_{-}(c)$  by
+$$f'_{+}(c)=\lim_{h\to 0^+} \frac{f(c+h)-f(c)}{h}\qquad \text{and} \qquad f'_{-}(c)= \lim_{h\to 0^{-}}\frac{f(c+h)-f(c)}{h}.$$
+
+ We say that $f$ is differentiable on $[a,b]$ if $f$ is differentiable on $(a,b)$ and $f'_{+}(a)$ and  $f'_{-}(b)$ exist. 
+\end{remark}
+\newcommand{\lims}[2]{\lim\limits_{#1 \to #2}}
+\newcommand{\posreal}{\bbR^+}
+\begin{lemma}
+	Let $a \in \bbR$. Then 
+	\[
+		\lim\limits_{x \to a}f(x) = \lim\limits_{h \to 0}f(a + h),
+	\]
+	assuming that one of the two limits exists. (So if the limit on the left exists, so does the one on the right, and they are equal. Similarly, if the limit on the right exists, then so does the one on the left, and they are equal.)
+    \begin{proof}
+        Let $\epsilon\in\posreal$. 
+        
+        First we will assume that the one on the left hand side exists, and show the right hand side exists and is equal. Let $\lims{x}{a}f(x)=L$. Therefore, there exists some $\delta\in \posreal$ appropriate to $\epsilon$. Therefore, if $0<|x-a|<\delta$, then $|f(x)-L|<\epsilon$. We want to bound $h$ such that for this $\epsilon$ chosen above, $|f(a+h)-L|<\epsilon$. Consider an $0<|h-0|<\delta$. Therefore, for every $h$ there exists an $x$ such that $h=x-a$, and $|f(a+h)-L|$ simplifies to $|f(x)-L|$, which we know is less than $\epsilon$.
+
+        Now we will assume the other side exists, and this proof is symmetric. Let $\lims{x}{0}f(a+h)=L$. Therefore, there exists some $\delta\in \posreal$ appropriate to $\epsilon$. Therefore, if $0<|h-0|<\delta$, then $|f(a+h)-L|<\epsilon$. We want to bound $x$ such that for this $\epsilon$ chosen above, $|f(x)-L|<\epsilon$. Consider an $0<|x-a|<\delta$. Therefore, for every $x$ there exists an $h$ such that $h+a=x$, and $|f(x)-L|$ becomes $|f(a+h)-L|$, which we know is less than $\epsilon$.
+    \end{proof}
+\end{lemma} 
+
+Here is a useful reformulation of the definition of the derivative.
+
+\begin{theorem} Let $a\in \bbR.$
+Then $f$ is differentiable at $a$ if and only if  $\displaystyle \lim_{x \to a} \frac{f(x) - f(a)}{x - a}$ exists. Moreover, if $f$ is differentiable at $a,$ then the derivative of $f$ at $a$ is given by this limit:
+	\[
+		f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}.
+	\]
+    \begin{proof}
+        Let us define a $g(x)=\frac{f(x)-f(a)}{x-a}$. That means $g(a+h)=\frac{f(a+h)-f(a)}{h}$. 
+
+        Now we will first prove the forward direction of the bi conditional, so assume $f$ is differentiable at $a$. This means $\lims{h}{0}\frac{f(a+h)-f(a)}{h}=\lims{h}{0}g(a+h)$ exists, and by the previous lemma, $\lims{x}{a}g(x)$ exists. Similarly, for the reverse direction, assume $\lims{x}{a}g(x)$ exists. This means $\lims{h}{0}g(a+h)$ exists, and therefore $f$ is differentiable.
+
+        And by the previous lemma, know the following statement is true: $$f'(a)=\lims{h}{0}\frac{f(a+h)-f(a)}{h}=\lims{h}{0}g(a+h)=\lims{x}{a}g(x)=\lims{x}{a}\frac{f(x)-f(a)}{x-a}.$$
+    \end{proof}
+\end{theorem}
+
+\begin{theorem}
+	\label{thm:diffconta}
+	If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+    \begin{proof}
+         Let us first define 3 functions, both from $A$ to $\bbR$, $h(x)=x-a$ and $p(x)=f(a)$. Both are single variable polynomials, so they are continuous and therefore $\lims{x}{a}p(x)=f(a)$ and $\lims{x}{a}h(x)=a$. Let us define $g(x)=\frac{f(x)-f(a)}{x-a}$, and the limit of this at $a$ is equal to $f'(a)$ by the case assumption. Also by the case assumption, $a\in LP(A)$ as the limit exists. We want to show that the limit of $f(x)$ at $a$ is $f(a)$, as the statement \textit{either $a\notin LP(A)$ or $\lims{x}{a}f(x)$} is equivalent to $f(x)$ being continuous at $a$. 
+
+         We can compute that $$g(x)*h(x)+f(x)=f(x)-f(a)+f(a)=f(x).$$ Based on this, we know that $$\lims{x}{a}f(x)=(\lims{x}{a}g(x))\cdot(\lims{x}{a}h(x))+(\lims{x}{a}g(x)),$$ which is equal to $f'(a)\cdot 0+f(a)=f(a)$. Therefore $\lims{x}{a}f(x)=f(a)$, and the function is continuous at $a$.
+    \end{proof}
+\end{theorem}
+
+\begin{exercise}
+	Show that the converse of Theorem~\ref{thm:diffconta} is not true.
+    \begin{proof}
+        Consider the function $f:(-1,1)\to \bbR$ defined as $f(x)=|x|$, which we have proved is continuous in exercise 11.7. That means it is continuous at $0$, but we want to show it is not differentiable at this point. We know that $0$ is a limit point of $(-1,1)$. $f'(0)$ is $\lims{x}{0}\frac{f(x)-0}{x-0}$, and the function within the limit simplifies to $\lims{x}{0}\frac{|x|}{x}$.
+
+        Now assume towards contradiction this limit exists, and call it $L$. Now set $\epsilon=1$, and therefore there must exist a $\delta\in \posreal$ such that if $0<|x|<\delta$ and $|\frac{|x|}{x}-L|<1$. Choose some $0<x<\delta$, then $\frac{|x|}{x}=1$, and this means $|1-L|<1$, which implies $-1<1-L<1$, so $-2<-L<0$. Now choose some $0>x>\delta$, then $\frac{|x|}{x}=-1$, and this means $|-1-L|<1$, which implies $-1<-1-L<1$, so $0<-L<2$. This is a contradiction, so the limit does not exist.
+    \end{proof}
+\end{exercise}
+
+\begin{exercise}\label{powerruleex}
+	Show that, for all $n\in\bbN$, 
+	\[
+		x^n - a^n = (x - a)(x^{n-1} + a x^{n-2} + a^2 x^{n-3} + \dotsb + a^{n-2} x + a^{n-1}),
+	\]
+	or equivalently,
+	\[
+		x^n - a^n = (x-a)\left(\sum_{i=0}^{n-1} x^{n-1-i} a^i\right).
+	\]
+    \begin{proof}
+        We can do this proof by inducting on $n$. For the base case of $n=1$, $(x-a)(\sum_{i=0}^{n-1} x^{n-1-i} a^i)$ simplifies to $(x-a)(\sum_{i=0}^{0} x^{i} a^i)=(x-a)*1=x-a$, so the base case is true.
+
+        Now assume the hypothesis that $x^n-a^n=(x-a)(\sum_{i=0}^{n-1} x^{n-1-i} a^i)$. We want to show that $(x-a)(\sum_{i=0}^{n} x^{n-i} a^i)=x^{n+1}-a^{n+1}$. We can do this with the following series of computations.\begin{align*}
+            (x-a)(\sum_{i=0}^{n} x^{n-i} a^i)&=(x-a)(x)(\sum_{i=0}^{n} x^{n-1-i} a^i)\\&=
+            (x-a)(x)(x^{-1}a^n+\sum_{i=0}^{n-1} x^{n-1-i} a^i)\\&=
+            (x-a)(a^n)+(x)(x^n-a^n)\quad\text{Due to the inductive hypothesis.}\\&=
+            xa^n-a^{n+1}+x^{n+1}-xa^n\\&=
+            x^{n+1}-a^{n+1}
+        \end{align*}
+    \end{proof}
+    Therefore by induction, $x^n-a^n=(x-a)(\sum_{i=0}^{n-1} x^{n-1-i} a^i)$.
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[a)]Let $n\in \bbN.$ Suppose $f:\bbR\to\bbR$ is given by $f(x)=x^n.$ Use Exercise~\ref{powerruleex} to prove that $f'(a)=na^{n-1}$, for all $a\in \bbR.$
+\begin{proof}
+    For all $a\in\bbR$, $a\in LP(\bbR)$ is true, so we can take a limit at this point.
+
+    We want to show $\lims{x}{a}\frac{f(x)-f(a)}{x-a}=na^{n-1}$. We can simplify $\frac{f(x)-f(a)}{x-a}$ with the following computations, using the previous lemma:\begin{align*}
+        \frac{f(x)-f(a)}{x-a}&=\frac{x^n-a^n}{x-a}\\
+        &=\frac{(x-a)(\sum_{i=0}^{n-1} x^{n-1-i} a^i)}{x-a}\\&=
+        \sum_{i=0}^{n-1} x^{n-1-i} a^i
+    \end{align*}
+    This function is a polynomial and therefore continuous, so the limit of this at $a$ is $\sum_{i=0}^{n-1} a^{n-1-i} a^i$, which is $\sum_{i=0}^{n-1} a^{n-1}=na^{n-1}$.
+    
+\end{proof}
+\item[b)] Let $k\in\bbR.$ Prove that if $f:\bbR\to\bbR$ is given by $f(x)=k,$ then $f'(a)=0,$ for all $a\in \bbR.$ 
+\begin{proof}
+    Consider the limit $\lims{x}{a}\frac{f(x)-f(a)}{x-a}$, which simplifies to $\lims{x}{a}\frac{k-k}{x-a}=\lims{x}{a}0$. For all $\epsilon\in\posreal$, $|0-0|<\epsilon$, so $f'(a)=0$.
+\end{proof}
+\end{enumerate}
+\end{exercise}
+
+
+\begin{exercise} 
+	Suppose that $f\colon A\to\bbR$ and $g\colon A\to\bbR$ are differentiable at $a\in A$. 
+	\begin{enumerate}[(a)]
+		\item Prove that $(f+g)$ is differentiable at $a$ and compute $(f + g)'(a)$ in terms of $f'(a)$ and $g'(a)$. 
+        \begin{proof}
+            The differential of $f+g$ at $a$ would be equal to $\lims{x}{a}\frac{(f(x)+g(x))-(f(a)+g(a))}{x-a}=\lims{x}{a}(\frac{f(x)-f(a)}{x-a}+\frac{f(x)-f(a)}{x-a})$. By theorem 11.9, this exists and is equal to $f'(a)+g'(a)$.
+        \end{proof}
+		\item Prove that $(fg)$ is differentiable at $a$ and  compute $(fg)'(a)$ in terms of $f(a)$, $g(a)$, $f'(a)$ and $g'(a)$. 
+        \begin{proof}
+            The defintion tells us $(fg)'(a)=\lims{x}{a}\frac{f(x)g(x)-f(a)g(a)}{x-a}$, and we can do the following computations to help get it in terms of $f(a), g(a),f'(a), g'(a)$.\begin{align*}
+                \frac{f(x)g(x)-f(a)g(a)}{x-a}&=\frac{f(x)g(x)-f(a)g(x)+f(a)g(x)-f(a)g(a)}{x-a}\\&=
+                g(x)\frac{f(x)-f(a)}{x-a}+f(a)\frac{g(x)-g(a)}{x-a}
+            \end{align*}
+            Now that we have it in this format, we can compute the limits. \begin{align*}
+                \lims{x}{a}g(x)&=g(a)\quad\text{As this is continuous at a}\\
+                \lims{x}{a}\frac{f(x)-f(a)}{x-a}&=f'(a)\\
+                \lims{x}{a}\frac{g(x)-g(a)}{x-a}&=g'(a)
+            \end{align*}
+            Therefore, $(fg)'(a)=g(a)f'(a)+g'(a)f(a)$.
+        \end{proof}
+		\item Prove that $\frac{1}{g}$ is differentiable at $a$ (under an appropriate assumption) and compute $(\frac{1}{g})'(a)$ in terms of $g'(a)$ and $g(a)$. What assumption do you need to make? 
+        \begin{proof}
+            The assumption to be made is that $g(a)\neq 0$, as $\frac{1}{g}$ would not be defined at $g(a)=0$. The differential by the definition is $(\frac{1}{g})'(a)=\lims{x}{a}\frac{\frac{1}{g(x)}-\frac{1}{g(a)}}{x-a}$, and we can simplify the function in the limit:\begin{align*}
+                \frac{\frac{1}{g(x)}-\frac{1}{g(a)}}{x-a}&=\frac{(g(a)-g(x))}{(g(x)g(a))(x-a)}\\
+                &=\frac{g(x)-g(a)}{x-a}\cdot \frac{-1}{g(x)g(a)}
+            \end{align*}
+            Now we can compute the limits of each individual function, and use limit laws to combine them. \begin{align*}
+                \lims{x}{a}\frac{g(x)-g(a)}{x-a}&=g'(a)\\
+                \lims{x}{a}g(x)g(a)&=g(a)^2
+            \end{align*}
+            This means that $(\frac{1}{g})'(a)=-\frac{g'(a)}{(g(a))^2}$.
+        \end{proof}
+		\item Prove that $\frac{f}{g}$ is differentiable at $a$ (under an appropriate assumption) and compute $(\frac{f}{g})'(a)$ in terms of $f(a)$, $g(a)$, $f'(a)$ and $g'(a)$. What assumption do you need to make?
+        \begin{proof}
+            We can do this using the previous 2 results and the rules on how to combine limits. We assume the same statement as part $c$, the $g(a)\neq 0$. We can write $\frac{f}{g}=f\cdot \frac{1}{g}$, so the differential $(\frac{f}{g})'(a)=\frac{1}{g}(a)f'(a)+\frac{1}{g}'(a)f(a)$. We can simplify this further and get it in the correct terms with the following series of computations based on the result in (c).\begin{align*}
+                (\frac{f}{g})'(a)&=\frac{1}{g}(a)f'(a)+\frac{1}{g}'(a)f(a)\\
+                &=\frac{f'(a)}{g(a)}-\frac{g'(a)f(a)}{g(a)^2}\\
+                &=\frac{f'(a)g(a)-g'(a)f(a)}{g(a)^2}
+            \end{align*}
+        \end{proof}
+	\end{enumerate}
+\end{exercise}
+
+One of the most important results concerning the differentiation of functions is the rule for the derivative of a composition of functions. Let $f\colon B \to \bbR$, $g\colon A \to \bbR$ be functions such that $g(A)\subset B$. The composition $(f \circ g)(x) = f(g(x))$ is defined for all $x \in A$. 
+
+
+
+\begin{theorem}
+	Let $a \in A$, $g\colon A\to\bbR$ and $f\colon I\to \bbR,$ where $I$ is an interval containing $g(A).$  Suppose that $g$ is differentiable at $a$ and $f$ is differentiable at $g(a)$.
+	Then $f \circ g$ is differentiable at $a$ and:
+	\[
+		(f \circ g)'(a) = f'(g(a)) \cdot g'(a).
+	\]
+\end{theorem}
+
+{\em Hint: The following function could be useful: $\phi\colon I\to\bbR$ defined by \[
+		\phi(y) =
+		\begin{cases}
+			\dfrac{f(y) - f(g(a))}{y - g(a)} \quad &\text{if $y\neq g(a)$, } \\
+			f'(g(a)) \quad &\text{if $y = g(a)$.} 
+		\end{cases}
+	\] }
+\begin{proof}
+    From the definition we can show that $(f\cdot g)'(a)=g'(a)\lims{x}{a}\phi(g(x))$ with the following equality: $$(f\cdot g)'(a)=\lims{x}{a}\frac{f(g(x))-f(g(a))}{x-a}=\lims{x}{a}\frac{f(g(x))-f(g(a))}{g(x)-g(a)}\cdot\frac{g(x)-g(a)}{x-a}=(\lims{x}{a}\phi(g(x)))\cdot g'(a).$$ 
+    
+    Note: if $g(x)=g(a)$, then we have $f(g(x))-f(g(a))=0$ on one side as a function is well defined, and on the other side we have $g(x)-g(a)=0$ so the equation becomes $0$ on both sides.
+    
+    We want to show that $\lims{y}{g(a)}\phi(y)=f'(g(a))$. We can do this based on the definition of a derivative: $$\lims{y}{g(a)}\phi(y)=\lims{y}{g(a)}\frac{f(y)-f(g(a))}{y-g(a)}=f'(g(a)).$$ This means that $\phi(y)$ is continuous at $g(a)$, and since the limit $\lims{x}{a}g(x)=g(a)$, then by theorem 11.3, $\lims{x}{a}\phi(g(x))=f'(g(a))$. 
+
+    Therefore, based on what we have computed in the first part of the proof, $f'(g(a))=f'(g(a))\cdot g'(a)$.
+\end{proof}
+
+
+We now come to the most important theorem in differential calculus, Corollary~\ref{cor:mit}.
+
+\begin{definition}
+ 	Let $f\colon A \to \bbR$ be a function. If $f(a)$ is the last point of $f(A)$, then $f(a)$ is called the \emph{maximum value} of $f$. If $f(a)$ is the first point of $f(A)$, then $f(a)$ is the \emph{minimum value} of $f$. We say that $f(a)$ is a \emph{local maximum value} of $f$ if there exists a region $R$ containing $a$ such that $f(a)$ is the last point of $f(A \cap R)$. We say that $f(a)$ is a \emph{local minimum value} of $f$ if there exists a region $R$ containing $a$ such that $f(a)$ is the first point of $f(A \cap R)$.
+\end{definition}
+
+\begin{remark}
+	Equivalently, $f(a)$ is a \emph{local maximum} (resp.\ \emph{minimum}) \emph{value} of $f$ if there exists $U$ open \emph{in $A$} such that $f(a)$ is the last (resp.\ first) point of $f(U)$.
+	\end{remark}
+
+\begin{theorem}
+Let $f\colon A \to \bbR$ be differentiable at $a$. Suppose that $f(a)$ is a local maximum or local minimum value of $f$. Then $f'(a) = 0$.
+\begin{proof}
+    First assume it is a local maximum, so $f(a)\geq f(x)$ for all $x\in A\cap R$. We want to show that $L=\lims{x}{a}\frac{f(x)-f(a)}{x-a}=0$. 
+    
+    So assume towards contradiction $L\neq 0$, and first assume $L>0$. By previous theorems, we know there exists a $\delta$ such that if $x\in A$ and $0<|x-a|<\delta$, then $\frac{f(x)-f(a)}{x-a}>\frac{L}{2}$. Now as $f(a)\geq f(x)$, $f(a)-f(x)\geq 0$. We can consider an $x-a<0$, so $\frac{f(x)-f(a)}{x-a}\leq 0$, but $L>0$, so this is a contradiction.
+
+    Now assume $L<0$. We can again take the same $\delta$ such that $\frac{f(x)-f(a)}{x-a}<\frac{L}{2}$. Again, $f(a)-f(x)\geq 0$, and consider an $x-a>0$. Now this means that $\frac{f(x)-f(a)}{x-a}\geq 0$, but $L<0$, so this is a contradiction.
+
+    The proof for the local minimum is symmetric, and assume towards contradiction $L\neq 0$. First take $L>0$, and take a $\delta$ such that $\frac{f(x)-f(a)}{x-a}>\frac{L}{2}$. Now $f(x)-f(a)\geq 0$, and consider an $x-a<0$, so $\frac{f(x)-f(a)}{x-a}\leq 0$. As $L>0$, this is a contradiction.
+
+    Now assume $L<0$, and take a $\delta$ such that $\frac{f(x)-f(a)}{x-a}<\frac{L}{2}$. Now $f(x)-f(a)\geq 0$, and consider an $x-a>0$, so $\frac{f(x)-f(a)}{x-a}\geq 0$. As $L<0$, this is a contradiction.
+\end{proof}
+\end{theorem}
+
+\begin{theorem}\label{Rolle}
+	Suppose that $f\colon [a, b] \to \bbR$ is continuous, differentiable on $(a, b)$ and that $f(a) = f(b)$. Then there exists a point $\lambda \in (a, b)$ such that $f'(\lambda) = 0$.
+    \begin{proof}
+        We must consider 2 cases, the first of which is that the function is not constant, ie there exists some $x\in [a,b]$ such that $f(x)\neq f(a)$.
+        
+        The set $[a,b]$ is compact, so $f([a,b])$ is compact as $f$ is continuous. In the case that $f(x)>f(a)$, there exist a supremum, and the supremum is contained within the set, so it is a last point, and call it $f(\lambda)$. This would be the last point of $f(A\cap (a,b))$, so it is a local maximum. That means $f'(\lambda)=0$. Similarly, if $f(x)<f(a)$, there would be a first point and a local minimum.
+
+        Now consider the case that this is function is constant, ie $f(x)=f(a)$ for all $x\in [a,b]$. Take any $\lambda\in (a,b)$, and we will compute $f'(\lambda)=\lims{x}{\lambda}\frac{f(x)-f(\lambda)}{x-\lambda}=\lims{x}{a}\frac{0}{x-\lambda}=0$.
+    \end{proof}
+\end{theorem}
+
+\begin{corollary}
+	\label{cor:mit}
+	Suppose that $f\colon [a, b] \to \bbR$ is continuous on $[a, b]$ and differentiable on $(a, b)$. Then there exists a point $\lambda \in (a, b)$ such that:
+	\[
+		f(b) - f(a) = f'(\lambda) (b - a).
+	\]
+    \begin{proof}
+        To do this proof, we will construct a helper function, $h:[a,b]\to \bbR$ which we can define as $$h(x)=f(x)-\frac{f(b)-f(a)}{b-a}(x-a).$$ This function is continuous as it is a continuous function $f$ added to a polynomial. We can also compute $h(a)=f(a)$ and $h(b)=f(a)$, so $h(a)=h(b)$, which we know that there exists an $h'(\lambda)=0$ by the previous theorem. We can compute $h'(\lambda)=\lims{x}{\lambda}\frac{h(x)-h(\lambda)}{x-\lambda}$ as the following:\begin{align*}
+            h'(\lambda)&=\lims{x}{\lambda}\frac{h(x)-h(\lambda)}{x-\lambda}\\&=
+            \lims{x}{\lambda}(\frac{1}{x-\lambda})(f(x)-\frac{(f(b)-f(a))(x-a)}{b-a}-f(\lambda)+\frac{(f(b)-f(a))(\lambda-a)}{b-a}\\&=\lims{x}{\lambda}\frac{f(x)-f(\lambda)}{x-\lambda}+\lims{x}{\lambda}\frac{(f(b)-f(a))(\lambda-x)}{(b-a)(x-\lambda)}\\&=
+            f'(\lambda)-\lims{x}{\lambda}\frac{f(b)-f(a)}{b-a}\\&=
+            f'(\lambda)-\frac{f(b)-f(a)}{b-a}.
+        \end{align*}
+
+        As $h'(\lambda)=0$, $f'(\lambda)=\frac{f(b)-f(a)}{b-a}$, so $f(b)-f(a)=f'(\lambda)(b-a)$. Therefore the theorem is true.
+    \end{proof}
+\end{corollary}
+
+
+
+\begin{corollary}
+	\label{cor:MVTapps}
+	Suppose that $f\colon [a, b] \to \bbR$ is continuous on $[a, b]$ and differentiable on $(a, b)$. Then,
+	\begin{enumerate}[(a)]
+		\item If $f'(x)>0$ for all $x \in (a, b), $ then $f$ is strictly increasing on $[a, b]$.
+        \begin{proof}
+            Consider an $n,m\in [a,b]$ such that $n<m$, and we can consider the restriction $g:[n,m]\to\bbR$. This must be continuous and differentiable on $(n,m)$ as $(n,m)\subset (a,b)$. By the previous theorem, there must exists a $\lambda\in (n,m)$ such that $f'(\lambda)(m-n)=f(m)-f(n)$. Now $f'(\lambda)>0$, and since $m>n$, $m-n>0$. Therefore, $f'(\lambda)(m-n)>0$, so $f(m)-f(n)>0$, which means $f(m)>f(n)$. Therefore the function is strictly increasing.
+        \end{proof}
+		\item If $f'(x)<0$ for all $x \in (a, b), $ then $f$ is strictly decreasing on $[a, b]$.
+        \begin{proof}
+            Consider an $n,m\in [a,b]$ such that $n<m$, and we can consider the restriction $g:[n,m]\to\bbR$. This must be continuous and differentiable on $(n,m)$ as $(n,m)\subset (a,b)$. By the previous theorem, there must exists a $\lambda\in (n,m)$ such that $f'(\lambda)(m-n)=f(m)-f(n)$. Now $f'(\lambda)<0$, and since $m>n$, $m-n>0$. Therefore, $f'(\lambda)(m-n)<0$, so $f(m)-f(n)<0$, which means $f(m)>f(n)$. Therefore the function is strictly decreasing.
+        \end{proof}
+		\item If $f'(x) = 0$ for all $x \in (a, b), $ then $f$ is constant on $[a, b]$.
+        \begin{proof}
+            Consider an $n,m\in [a,b]$ such that $n<m$, and we can consider the restriction $g:[n,m]\to\bbR$. This must be continuous and differentiable on $(n,m)$ as $(n,m)\subset (a,b)$. By the previous theorem, there must exists a $\lambda\in (n,m)$ such that $f'(\lambda)(m-n)=f(m)-f(n)$. Now $f'(\lambda)=0$, which means $0=f(m)-f(n)$, so $f(m)=f(n)$, so the function is constant on $[a,b]$
+        \end{proof}
+        
+	\end{enumerate}
+\end{corollary}
+
+\begin{remark}\label{remark10.15}
+	Corollary~\ref{cor:MVTapps} also holds if, throughout the statement of the result, $[a, b]$ is replaced by an interval $I$, and $(a, b)$is replaced by the interior of $I$.
+\end{remark} 
+
+	
+\begin{corollary}
+	Suppose that $f\colon [a, b] \to \bbR$ and $g\colon [a, b] \to \bbR$ are continuous on $[a, b]$, differentiable on $(a, b)$, and $f'(x) = g'(x)$ for all $x \in (a, b)$. Then there is some $c\in\bbR$ such that for all $x \in [a, b]$, we have $f(x) = g(x) + c$.
+    \begin{proof}
+        Let us consider a function $h(x)=f(x)-g(x)$. We want to show this is a constant function, so let us calculate its derivative using the definition:\begin{align*}
+            h'(x)&=\lims{y}{x}\frac{f(y)-g(y)-(f(x)-g(x))}{y-x}\\
+            &=\lims{y}{x}\frac{f(y)-f(x)-(g(y)-g(x))}{y-x}
+            \\&=\lims{y}{x}\frac{f(y)-f(x)}{y-x}-\lims{y}{x}\frac{g(y)-g(x)}{y-x}
+            \\&=f'(x)-g'(x)
+            \\&= 0
+        \end{align*}
+        Therefore, by the previously corollary, this function is constant on $[a,b]$, so we can say $h(x)=c$ for $c\in \bbR$, and therefore $f(x)=g(x)+c$.
+    \end{proof}
+\end{corollary} 
+
+
+
+\begin{corollary}	
+	Suppose that $f\colon [a, b] \to \bbR$ and $g\colon[a, b] \to \bbR$ are continuous on $[a, b]$ and differentiable on $(a, b)$. Then there is a point $\lambda \in (a, b)$ such that:
+	\[
+		(f(b)-f(a))g'(\lambda) = (g(b)-g(a))f'(\lambda).
+	\]
+    \begin{proof}
+        To do this let us define 2 helper functions. Let $h, p:[a,b]\to \bbR$ be defined as $h(x)=(f(b)-f(a))g(x)-(g(b)-g(a))f(x)$ and $p(x)=h(x)-\frac{h(b)-h(a)}{b-a}(x-a)$. From previous results, we know that $p'(y)$ is equal $h'(y)$ added to the derivative of $-\frac{h(b)-h(a)}{b-a}(x-a)$ at $y$. Trivially, $p(a)=p(b)$, so there exists a $\lambda\in (a,b)$ such that $p'(\lambda)=0$, and now let us compute the derivative of $-\frac{h(b)-h(a)}{b-a}(x-a)$ at $\lambda$:\begin{align*}
+            &\lims{x}{\lambda}\frac{1}{\lambda-x}(\frac{h(a)-h(b)}{b-a}(x-a)-\frac{h(a)-h(b)}{b-a}(\lambda-a))\\=&
+            \frac{h(a)-h(b)}{b-a}\lims{x}{\lambda}\frac{x-\lambda}{\lambda-x}\\
+            =& \frac{h(a)-h(b)}{a-b}.
+        \end{align*}
+        We can also compute that $$h(a)-h(b)=f(b)g(a)-f(a)g(a)-g(b)f(a)+g(a)f(a)-(f(b)g(b)-f(a)g(b)-g(b)f(b)+g(a)f(b))=0.$$.
+
+        This means that $p'(\lambda)=h'(\lambda)=0$, so $(f(b)-f(a))g'(\lambda)-(g(b)-g(a))f'(\lambda)=0$ and therefore $(f(b)-f(a))g'(\lambda)=(g(b)-g(a))f'(\lambda)$
+    \end{proof}
+\end{corollary}
+
+
+
+
+
+Finally, we prove another very important theorem that tells us about inverse functions and their derivatives. 
+
+\begin{theorem}\label{IFT}
+Suppose that $f:(a,b)\to\bbR$ is differentiable and that the derivative $f':(a,b)\to\bbR$ is continuous. Also suppose that there is a point $p\in(a,b)$ such that $f'(p)\neq 0$. 
+Then there exists a region $R\subset (a,b)$ such that $p\in R$ and $f$ with domain restricted to $R$ is injective. 
+Furthermore, $f^{-1}:f(R)\to R$ is differentiable at the point $f(p)$ and
+$$ (f^{-1})'(f(p))=\frac{1}{f'(p)} .$$
+\begin{proof}
+    
+\end{proof}
+\end{theorem} 
+
+{\em Hint:} Remark~\ref{remark10.15} and Lemma~11.8 should be useful.\medskip
+
+\begin{exercise}
+Consider the function $f(x)=x^n$ for a fixed $n\in\bbN$.  Show that if $n$ is even, then $f$ is strictly increasing
+on the set of non-negative real numbers and that if $n$ is odd, then $f$ is strictly increasing on all of $\bbR$.
+For a given $n$, let $A$ be the aforementioned set on which $f$ is strictly increasing.  Define the
+inverse function $f^{-1}:f(A)\rightarrow A$ by $f^{-1}(x)=\sqrt[n]{x}$, which we sometimes also
+denote $f^{-1}(x)=x^{1/n}$.  Use Theorem\ \ref{IFT} to find the points $y\in f(A)$ at
+which $f^{-1}$ is differentiable, and determine $(f^{-1})'(y)$ at these points.
+\end{exercise}
+\bigskip
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+{\em  In these exercises you may assume familiarity with the trigonometric functions and the logarithmic/exponential functions and their derivatives.}
+
+\begin{enumerate}
+\item
+Use Rolle's Theorem (\ref{Rolle}) to show that a polynomial of degree $n\geq 1$ has at most $n$ distinct roots.
+\newcommand{\enum}[1]{_{#1}}
+\begin{proof}
+    We can do this by induction. Let us consider the base case $n=1$. This is in the form $f(x)=ax+b$, where $a,b\in\bbR$. The function is equal to 0 when $x=\frac{-b}{a}$, so this function only has one root.
+
+    Now let us assume the hypothesis, that a polynomial of degree $n$ has at most $n$ distinct roots. Consider a $n+1$ degree polynomial function $f(x)$. We have shown that when you differentiate a polynomial, each term has its power reduced by $1$, so $f'(x)$ is an polynomial of degree $n$. Therefore, $f'(x)$ has at most $n$ roots. Consider 2 points $a,b$ such that $f(a)=f(b)=0$. There must be a $c\in (a,b)$ such that $f'(c)=0$ by Rolle's theorem. Assume towards contradiction that there are more than $n+1$ roots of $f$. Enumerate a subset of cardinality $n+1$(minimum size of the number of roots if greater than $n+1$) them in order with $i\in [n+2]$ as $x_i<x\enum{i+1}$. Now there must $n+1$ disjoint regions of the form $(x_i, x\enum{i+1})$, and by Rolle's theorem each contain a point $y_i$ such that $f'(y_i)=0$, so each is a root of $f'(x)$. This would mean $f'(x)$ has $n+1$ roots, which is a contradiction. Therefore $f(x)$ has at most $n+1$ roots. 
+\end{proof}
+
+\item Suppose that $f$ is differentiable on an interval $[x_1,x_2]$ for $0<x_1<x_2.$ Prove that there exists a point $t \in (x_1,x_2),$ such that
+$$
+\frac{x_1f(x_2)-x_2f(x_1)}{x_1-x_2}=f(t)-tf'(t).
+$$ 
+
+\item 
+\begin{enumerate}
+\item Suppose $f\colon [a,b]\to \bbR,$ $x_0\in (a,b),$  $f',f''$ exist and are continuous on some open interval containing $x_0,$ and $f'(x_0)=0,$ but $f''(x_0)\neq 0.$ 
+Prove that 
+\begin{enumerate}
+\item[i)]if $f''(x_0)>0$ then $f$ has a local minimum at $x_0;$ 
+\begin{proof}
+    We can do this by considering the value of $f''(x_0)$, which is equal to $\lims{x}{x_0}\frac{f'(x)-f'(x_0)}{x-x_0}$. Using limit laws and the fact that $f'(x_0)=0$, this can be written as $$\lims{x}{x_0}\frac{\frac{f(x)-f(x_0)}{x-x_0}}{x-x_0}=\lims{x}{x_0}\frac{f(x)-f(x_0)}{(x-x_0)^2}.$$ Now as this limit exists, for every positive epsilon there will exist an appropriate delta. Let $\epsilon=f''(x_0)$, which means that for some $0<|x-x_0|<\delta$ it must be such that $$|\frac{f(x)-f(x_0)}{(x-x_0)^2}-f''(x_0)|<f''(x_0).$$ 
+    
+    Assume towards contradiction $f(x)<f(x_0)$, then $f(x_0)-f(x)>0$, and $(x-x_0)^2>0$. Because this is a modulus, it can be rewritten as $$|\frac{f(x_0)-f(x)}{(x-x_0)^2}+f''(x_0)|<f''(x_0).$$ As both the values within the modulus are positive and non-0, this is equivalent to $\frac{f(x_0)-f(x)}{(x-x_0)^2}+f''(x_0)<f''(x_0)$, which is a contradiction. Therefore, $f(x)\geq f(x_0)$ for a region around $x$ if $f''(x_0)>0$.
+\end{proof}
+\item[ii)] if $f''(x_0)<0$ then $f$ has a local maximum at $x_0.$ 
+\begin{proof}
+    We can do a similar proof. This time, set $\epsilon=-f''(x_0)$ as it is negative, and assume towards contradiction $f(x)>f(x_0)$ or $f(x)-f(x_0)>0$. This means in the inequality $|\frac{f(x)-f(x_0)}{(x-x_0)^2}+(-f''(x_0))|<-f''(x_0)$, within the modulus both values are positive and non-zero, and this implies $\frac{f(x)-f(x_0)}{(x-x_0)^2}+(-f''(x_0))<-f''(x_0)$, so $\frac{f(x)-f(x_0)}{(x-x_0)^2}<0$.
+\end{proof}
+\end{enumerate}
+
+\item
+{\bf Bernoulli's inequality} Prove that for $x \geq -1$ and $\alpha \geq 1$
+$$(1+x)^{\alpha}\geq 1 + \alpha x.$$
+and for $x\geq -1$ and $0\leq \alpha\leq 1,$
+
+$$(1+x)^{\alpha}\leq 1 + \alpha x.$$
+
+
+\item Prove that 
+$\displaystyle 
+x-\frac{x^3}{6}<sin(x)<x, 
+$
+for $x>0.$
+
+\end{enumerate}
+
+\item
+Let $f:[0,1]\longrightarrow [0,1]$ be a continuous function.
+\begin{enumerate}
+\item[i)] Show that there is at least one $x\in[0,1]$ such that $f(x)=x.$ 
+\item[ii)] Show that if $f$ is differentiable on $(0,1)$ and $f'(x)\neq 1,$ for all $x\in (0,1),$ then there 
+is a unique $x_0\in[0,1]$ such that $f(x_0)=x_0.$ 
+\begin{proof}
+    Assume towards contradiction there exists $a,b\in[0,1]$ such that $a<b$, $f(a)=a$, and $f(b)=b$. Now by the mean value theorem, there exists an $x\in [a,b]$ such that $f'(x)(b-a)=b-a$, so $f'(x)=1$.
+\end{proof}
+\end{enumerate}
+
+
+\item
+\begin{enumerate}
+\item Prove that if $f$ is differentiable on $[a,b]$ and $f_{+}'(a)<0,$ then there is a point $x\in (a,b)$ with $f(x)<f(a).$ Similarly, if $f_{-}'(b)>0,$ there is a point $y\in (a,b)$ with $f(y)<f(b).$
+\item Prove that if $f$ is differentiable on $[a,b]$ and $f_{+}'(a)<0<f_{-}'(b)$, then there is a point $c\in (a,b)$ with $f'(c)=0.$ 
+\item  Prove that if $f$ is differentiable on $[a,b],$  then for any $\alpha $ between $f_{+}'(a)$ and $f_{-}'(b)$ there is some $c\in (a,b)$ such that $f'(c)=\alpha.$ 
+\end{enumerate}
+
+\item 
+\begin{enumerate}
+\item Suppose that $f$ and $g$ are continuous on $[a,b],$ differentiable on $(a,b)$, that $f(a)=g(a)=0$ and $g(x)\neq 0, g'(x)\neq 0$ for $x\in (a,b).$ Prove that 
+$$\text{if } \lim_{x\to a}\frac{f'(x)}{g'(x)}=L,\quad \text{then } \lim_{x\to a}\frac{f(x)}{g(x)}=L.$$
+
+\item Compute  the following limits:
+\begin{enumerate}
+\item[i)] \[ \lim_{x\to0} \dfrac{\tan{x}-x}{\sin{x}-x},\]
+
+\item[ii)] \[ \lim_{x\to0} \dfrac{\tan{3x}}{\tan{x}},\]
+
+\item[iii)] \[ \lim_{x\to0} \dfrac{1-\cos(x^2)}{x^2\sin{x^2}},\]
+
+\item[iv)] \[ \lim_{x\to0} \dfrac{\cos(\sin{x})-\cos{x}}{x^4},\]
+
+\item[v)] \[ \lim_{x\to0} \dfrac{\cos{x}-e^{-\frac{x^2}{2}}}{x^4}.\]
+\end{enumerate}
+
+\end{enumerate}
+
+
+\item 
+\begin{enumerate}
+\item Let $n\in\bbN$ and let $f\colon [a,b]\to\bbR$ be such that $f,f',f'',\cdots, f^{(n)}$ are continuous on $[a,b]$ and $f^{(n+1)}$ exists on $(a,b).$ Suppose that $f(a)=f(b)$ and $f'(a)=f''(a)=\cdots =f^{(n)}(a)=0.$ Prove that there is some $c\in (a,b)$ such that $f^{(n+1)}(c)=0.$
+
+
+\item Let $n\in\bbN$ and let $f\colon [a,b]\to\bbR$ be such that $f,f',f'',\cdots, f^{(n)}$ are continuous on $[a,b]$ and $f^{(n+1)}$ exists on $(a,b).$ Prove that if $x_0\in [a,b]$, then for any  $x\in [a,b]$ there is some $\lambda $ between $x_0$ and $x$ such that
+
+\begin{eqnarray*}
+f(x) &  = &   f(x_0)+(x-x_0)f'(x_0)+\frac{(x-x_0)^2}{2!} f''(x_0)+\cdots+\frac{(x-x_0)^n}{n!} f^{(n)}(x_0) \\
+& & \quad +\frac{(x-x_0)^{n+1}}{(n+1)!}        f^{(n+1)}(\lambda).
+\end{eqnarray*}
+
+
+\item 
+\begin{enumerate}
+\item[i)] Expand $\tan(x)$ up to the term $x^5$ at $x=0$,
+\item[ii)] Expand $\sin{(\sin{x})}$ up to the term $x^3$ at $x=0$.
+\item[iii)] Expand $e^x$ up to the term $x^4$ at $x=0.$
+\end{enumerate}
+\end{enumerate}
+
+
+\item  Compute the derivatives of the following functions:
+
+a) $y=x+x^x+x^{x^x},$
+
+
+b) $y=\arctan(\tan^2(x)),$
+
+c) $y=\sqrt{x+\sqrt{x+\sqrt{x}}},$
+
+d) $y=\ln{\dfrac{x^2-1}{x^2+1}},$
+
+e) $y=\ln{(x+\sqrt{x^2+1})},$
+
+f) $y=\ln{\sqrt{\dfrac{1-\sin{x}}{1+\sin{x}}}},$
+
+g) $y=\arctan{\left ( \dfrac{\sin{x}+\cos{x}}{\sin{x}-\cos{x}} \right )}.$
+\end{enumerate}
+
+\end{document}

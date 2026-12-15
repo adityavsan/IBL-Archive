@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{emoji}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+%\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+%\usepackage{stmaryrd}
+%\usepackage[all]{xy}
+\usepackage[mathcal]{eucal} % changes meaning of \mathcal
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+\usepackage{multicol}
+
+%----------Commands----------
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+%% blackboard bold math capitals
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\O}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+\renewcommand{\_}[1]{\underline{ #1 }}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\newcommand{\arr}{\longrightarrow}
+
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\bridge}{bridge}
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{corollary*}{Corollary}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+\numberwithin{equation}{subsection}
+
+%----------Editting----------
+
+%\newcommand{\hide}[1]{} % for student version
+%\newcommand{\com}[1]{} % for student version
+%\newcommand{\meta}[1]{} % for removing meta comments in the script
+
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+\newcommand{\meta}[1]{{\color{green} #1}} % for making notes about the script that are not intended to end up in the script
+
+\begin{document}
+
+\head{MATH 163, Spring 2026\\
+SCRIPT 16: Series } 
+
+%%---  sheet number for theorem counter
+\setcounter{section}{16}
+
+\begin{definition}
+	%An \emph{infinite series} (or, simply, a \emph{series}) is a sequence $(a_n)$ of real numbers that we intend to sum, if possible, and write as 
+Let $N_0\in\bbN\cup\{0\}$ and let $(a_n)_{n=N_0}^\infty$ be a sequence of real numbers. Then the formal sum	
+	\[
+		\sum_{n = N_0}^{\infty} a_n
+	\]
+is called an {\em infinite series}. 	
+(In most instances we will start the series at $N_0=0$ or $N_0=1.$)
+ 
+
+	%We may start the series at $n = 0$ or at any other point after which $a_n$ is defined.  
+	We define the \emph{sequence of partial sums} $(p_n)$ of the series by
+	\[
+		p_n = a_{N_0} + \dotsb + a_{n+N_0-1} = \sum_{i=N_0}^{n+N_0-1} a_i.
+	\]
+	Thus $p_n$ is the sum of the first $n$ terms in the sequence $(a_n).$ We say that the series \emph{converges} if there exists $L \in \bbR$ such that $\lim\limits_{n \to \infty} p_n = L$.  When this is the case, we write this as
+	\[
+		\sum_{n = N_0}^{\infty} a_n = L,
+	\]
+	and we say that $L$ is the \emph{sum} of the series. When there does not exist such an $L$, we say that the series \emph{diverges}.
+\end{definition}
+\begin{lemma} Let $(a_n)_{n=0}^\infty$ be a sequence of real numbers. Let $N_0\in \bbN.$ Then $\displaystyle\sum_{n=0}^\infty a_n$ converges if, and only if, $\displaystyle\sum_{n=N_0}^\infty a_n$ converges.
+\begin{proof}
+    Let us assume $\sum^\infty_{n=0}a_n$ converges. That means $p_n=a_0+...+a_{n-1}$ converges. The sequence of partial sums for the second sum is $b_n=a_{N_0} + \dotsb + a_{n+N_0-1}$. This can be written as $b_n=p_n-p_{N_0}.$ As $p_n$ converges and $-p_{N_0}$ is a constant, both converge so their sum converges.
+
+    Now let us assume $\sum^\infty_{n=N_0}a_n$ converges. This means its sequence of partial sums, $b_n=a_{N_0} + \dotsb + a_{n+N_0-1}$ converges. The partial sum of $\sum^\infty_{n=0}a_n$ can be written as $p_n=b_n+p_{N_0}$. This is again a converging sequence and a constant, so $p_n$ converges.
+\end{proof}
+\end{lemma}
+
+For the rest of this sheet, we will find some examples of series that converge and diverge, and come up with ways of determining whether a given series converges.
+
+\begin{exercise}
+	Prove that $\displaystyle \sum\limits_{n = 1}^{\infty} \left(\frac{1}{n} - \frac{1}{n + 1}\right)$ converges. What is its sum?
+    \begin{proof}
+        The partial sum of this series is $$p_n=(\frac{1}{1}-\frac{1}{2})+(\frac{1}{2}-\frac{1}{3})+\ldots+(\frac{1}{n-2}-\frac{1}{n-1})+(\frac{1}{n-1}-\frac{1}{n})=\frac{1}{1}-\frac{1}{n}.$$ Now $\frac{1}{n}$ converges to $0$, and $1$ converges to $1$, so by limit laws $$\displaystyle \sum\limits_{n = 1}^{\infty} \left(\frac{1}{n} - \frac{1}{n + 1}\right)=1.$$
+    \end{proof}
+\end{exercise}
+\newcommand{\lims}[2]{\lim\limits_{#1 \to #2}}
+\newcommand{\liminft}[1]{\lim\limits_{#1 \to \infty}}
+\begin{theorem}
+	If $\displaystyle\sum\limits_{n = 1}^{\infty} a_n$ converges, then $\lim\limits_{n\to\infty} a_n = 0$.
+    \begin{proof}
+        Let $p_n$ be the partial sum of the sum and its limit be $p$. We want to show for all $\epsilon>0$, there exists an $N$ such that if $n\geq N$ then $|a_n-0|=|a_n|<\epsilon$. Now consider the $N\in\bbN$ such that if $n\geq N$, $|p_n-p|<0.5\epsilon$. For any $n\in \bbN$ $a_n=p_n-p_{n-1}$, and if $n\geq N$, $|p_{n-1}-p|<0.5\epsilon$ and $|p_{n}-p|<0.5\epsilon$, so using the triangle inequality, we can get that $|p_{n}-p_{n-1}|<\epsilon$, so $|a_n|<\epsilon$.
+    \end{proof}
+\end{theorem}
+
+The converse of this theorem is however not true, as we see in Theorem~\ref{thm:harmonic}. 
+
+\begin{theorem} A series $\displaystyle\sum_{n=1}^\infty a_n$ converges if, and only if, for all $\epsilon >0,$ there is some $N\in\bbN$ such that 
+$\displaystyle \left|\sum_{k=m+1}^n a_k\right|<\epsilon,\forall n>m\geq N.$
+\begin{proof}
+    Let $p_n$ be the partial sum and $p$ be what it converges to. Take an $\epsilon>0$, and consider the $N$ such that if $n\geq N$ then $|p_{n}-p|<0.5\epsilon$. Now if we take an $n>m\geq N$, then $|p_{n}-p|<0.5\epsilon$ and $|p-p_{m}|<0.5\epsilon$. We can then use the triangle inequality and we get the result $|p_{n}-p_{m}|<\epsilon.$ Consider the value of these partial series:\begin{align*}
+        p_{n}&=a_1+a_2+\ldots+a_m+\ldots+a_n\\
+        p_{m}&=a_1+a_2+\ldots+a_{m}.
+    \end{align*}\
+    Therefore, $$p_{n}-p_{m}=a_{m}+\ldots +a_n=\sum^n_{k=m}a_k,$$ and as $|p_{n}-p_{m}|<\epsilon$ for $n>m\geq N$, we have $|\sum^n_{k=m+1}a_k|<\epsilon$. 
+
+    Now we want to show the reverse direction. We want to show $p_n$ converges, for which we can use 15.19. Consider an $\epsilon>0$ and an $N$ such that if $n>m\geq N$, we have $|\sum^n_{k=m+1}a_k|<\epsilon$. Now we can write this as $|p_n-p_m|<\epsilon$, so for any $n>m\geq N$, $|p_n-p_m|<\epsilon$. The exact condition for 15.19 is for all $n,m\geq N$, so there is the case of $n=m$ we need to deal with, and this computes to $$|p_n-p_m|=|p_m-p_m|=0<\epsilon. $$ Therefore the condition of 15.19 is met, the sequence of the partial sum converges and the series converges. 
+\end{proof}
+\end{theorem}
+
+\begin{theorem}
+	\label{thm:harmonic}
+	The series $\displaystyle \sum\limits_{n = 1}^{\infty} \dfrac{1}{n}$ diverges.
+	
+	\hint{$\sum\limits_{n=N+1}^{2N} \frac{1}{n} \geq \frac{1}{2}$. Note that you must prove the hint if you use it.}
+    \begin{proof}
+        We can prove the hint by induction on $N\in \bbN$. Take the base case of $N=1$, and we have that $\sum^2_{n=2}\frac{1}{n}=\frac{1}{2}$, so the base case is true. Assume the inductive hypothesis that $\sum\limits_{n=N+1}^{2N} \frac{1}{n} \geq \frac{1}{2}$, and we want to show $\sum\limits_{n=N+2}^{2N+2}\frac{1}{n}\geq \frac{1}{2}$. We can do this by finding the value of the sum interms of the inductive hypothesis:\begin{align*}
+            \sum\limits_{n=N+2}^{2N+2}\frac{1}{n}&=\sum^{2N}_{n=N+2}\frac{1}{n}+\frac{1}{2N+1}+\frac{1}{2N+2}\\
+            &=\sum^{2N}_{n=N+1}\frac{1}{n}+\frac{1}{2N+1}+\frac{1}{2N+2}-\frac{1}{N+1}\\
+            &=\sum^{2N}_{n=N+1}\frac{1}{n}+\frac{1}{2N+1}+\frac{1}{2N+2}-\frac{2}{2N+2}\\
+            &=\sum^{2N}_{n=N+1}\frac{1}{n}+\frac{1}{2N+1}-\frac{1}{2N+2}
+            \quad\text{As $2N+2>2N+1$, we get}\\
+            &>\sum^{2N}_{n=N+1}\frac{1}{n}\\
+            &\geq \frac{1}{2}
+        \end{align*}
+        By induction, the statement holds for all $N\in\bbN$. 
+
+        Now assume towards contradiction the series converges. Then there must exist an $N$ such that for all $n>m\geq N$, $|\sum^n_{k=m+1}\frac{1}{k}|<\frac{1}{2}$. Take any $m\geq N$, and let $n=2m$. By the statement we just proved, $\sum^n_{k=m+1}\frac{1}{k}\geq \frac{1}{2}$, so this is a contradiction. 
+    \end{proof}
+\end{theorem}
+
+
+\begin{theorem}
+	Let $-1 < x < 1$.  Then,
+	\[
+		\sum_{n = 0}^{\infty} x^n = \frac{1}{1 - x}.
+	\]
+    \begin{proof}
+        First we have the trivial case of $x=0$, in which case the partial sum $p_n=1+0+0+...+0=1$, so this converges to $1=\frac{1}{1-0}.$ Now consider the partial sum in the case that $x\neq 0$.
+        \begin{align*}
+            p_n&=1+x+x^2+\ldots+x^{n-1}\\
+            xp_n&=x+x^2+\ldots+x^n
+        \end{align*}
+        Therefore, $p_n-xp_n=1-x^n$, which means $p_n=\frac{1-x^n}{1-x}$. Now therefore
+        $$\liminft{n}p_n=\liminft{n}\frac{1-x^n}{1-x},$$ and we have shown that $\liminft{n}x^n=0$ and $\liminft{n}x=x$, so by the rules about combination of sequences, $\sum^\infty_{n=0}x^n=\frac{1}{1-x}.$
+    \end{proof}
+\end{theorem}
+
+\begin{theorem}
+	If $\sum\limits_{n = 1}^{\infty} a_n = L$ and $\sum\limits_{n = 1}^{\infty} b_n = M$ and $c \in \bbR$, then
+	\begin{align*}
+		&\sum_{n = 1}^{\infty}(a_n+b_n) = L+M, \text{ and} \\
+		&\sum_{n = 1}^{\infty}(c\cdot a_n) = c\cdot L.
+	\end{align*}
+    \begin{proof}
+        Let $A_n$ be the partial sum of $a_n$, $B_n$ be the partial sum of $b_n$, $(A+B)_n$ be the partial sum of $(a_n+b_n)$, $(cA)_n$ be the partial sum of $(c\cdot a_n)$, and $c_n=c$ be a series. 
+
+        Now $$(A+B)_n=a_1+b_1+a_2+b_2+\ldots+a_{n-1}+b_{n-1}=A_n+B_n,$$ and by limit laws $$\liminft{n}(A+B)_n=\liminft{n}A_n+\liminft{n}B_n=L+M.$$
+
+        Similarly, $$(cA)_n=c\cdot a_1+c\cdot a_2+\ldots+c\cdot a_{n-1}=c(a_1+a_2+\ldots+a_{n-1})=c_n\cdot A_n,$$ and by limit laws $$\liminft{n}(cA)_n=\liminft{n}c_n\cdot\liminft{n}A_n=c\cdot L.$$
+    \end{proof}
+\end{theorem}
+
+\begin{definition} 
+	We say that the series $\displaystyle\sum\limits_{n = 1}^{\infty} a_n$ \emph{converges absolutely} if the series $\displaystyle\sum\limits_{n = 1}^{\infty} \abs{a_n}$ converges.
+\end{definition}
+
+\begin{lemma}
+	A series $\displaystyle \sum\limits_{n = 1}^{\infty} a_n$ with all $a_n \geq 0$ converges if and only if its sequence of partial sums is bounded.
+    \begin{proof}
+        The partial sum $p_n=a_1+a_2+\ldots+a_{n-1}$ is increasing, as $p_{n+1}-p_n=a_n\geq 0$. Now the sum converges if the partial sum converges, and we have shown in 15.14 that if a sequence is bounded and increasing, it converges to its supremum, and this shows the backward direction. 
+
+        Now we want to show that if the series converges(which means $p_n$ converges), then the partial sum, $p_n$, is bounded. Theorem 15.13 tells us that if a sequence converges, then it is bounded. 
+    \end{proof}
+\end{lemma}
+
+\begin{theorem}
+	If $\displaystyle \sum_{n=1}^\infty a_n$ converges absolutely then $\displaystyle \sum_{n=1}^\infty a_n$ converges and
+	\[
+		\abs*{\sum_{n=1}^\infty a_n} \leq \sum_{n=1}^\infty \abs{a_n}.
+	\]
+	
+	\hint{Let $b_n = \max\{0, a_n\}$, and $c_n = \min\{0, a_n\}$. Then $a_n = b_n + c_n$.}
+    \begin{proof}
+        Suppose that $\sum \abs{a_n}$ converges. Let $\epsilon > 0$. By Theorem 16.5 applied to the series $\sum \abs{a_n}$, there exists $N \in \bbN$ such that for all $n > m \geq N$, we have
+        \[ \abs*{\sum_{k=m+1}^n \abs{a_k}} < \epsilon. \]
+        Since $\abs{a_k} \geq 0$ for all $k$, the outer absolute value does not affect the value, giving us $\sum_{k=m+1}^n \abs{a_k} < \epsilon$. Now consider the partial sums of the original series $\sum a_n$. By the Triangle Inequality (which can be extended to finite sums by induction):
+        \[ \abs*{\sum_{k=m+1}^n a_k} \leq \sum_{k=m+1}^n \abs{a_k}. \]
+        Combining these inequalities, we see that for all $n > m \geq N$:
+        \[ \abs*{\sum_{k=m+1}^n a_k} < \epsilon. \]
+        This satisfies the the condition in 16.5 for the series $\sum a_n$, so it converges. 
+
+        To prove the inequality, I will use additional exercise 1 from script 15. I have attached a proof below since we did not do it as an assignment. We know both the partial sums of the series ($p_n$) and of the absolute series($q_n$) converge. As $p_n$ contains some negative elements, for all $n\in\bbN$, $p_n\leq q_n$, so $\liminft{n}p_n\leq \liminft{n}q_n$, and therefore \[
+		\abs*{\sum_{n=1}^\infty a_n} \leq \sum_{n=1}^\infty \abs{a_n}.
+	\]
+    \end{proof}
+    \begin{proof}
+         Suppose that for two convergent sequences of real numbers, $(a_n)$ and $(b_n),a_n \leq b_n, \text{ for all } n\in \bbN.$ Prove that $ \lim_{n\to\infty} a_n \leq \lim_{n\to\infty}b_n.$\\
+
+         Let $p=\liminft{n}a_n$ and $q=\liminft{n}b_n$ and assume towards contradiction $p>q$. Let $k=\frac{p-q}{2}$, and the intervals $(p-k, p+k)$ and $(q-k, q+k)$. These have an empty intersection, and both have $N_a$, $N_b$ respectively such that for all $n\geq N_a, a_n\in (p-k,p+k)$ and for all $n\geq N_b$, $b_n\in (q-k,q+k)$. Let $m=\max(N_a, N_b)$, and $a_m$ and $b_m$ will be in their respective intervals. Due to the construction of these intervals, $a_m>b_m$, which is a contradiction. 
+    \end{proof}
+\end{theorem}
+
+
+
+\begin{theorem}
+	Let $(a_n)$ be a decreasing sequence of positive numbers such that $\lim\limits_{n \to \infty} a_n = 0$. Then, $\displaystyle\sum_{n = 1}^{\infty} (-1)^{n+1} a_n$ converges. 
+    \begin{proof}
+    
+         We want to show that this converges so take an $\epsilon>0$ and we will show there is an $N\in \bbN$ such that for all $n>m\geq N$, we have $|\sum^n_{k=m+1}(-1)^{k+1}a_k|<\epsilon$. We know this sequence is convergent, so consider the $N$ such that for all $n\geq N$, $|a_n-0|<\epsilon$. We also know this series is decreasing positive numbers, so we know $a_n<\epsilon$. We can do this proof by induction. Fix $m>N$, and the base case is $n=m+1$. Based on the properties of the absolute, $$|\sum^n_{k=m+1}(-1)^{k+1}a_k|=|\sum^n_{k=m+1}(-1)^{k-m-1}a_k|=|a_{m+1}+(-a_{m+2})+a_{m+3}+\ldots+(-1)^{n-m-1}a_{n}|.$$ In the base case, $|\sum^n_{k=m+1}(-1)^{k+1}a_k|=|a_{m+1}|\leq \epsilon$ as $m+1\geq N$. 
+
+         Now let us assume the hypothesis that $|\sum^n_{k=m+1}(-1)^{k-m-1}a_k|<\epsilon$. We must split it into 2 cases based on whether $n-m$ is odd or even as the coefficient of $a_{n+1}$ will be negative or positive respectively. 
+
+        \begin{enumerate}
+            \item Positive\\
+            In this case, we know the last term added was negative. We want to pair each positive term with the next negative term and show that $0\leq (a_i-a_{i+1})+a_{i+2}\leq a_i$. This is given by $a_i\geq a_{i+1}\geq a_{i+2}\geq 0$. This means $-a_i\leq-a_{i+1}+a_{i+2}\leq 0$, so \begin{equation}
+                0\leq a_i-a_{i+1}+a_{i+2}\leq a_i. 
+            \end{equation}
+            
+            Now we can induct again from $m+1$ to $n+1$. We will be doing a variant of induction with each increment adding 2(this works by a similar proof to script 0 additional exercise 1 where you induct on $P(2n)$). We can do this because we are assuming both the first and last terms are positive, so $m+1$ is odd if and only if $n-m$ is.
+
+            The base case is $\sum^{m+3}_{k=m+1}(-1)^{k-m-1}a_k=a_{m+1}-a_{m+2}+a_{m+3}$. Therefore, $0\leq \sum^{m+3}_{k=m+1}(-1)^{k-m-1}a_k\leq a_{m+1}<\epsilon$ and the term within the absolute is greater than 0. Now for $n+1$, assume the hypothesis $0\leq \sum^{n-1}_{k=m+1}(-1)^{k-m-1}a_k\leq a_{m+1}$. The step we need to show is $\sum^{n+1}_{k=m+1}(-1)^{k-m-1}a_k\leq a_{m+1}$, and this can be rewritten and bounded as $$0\leq \sum^{n-2}_{k=m+1}(-1)^{k-m-1}a_k+a_{n-1}-a_n+a_{n+1}\leq \sum^{n-2}_{k=m+1}(-1)^{k-m-1}a_k+a_{n-1}$$ by 16.0.1. This proves the inductive step. Therefore, in the case where a positive value is added, we have that $0\leq \sum^{n+1}_{k=m+1}(-1)^{k-m-1}a_k\leq a_{m+1} <\epsilon$, so this proves the inductive step in this case.
+            \item Negative\\
+            For this we can use the previous case. The coefficient of $a_n$ is positive 1, and we know that $0\leq \sum^n_{k=m+1}(-1)^{k-m-1}a_k\leq a_{m+1}$. Now $a_n\geq a_n-a_{n-1}$ as $a_{n-1}\geq 0$, so $0\leq \sum^{n+1}_{k=m+1}(-1)^{k-m-1}a_k\leq a_{m+1}<\epsilon$.
+        \end{enumerate}
+        Therefore the induction holds and in both cases, the sum remains bounded, so the series converges.
+    \end{proof}
+\end{theorem}
+
+The following theorem will be useful to prove more specialized tests for convergence of series:
+
+\begin{theorem}
+	Let $(c_n)$ be a sequence of positive numbers and let $(a_n)$ be a sequence such that $\abs{a_n} \leq c_n$ for all $n \geq N_0$, where $N_0$ is some fixed integer.
+	If $\sum\limits_{n = 1}^{\infty} c_n$ converges, then $\sum\limits_{n = 1}^{\infty} a_n$ converges absolutely. 
+    \begin{proof}
+         We want to show that the series of $|a_n|$ converges. For every $\epsilon>0$, there exists an $N$ such that if $n>m\geq N$, $|\sum^n_{k=m+1}c_k|<\epsilon$. Now as $0\leq |a_n|\leq c_n$, we have that $0\leq \sum^n_{k=m+1}|a_k|\leq\sum^n_{k=m+1}c_k$, so $|\sum^n_{k=m+1}c_k|<\epsilon$ implies $|\sum^n_{k=m+1}|a_k||<\epsilon$.
+    \end{proof}
+\end{theorem}
+
+\begin{lemma}
+Suppose that $(b_n)$ is a sequence of non-negative numbers with $\displaystyle \lim_{n\longrightarrow \infty} b_n=L,$ where $L<1.$ 
+Then there is some $N\in\bbN$ such that $0\leq b_n <\dfrac{1+L}{2},$ for all $n\geq N.$
+\begin{proof}
+      As $L<1$ we have $\frac{1-L}{2}>0$, so as $b_n$ converges, for some $N\in \bbN$, if $n\geq N$ then $|b_n-L|< \frac{1-L}{2}$. This implies $|b_n-L|+|L|<\frac{1-L}{2}+|L|$.
+      
+      We can also see $L$ is positive as the sequence of partial sums is positive we can compare it with a sequence $a_n=0$.Therefore, $a_n\geq b_n$ and $\liminft{n}a_n=0$. Using additional exercise 1 from script 15, we get $L\geq 0$. The triangle inequality implies $|b_n|\leq |L|+|b_n-L|<\frac{1-L}{2}+L$, and since $b_n\geq 0$, $0\leq b_n<\frac{1+L}{2}.$
+\end{proof}
+ \end{lemma}
+
+\begin{theorem}
+	Let $(a_n)$ be a sequence such that $\displaystyle\lim_{n \to \infty} \abs*{\frac{a_{n+1}}{a_n}}$ exists. Then,
+	\begin{enumerate}
+		\item[a)] If 
+		$\displaystyle \lim_{n \to \infty} \abs*{\frac{a_{n + 1}}{a_{n}}} < 1$,
+		then $\displaystyle\sum_{n = 1}^{\infty} a_n$ converges.
+        \begin{proof}
+            Let $L=\lims{n}{\infty}\abs*{\frac{a_{n+1}}{a_n}}$. Using the previous lemma, we know there exists an $N$ such that for all $n\geq N$, $|\frac{a_{n+1}}{a_n}|<\frac{1+L}{2}$, and as $L<1$, $|\frac{a_{n+1}}{a_n}|<x$, where $x<1$. This means $|a_{n+1}|<x|a_n|$. Now fix $|a_N|$, and we can see that $|a_{N+1}|<x|a_N|$, $|a_{N+2}|<x^2|a_N|$,...,$|a_{N+k}|<x^k|a_N|$. 
+
+            Let $q_n$ by the partial sum of the series $x^n$, and we know that all terms in this series are positive so the partial sum is bounded, and we can call an upperbound for this $q$. We can write the partial sum of $|a_n|$, for some $n\geq N$ as \begin{align*}
+                p_n&=|a_1|+...+|a_N|+|a_{N+1} |+...|a_n| \\&<|a_1| +...+x^0|a_N|+x^1|a_N| +...+x^{n-N}|a_N|\\&<|a_1|+...+|a_{N-1}|+|a_N|\cdot q.
+            \end{align*}Now, for any $n<N$, we have $p_n\leq p_N$ as all terms are positive. For any $n\geq N$, we have bounded it above by the value $|a_1|+...+|a_{N-1}|+|a_N|\cdot q$. The partial sum is bounded below by $0$, so this partial sum is bounded, and each term is positive, so by 16.10 this series converges absolutely, and by 16.11 it converges. 
+        \end{proof}
+		\item[b)] If 
+		$\displaystyle \lim_{n \to \infty} \abs*{\frac{a_{n + 1}}{a_{n}}} > 1$,
+		then $\displaystyle\sum_{n = 1}^{\infty} a_n$ diverges.
+        \begin{proof}
+            We can do this by conflicting it with theorem 16.4, that is assuming $\sum^\infty_{n=1}a_n$ converges, and showing that $\liminft{n}a_n\neq 0$. To do this first we will show that there exists an $N$ such that if $m>n\geq N$, then $a_m>a_n$. Now if $L$ is the limit of $|\frac{a_{n+1}}{a_n}|$, there exists an $N$ such that if $n\geq N$, $|\frac{a_{n+1}}{a_n}|\in (1,L+1)$. That means for all such $n$, there exists an $x>1$ such that $|\frac{a_{n+1}}{a_n}|=x>1$. This means that $|a_{n+1}|>x|a_n|$, so $|a_{n+1}|>|a_n|$, and a simple induction tells us $m>n\geq N$, then $|a_m|>|a_n|$. So now consider the interval $(-|a_N|,|a_N|)$, and the $N'\in \bbN$ such that if $n\geq N'$, then $a_n\in (-|a_N|,|a_N|)$. Choose an $m\geq \max(N,N')$, and we know $|a_m|\geq |a_N|$. However it should be the case that $a_m\in (-a_N,a_N)$, which is a contradiction. 
+        \end{proof}
+	\end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+	Let $(a_n)$ be a sequence such that $\displaystyle\lim_{n \to \infty} \sqrt[n]{\abs{a_n}}$ exists.  Then
+	\begin{enumerate}
+		\item[a)] If $\displaystyle\lim_{n \to \infty} \sqrt[n]{\abs{a_n}} < 1$,
+		then $\displaystyle\sum_{n = 1}^{\infty} a_n$ converges.
+        \begin{proof}
+            Let $L = \lims{n}{\infty} \sqrt[n]{\abs{a_n}}$. Since $L < 1$, we can choose a real number $r$ such that $L < r < 1$. Let $\epsilon = r - L > 0$. 
+            
+            By the definition of the limit of a sequence, there exists an $N \in \bbN$ such that for all $n \geq N$, we have:
+            \[ \abs*{\sqrt[n]{\abs{a_n}} - L} < r - L \]
+            Add $|L|$ to both sides, and using the triangle inequality this implies that $|\sqrt[n]{\abs{a_n}}| < |r|$, and since both values are positive, $\sqrt[n]{\abs{a_n}} < r$. 
+            Since $\abs{a_n} \geq 0$, taking the $n$-th power of both sides yields $\abs{a_n} < r^n$ for all $n \geq N$.
+            
+            Because $0 \leq r < 1$, the geometric series $\sum_{n=1}^\infty r^n$ converges. This means the partial sum is bounded, and therefore the partial sum of $|a_n|$ is bounded. This means the original series converges absolutely. By Theorem 16.11, the series $\sum_{n=1}^\infty a_n$ converges.
+        \end{proof}
+		\item[b)] If $
+		\displaystyle\lim_{n \to \infty} \sqrt[n]{\abs{a_n}} > 1$,
+		then $\displaystyle\sum_{n = 1}^{\infty} a_n$ diverges.
+        \begin{proof}
+            Similar to 16.15 (b), we can show that $a_n$ converges to a non-zero value. This can be done by considering that there exists an $N$ such that if $n\geq N$, then $\sqrt[n]{|a_n|}\in (1,L+1)$. This means that $\sqrt[n]{|a_n|}>1$, so $|a_n|>1$, so $a_n\notin (-1,1)$. Assume towards contradiction that the series converges, so the sequence converges to $0$, we would have an $N_1$ such that if $n\geq N_1$, then $a_n\in (-1,1)$, but if we take some $m\geq \max(N, N_1)$ it creates a contradiction.
+        \end{proof}
+	\end{enumerate}
+\end{theorem}
+
+\begin{definition}
+	For $n\in\bbN$, we define the \emph{factorial} of $n$ to be the product of all natural numbers less than or equal to $n$.  We denote this by the formula
+	\[
+		n! = n \cdot (n-1) \cdot (n-2) \cdot \dots \cdot 3 \cdot 2 \cdot 1.
+	\] 
+	By convention, we also set $0! = 1$.
+\end{definition}
+
+\begin{exercise} \label{e}
+Prove that 
+	\[
+		\sum_{n = 0}^{\infty} \frac{1}{n!}
+	\]
+	converges. The number that it converges to is called $e$.
+    \begin{proof}
+        We can do this with 16.16(a). We can compute $$|\frac{a_{n+1}}{a_n}|=\frac{1/(n+1)!}{1/n!}=\frac{1}{n+1},$$ and this series converges to $0$ as it is a subsequence of $\frac{1}{n}$ which converges to 0. Therefore, this converges. 
+    \end{proof}
+\end{exercise}
+\bigskip
+
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+\begin{enumerate}
+
+
+\item 
+\begin{enumerate}
+\item
+Show that $\displaystyle \sum_{n=1}^\infty \frac{1}{n^2}$ is convergent directly (i.e.~without any test ).  {\em Hint: Let $\displaystyle p_n = \sum_{k=1}^n \frac{1}{k^2}$.  Show that $p_n \leq 10 - 1/(n-1),$ for $n > 1$.}
+\item 
+ For each of the following, try 16.13, 16.15 and 16.16. Which of the tests are useful? Determine whether each series converges/diverges.
+\begin{enumerate}
+\item[i)] $\displaystyle\sum_{n=1}^\infty \frac{1}{n^3}$
+\item[ii)] $\displaystyle \sum_{n=1}^\infty \frac{n}{2^n}.$
+\end{enumerate}
+\end{enumerate}
+
+
+\item For $n\in\bbN,$ define
+$$a_n=\begin{cases} \frac{1}{n!}, & \text{if } n\text{ is odd},\\
+\frac{2019}{(-2)^n}, & \text{if } n \text{ is even}.
+\end{cases}$$
+Is $\displaystyle \sum_{n=1}^\infty a_n$ convergent?
+
+\item For $n\in\bbN$ let 
+$$a_n=\frac{n+27}{2^n n^3}+ \frac{4567 + 27n^{47}+57^n}{n^{59}59^n}-\frac{1}{n(n+1)(n+2)(n+3)(n+200)}.$$
+Show that $\displaystyle \sum_{n=1}^\infty a_n$  converges.
+
+
+
+
+\item 
+\begin{enumerate}
+\item[a)] Prove that the sequence $a_n=(1+\frac{1}{n})^n$ is increasing and the sequence $b_n=(1+\frac{1}{n})^{n+1}$ is decreasing. {\em Script 0, Exercise 3 could be helpful.}
+\item[b)] Prove that sequences $(a_n)$ and $(b_n)$ converge to the same number.
+\item[c)] What does $c_n=(1-\frac{1}{n})^{n}$ converge to?
+\item[d)] ({\em Challenge}) Prove that 
+\begin{enumerate}
+\item[i)] Let $n\in \bbN.$ Then $a_n\leq \sum_{k=1}^n \frac{1}{k!}.$
+\item[ii)]  Fix $m\in \bbN.$ Then $b_n \geq \sum_{k=1}^m \frac{(n+1)!}{(n+1-k)!k!}\frac{1}{n^k},$ for all $n\geq m.$
+\item[iii)] The number in b) is $e,$ as defined in Exercise~\ref{e} above.
+\end{enumerate}
+{\em For d) you will need the Binomial Theorem. This says that $$(a+b)^n = \sum_{k=1}^n \frac{n!}{(n-k)! k!} a^{n-k}b^k.$$}
+\end{enumerate}
+
+
+
+\item 
+\begin{enumerate}
+\item[a)] Suppose that $\displaystyle \sum_{n=1}^\infty a_n$ converges but $\displaystyle \sum_{n=1}^\infty | a_n| $ diverges. (We say that $\displaystyle \sum_{n=1}^\infty a_n$ {\em converges conditionally}.) Prove that the sum of the positive terms in the series $\displaystyle \sum_{n=1}^\infty a_n$  diverges and the sum of the negative terms diverges. 
+\begin{proof}
+    First assume towards contradiction both converge. Let $p_n=\max(a_n,0)$ and $q_n=\min(a_n,0)$, and we can see that $|a_n|=p_n-q_n$. Therefore, $$\sum^\infty_{n=1}|a_n|=\sum^\infty_{n=1}(p_n-q_n)$$ by theorem 16.8, so the series converges.
+
+    Now assume towards contradiction only $p_n$ converges and $q_n$ diverges. Then $$\sum^\infty_{n=1}q_n=\sum^\infty_{n=1}(a_n-p_n).$$ This means both series converge and therefore we have the same contradiction as above. We acheive a similar result by assuming $q_n$ converges, as then $$\sum^\infty_{n=1}p_n=\sum^\infty_{n=1}(a_n+q_n),$$ so both converge. 
+
+    Therefore it must be the case that both diverge for $|a_n|$ to diverge. 
+\end{proof}
+\item[b)] Give an example of a divergent series $\displaystyle \sum_{n=1}^\infty a_n$ for which the sum of the positive terms converges and the sum of the negative terms diverges, or explain why no such example exists.
+\begin{proof}
+    Let us define this series as $a_n=\begin{cases}
+        \frac{1}{n^2}&n\text{ is even}\\
+        -n&n\text{ is odd}
+    \end{cases}$
+    This positive series converges, and the negative does not. The total series will not converge either as the negative series will make the value of the partial sum fall very quick. 
+\end{proof}
+\end{enumerate}
+
+
+\item 
+\begin{enumerate}
+\item Suppose that $f:(0,\infty)\to \bbR$ is a non-negative decreasing function that is Riemann-integrable for every interval $[a,b]\subset (0,\infty).$ Let $(a_n)$ and $(b_n)$ be sequences defined by 
+$$ a_n=f(n) \qquad\text{and}\qquad b_n=\int_1^nf(x)dx.$$
+
+Show that $\displaystyle \sum_{k=1}^\infty a_k$ converges if, and only if $(b_n)$ converges.
+\item Determine for which $p\in \bbZ$ the series $\displaystyle \sum_{k=1}^\infty \frac{1}{k^p}$ converges.
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item Prove Exercise 16.18.
+\item Prove that for any $k\in \bbN,$
+$$\sum_{n=k+1}^\infty \frac{1}{n!} \leq  \frac{k+2}{(k+1)(k+1)!}.$$
+{\it Hint: For any $k\in\bbN,$ $\frac{1}{(k+r)!} \leq  \frac{1}{(k+1)! (k+2)^{r-1}}$ for all $r\in \bbN.$ Remember that if you use a hint you must prove it.}
+\item Show that $e$ is not an integer by proving that $2<e<3.$
+\item Show that $e$ is irrational.  Hint: Suppose it is not. Then find $k, N\in \bbN$  such that
+\[
+	k \left[ e -  \sum_{n=0}^{N} \frac{1}{n!}\right] = k \sum_{n=N+1}^\infty \frac{1}{n!},
+\]
+with the left hand side an integer and the right hand side a number between strictly $0$ and $1$.\end{enumerate}
+
+\item {\em Challenge} Let $(a_n)$ be a sequence of non-negative reals.
+\begin{enumerate}
+\item Prove that if $$\lim_{n \longrightarrow \infty}\frac{a_{n+1}}{a_n}=a,$$ then  $$\lim_{n \longrightarrow\infty}\sqrt[n]{a_n}=a.$$
+\item Does the converse to a) hold?
+\item Prove that 
+$$
+\lim_{n \longrightarrow \infty}\frac{\sqrt[n]{n!}}{n}=\frac{1}{e}.
+$$ 
+\end{enumerate}
+
+
+
+\item 
+
+
+\begin{definition}
+	Suppose that $(a_n)$ is a sequence of real numbers.  We define
+	\[
+		\limsup_{n\to\infty} a_n := \lim_{n \to \infty} \sup \{a_k \mid k \geq n, k \in \bbN\}
+		\quad \text{ and } \quad
+		\liminf_{n\to\infty} a_n := \lim_{n \to \infty} \inf \{a_k \mid k \geq n, k \in \bbN\}.
+	\]
+\end{definition}
+
+
+
+\begin{enumerate} 
+
+\item
+	Compute the $\limsup$'s and the $\liminf$'s of the following sequences if they exist:
+	\begin{enumerate}
+		\item[i)] $a_n = \frac{n^2+ n+1}{(n+1)^2}$
+		\item[ii)] $b_n =2 + (-1)^n$
+		\item[iii)] $c_n = \cos(\pi n / 2)\frac{2^{(n+1)^2}+4}{2^{n^2 + 2n} + n + 10}$ (You may assume basic facts about $\pi$ and $\cos.$)
+		\item[iv)] $d_n = \frac{5n^2 + 2}{n^2(1 - (-1)^n) + 7n}$
+	\end{enumerate}
+
+
+
+
+
+
+\item
+
+
+\begin{definition}
+We say that a sequence of real numbers $(a_n)$ is {\em almost bounded} if there is a region $R$ such that $\{n\in\bbN \mid a_n\in R\}$ is infinite.
+\end{definition}
+
+\begin{enumerate}
+	\item	Show that if $(a_n)$ is bounded above and almost bounded, then $\limsup_{n\to\infty} a_n$ exists.  Similarly for $\liminf_{n\to\infty} a_n$ if $(a_n)$ is bounded below.
+	\item   Suppose that $(a_n)$ and $(b_n)$ are bounded sequences of real numbers.  Is the following equality true?
+	\[
+		\limsup_{n\to\infty} a_n b_n = \left( \limsup_{n\to\infty} a_n\right)\left( \limsup_{n\to\infty} b_n\right)
+	\]
+\end{enumerate}
+
+\item
+
+	Let $(a_n)$ be a sequence of real numbers.  Show that $\lim_{n\to\infty} a_n = L$ if and only if $\liminf_{n\to\infty} a_n = \limsup_{n\to\infty} a_n = L$.
+
+
+
+
+
+\item
+	\begin{enumerate}[(i)]
+		\item Using the concepts of $\limsup$ and $\liminf$, find and prove a weaker hypothesis for the root test (Theorem 16.16).
+		\item State the analogous version of the ratio test (Theorem 16.15).  You need not prove it.
+		\item In each case of the the root and ratio tests, show an example of a sequence $(a_n)$ to which your new theorem applies but the statement in the script does not apply.
+	\end{enumerate}
+
+
+
+
+
+\end{enumerate}
+\end{enumerate}
+
+
+
+\end{document}

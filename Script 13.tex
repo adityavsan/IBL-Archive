@@ -1,0 +1,752 @@
+\documentclass[11pt]{article}
+
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+%\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+%\usepackage{stmaryrd}
+%\usepackage[all]{xy}
+\usepackage[mathcal]{eucal}
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+%----------Commands----------
+
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+
+
+%% blackboard bold math capitals
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\O}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\bridge}{bridge}
+
+% Start for Sheet 14
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vz}{\mathbf{z}}
+\newcommand{\va}{\mathbf{a}}
+% End for Sheet 14
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+\numberwithin{equation}{subsection}
+
+%----------Editting----------
+
+%\newcommand{\hide}[1]{} % for student version
+%\newcommand{\com}[1]{} % for student version
+%\newcommand{\meta}[1]{} % for removing meta comments in the script
+
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+\newcommand{\meta}[1]{{\color{green} #1}} % for making notes about the script that are not intended to end up in the script
+
+
+
+
+
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+
+\head{Math 163, Winter 2026/Spring 2026\\
+ SCRIPT 13: Uniform Continuity and Integration } 
+
+
+
+
+%%---  sheet number for theorem counter
+\setcounter{section}{13}
+\setcounter{theorem}{0}
+
+We will now consider a notion of continuity that is stronger than ordinary continuity. 
+
+\begin{definition}
+	Let $f\colon A \to \bbR$ be a function. We say that $f$ is \emph{uniformly continuous} if for all $\epsilon > 0$, there exists a $\delta > 0$ such that for all $x, y \in A$,
+	\begin{center}
+		if $\abs{x - y} < \delta$, \quad then $\abs{f(x) - f(y)} < \epsilon$.
+	\end{center}
+\end{definition}
+\newcommand{\lims}[2]{\lim\limits_{#1 \to #2}}
+\begin{theorem}
+	If $f$ is uniformly continuous, then $f$ is continuous.
+    \begin{proof}
+        Let $f$ be a uniformly continuous function. Take an $\epsilon>0$, and we want to show continuity at all points, so we will show it is continuous at an arbitrary point $y\in A$ such that $y\in LP(A)$. For this epsilon, there exists a $\delta$ such that if $|x-y|<\delta$, then $|f(x)-f(y)|<\epsilon$. This means that $0<|x-y|<\delta$ implies $|f(x)-f(y)|<\epsilon$, so $\lims{x}{y} =f(y)$, and therefore the function is continuous at this point as $y\notin LP(A)$ or $\lims{x}{y}f(x)=f(y)$ is equivalent to continuity. 
+    \end{proof}
+\end{theorem}
+
+\begin{exercise} 
+	Determine with proof whether each function $f$ is uniformly continuous on the given interval $A$.
+	\begin{enumerate}[(a)]
+		\item $f(x) = x^2$ on $A = \bbR$.
+        \begin{proof}
+            This function is not uniformly continuous. Assume towards contradiction that this function is uniformly continuous. Take some $\epsilon>0$, and there must exist a $\delta$ which meets the condition. Take some $|x-y|<\delta$ such that $x>y>0$, and now we can show the contradiction based on the values of $f(x+a)$ and $f(y+a)$, where $a=\frac{\epsilon-|x^2-y^2|}{2|x-y|}$, which is positive as $\epsilon>|x^2-y^2|$. 
+            
+            This should be such that $|f(x+a)-f(y+a)|<\epsilon$ as $|x+a-y-a|<\delta$. We can compute that $$|f(x+a)-f(y+a)|=|x^2-y^2+2xa-2ya|=|x^2-y^2+2a(x-y)|.$$ Now $x^2>y^2$, so $x^2-y^2>0$, and $x-y>0$. As $a>0$ this means all components within the absolute are positive so $|x^2-y^2+2a(x-y)|=x^2-y^2+2a(x-y)$. Furthermore $a=\frac{\epsilon-x^2+y^2}{2(x-y)}$, and that means $|x^2-y^2+2a(x-y)|=x^2-y^2+\epsilon-x^2+y^2=\epsilon$. This is a contradiction as then $|f(x+a)-f(y+a)|=\epsilon\not <\epsilon$. 
+        \end{proof}
+		\item $f(x) = x^2$ on $A = (-2, 2)$.\begin{proof}
+		    This is uniformly continuous. We can do this by taking an $\epsilon>0$ and proving a $\delta$ exists. If $\epsilon\geq 4$, we can take any $\delta$ as for any $x,y\in (-2,2)$ $-2<x,y<2$, so $0\leq x^2,y^2<4$. This means that $|x^2-y^2|<4$, so the $\delta$ does not matter. 
+
+            Now consider $\epsilon<4$ and some $x,y\in (-2,2)$. We want to construct a $\delta$, to do which we will consider $|f(x)-f(y)|=|x^2-y^2|=|x-y||x+y|$. As $-2<x,y<2$, $-4<x+y<4$ so $|x+y|<4$. This means that if $\delta=\frac{\epsilon}{4}$, and therefore $|x-y|<\frac{\epsilon}{4}$, then $|x+y||x-y|<\epsilon$. 
+		\end{proof}
+		\item $f(x) = \frac{1}{x}$ on $A = (0, + \infty)$.
+        \begin{proof}
+            This is not uniformly continuous as the value of $f$ increases rapidly when $x$ approaches $0$. To do this set $\epsilon=1$, and assume towards contradiction a $\delta$ exists. We can take some $0<\frac{1}{n}<\delta$ for $n\in\bbN$, and then $\frac{1}{n+1}<\frac{1}{n}$. As $n(n+1)>n$, therefore $\frac{1}{n(n+1)}<\frac{1}{n}<\delta$. Both $\frac{1}{n},\frac{1}{n+1}\in (0,+\infty)$, and $\frac{1}{n}-\frac{1}{n+1}=\frac{1}{n(n+1)}$. This means that $|\frac{1}{n}-\frac{1}{n+1}|<\delta$, which means it should be that $|n-(n+1)|<1$, so $|-1|<1$, which is not true as $|-1|=1$. 
+        \end{proof}
+		\item $f(x) = \frac{1}{x}$ on $A = [1, + \infty)$.
+        \begin{proof}
+            This function is uniformly continuous. Take some $\epsilon>0$, and we can set $\delta=\epsilon$. Now for all $x,y\in [1,+\infty)$, $xy\geq1$. We can compute that $$|\frac{1}{x}-\frac{1}{y}|=|\frac{y-x}{xy}|=\frac{|x-y|}{|xy|}.$$ Now as $|xy|\geq1$, $\frac{|x-y|}{|xy|}\leq |x-y|<\epsilon$, which means $|\frac{1}{x}-\frac{1}{y}|<\epsilon$.
+        \end{proof}
+		\item $f(x) = \sqrt{x}$ on $A = [1, + \infty)$.
+        \begin{proof}
+            This function is uniformly continuous. Set $\epsilon>0$, and set $\delta=\epsilon$, which means $|x-y|<\epsilon$. Now consider $|\sqrt{x}+\sqrt{y}|$. Both $\sqrt{x},\sqrt{y}\geq1$, which means $|\sqrt{x}+\sqrt{y}|>1$, so $$\frac{|x-y|}{|\sqrt{x}+\sqrt{y}|}=|\sqrt{x}-\sqrt{y}|<|x-y|<\epsilon.$$ This means $|f(x)-f(y)|<\epsilon$. 
+        \end{proof}
+	\end{enumerate}
+\end{exercise}
+\newcommand{\brac}[1]{\{#1\}}
+\begin{exercise}
+	Let $f\colon \bbR \to \bbR$ be defined by $f(x) = x^n$ for $n \in \bbN$. Show that $f$ is uniformly continuous if, and only if, $n = 1$.
+	\begin{proof}
+	    First we will show if $n=1$ then $f$ is uniform. We can take a $\epsilon>0$, and set $\delta=\epsilon$. When we take $|x-y|<\delta$, which is equivalent to $|f(x)-f(y)|<\epsilon$. 
+
+        Now we will show that if $f$ is uniformly continuous, then $n=1$, and we will do this by contrapositive and assuming $n>1$, and showing the function is not uniformly continuous. We can do this by induction on $n\in \bbN\setminus\brac{1}$. The base case $n=2$ has been shown in 13.3(a). 
+
+        Now assume the hypothesis that $f_n(x)=x^n$ is not uniformly continuous, and therefore there exists an $\epsilon$ such that there does not exist a $\delta$ for $f_{n}$. Let us take an $x>y>1$, and show in this case that $|f_{n+1}(x)-f_{n+1}(y)|>|f_{n}(x)-f_{n}(y)|$, so if $|f_{n}(x)-f_{n}(y)|\not <\epsilon$ for any $\delta$, it means that this would also break the uniform continuity at this $\epsilon$.
+
+        Now $x=1+x'$ for some $x'>0$, and the same with $y$ for $y'$. As $x>y$, $x'>y'$. Now we can compute $$|f_{n+1}(x)-f_{n+1}(y)|=|x^n(1+x')-y^n(1+y')|=|x^n-y^n+x'x^n-y'y^n|.$$ Now if $x>y>1$, then $x^n>y^n$, so $|x^n-y^n|=x^n-y^n$. Similarly, $x'x^n>y'y^n$, so $|x'x^n-y'y^n|=x'x^n-y'y^n$. This means that $x^n-y^n+x'x^n-y'y^n>0$, so $|f_{n+1}(x)-f_{n+1}(y)|=x^n-y^n+x'x^n-y'y^n$. 
+
+        This means $|f_{n+1}(x)-f_{n+1}(y)|>|f_{n}(x)-f_{n}(y)|$ is equivalent to $x^n-y^n+x'x^n-y'y^n>x^n-y^n$, which is implied by $x'x^n-y'y^n>0$.
+	\end{proof}
+	\end{exercise}
+
+{\bf Challenge:} Let $p:\bbR\rightarrow\bbR$ be a polynomial with real coefficients.  Show that $p$ is uniformly
+continuous on $\bbR$ if and only if $\mbox{deg}(p)\leq 1$.
+\begin{proof}
+    First we will show that a polynomial of degree 1 is uniformly continuous. Let $f(x)=ax+b$ for some $a,b\in\bbR$. Take some $\epsilon>0$, and set $\delta=\frac{\epsilon}{|a|}$, and if $|x-y|<\frac{\epsilon}{|a|}$, then $|ax-ay|<\epsilon$ which is equal to $|ax+b-ay-b|$, so $|f(x)-f(y)|<\epsilon$. A polynomial of degree 0 is uniformly continuous as $|f(x)-f(y)|=0<\epsilon$ as it is some constant subtracted from itself. This proves the backwards direction of the theorem.
+
+    Now we will show that a polynomial of degree $n>1$ is not uniformly continuous, as the contrapositive of the forward direction. To do this let us assume $\deg(p)>1$.
+\end{proof}
+
+
+\begin{exercise}
+	Let $f$ and $g$ be uniformly continuous on $A \subset \bbR$. Show that:
+	\begin{enumerate}[(a)]
+		\item The function $f + g$ is uniformly continuous on $A$.
+        \begin{proof}
+            Let us take an arbitrary $\epsilon>0$, and consider the $\delta_f$ and $\delta_g$ for $f$ and $g$ respectively which meets the condition for $\frac{\epsilon}{2}$. Set $\delta=\min(\delta_f, \delta_g)$ and $|x-y|<\delta$ would mean that $|f(x)-f(y)|<\frac{\epsilon}{2}$ and $|g(x)-g(y)|<\frac{\epsilon}{2}$. Now $$|f(x)+g(x)-f(y)-g(y)|\leq |f(x)-f(y)|+|g(x)-g(y)|<\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon,$$ so the function $f+g$ is uniformly continuous.
+        \end{proof}
+		\item For any constant $c \in \bbR$, the function $c\cdot f$ is uniformly continuous on $A$.
+        \begin{proof}
+            First we will assume $c\neq 0$. Take some $\epsilon>0$ and choose the $\delta$ appropriate to $f$ for $\frac{\epsilon}{|c|}$. Now if $|x-y|<\delta$, then $|f(x)-f(y)|<\frac{\epsilon}{|c|}$, which implies $|c||f(x)-f(y)|<\epsilon$ so therefore $|cf(x)-cf(y)|<\epsilon$. This means the function is bounded and uniformly continuous.
+
+            Now in the case that $c=0$, for any $\epsilon>0$, we can take some $\delta>0$, and no matter the value of $\delta$ and the $x,y\in A$ such that $|x-y|<\delta$, $$|f(x)-f(y)|=|0-0|=0<\epsilon.$$
+        \end{proof}
+	\end{enumerate}
+\end{exercise}
+\newcommand{\cG}{\mathcal{G}}
+
+\begin{theorem}
+	Suppose that $X \subset \bbR$ is compact and $f\colon X \to \bbR$ is continuous. Then $f$ is uniformly continuous 
+    \begin{proof}
+        Let us take an $\epsilon>0$, and construct a $\delta$. As this is a continuous function, for any $x\in X$, the pre-image $f^{-1}((f(x)-\frac{1}{2}\epsilon, f(x)+\frac{1}{2}\epsilon))$ is open and the function is continuous, so there exists a $\delta_x$ such that $f((x-\delta_x, x+\delta_x))\subseteq (f(x)-\frac{1}{2}\epsilon, f(x)+\frac{1}{2}\epsilon)$. The collection $\cG=\brac{(x-\frac{1}{2}\delta_x, x+\frac{1}{2}\delta_x)\mid x\in X}$ is a cover of $X$, and as it is compact there is a finite sub cover $\cG'$. Let $\delta = \min(\brac{\frac{1}{2}\delta_x\in\bbR\mid (x-\frac{1}{2}\delta_x, x+\frac{1}{2}\delta_x)\in \cG'})$. 
+
+        Now we want to verify this $\delta$ works for this $\epsilon$. Take some $x\in X$, there exists some region $R=(x'-\frac{1}{2}\delta_{x'}, x'+\frac{1}{2}\delta_{x'})$ such that $x\in R$. Now let us take some $y\in X$ such that $|x-y|<\delta$. We want to show that $y\in (x'-\delta_{x'}, x'+\delta_{x'})$. As $\delta\leq \frac{1}{2}\delta_{x'}$, then $\delta+\frac{1}{2}\delta_{x'}\leq \delta_{x'}$. Now as $|x-x'|<\frac{1}{2}\delta_{x'}$, and $|x-y|<\delta$, $$|x-x'|+|y-x|<\frac{1}{2}\delta_{x'}+\delta\leq \delta_{x'}.$$ We can then use the triangle inequality and we have the result $$|y-x'|<\delta_{x'}.$$
+
+        Based on the construction of the region $(x'-\delta_{x'}, x'+\delta_{x'})$, we know that $|f(y)-f(x')|<\frac{1}{2}\epsilon$ and $|f(x')-f(x)|<\frac{1}{2}\epsilon$, and then we can use the triangle inequality again to get the result $$|f(y)-f(x)|\leq |f(y)-f(x')|+|f(x')-f(x)|<\epsilon.$$
+
+        As $\epsilon$ was arbitrary, this applies for all epsilon and is therefore uniformly continuous.
+    \end{proof}
+\end{theorem}
+\newcommand{\len}{length}
+\begin{exercise}
+\begin{enumerate}
+\item[a)] Prove that if $f: [0,\infty)\to\bbR$ is continuous and $f$ is uniformly continuous on $[1, \infty)$, then $f$ is uniformly continuous on $[0,\infty).$
+\begin{proof}
+    Let us define 2 functions, $f_1:[0,1]\to \bbR$ and $f_2:[1,\infty)$, both defined the same as $f$. Both are uniformly continuous as $f_1$ has a compact domain, and $f_2$ is the restriction of $f$ to $[1,\infty)$. Now for all $\epsilon>0$, there exists, for $\frac{1}{2}\epsilon$, a $\delta_1$ for $f_1$ and $\delta_2$ for $f_2$, and set $\delta=\min (\delta_1,\delta_2)$.
+
+    In the case that either both $x,y\in [0,1]$ or $x,y\in [1,\infty)$, if $|x-y|<\delta$, then $|x-y|<\delta_1$ and $|x-y|<\delta_2$, so it meets the conditions for $f$ at all points in the domain. 
+
+    Consider the case $x\in [0,1]$ and $y\in [1,+\infty)$(without a loss of generality). Therefore, $|f(x)-f(1)|<\frac{1}{2}\epsilon$, and $|f(1)-f(y)|<\frac{1}{2}\epsilon$. We can them combine these 2 inequalities with the triangle inequality to get the result $$|f(x)-f(y)|\leq |f(x)-f(1)|+|f(1)-f(y)|<\epsilon.$$
+\end{proof}
+\item[b)] Prove that $f(x) = \sqrt{x}$ is uniformly continuous on $A = [0, + \infty)$.
+\begin{proof}
+    We have done proof that if $f$ is uniformly continuous on $(,\infty)$ $f$ is uniformly continuous on $[0,\infty)$, so we just need to show that this function is continuous on $[0,1]$, and then it is uniformly continuous on the entire function by the previous part of the exercise. 
+
+    To do this let us just use the limit definition. Every single point in $[0,1]$ is a limit point of the set, so a limit must exist for all point. Let us take an $\epsilon>0$, and construct a $\delta$ for this epsilon. The max value of $|\sqrt{x}+\sqrt{y}|\leq 2$, so if $|\sqrt{x}-\sqrt{y}|<\epsilon$, then $|\sqrt{x}-\sqrt{y}||\sqrt{x}+\sqrt{y}|<2\epsilon$ so $|x-y|<2\epsilon$. Therefore we can set $\delta=2\epsilon$, and this function for this domain is continuous. This means the function is uniformly continuous on $[0,+\infty)$.
+\end{proof}
+\end{enumerate}
+
+\end{exercise}
+
+\begin{corollary}
+	Suppose that $f\colon [a, b] \to \bbR$ is continuous. Then $f$ is uniformly continuous.
+    \begin{proof}
+        The domain $[a,b]$ is compact and from theorem 13.6, the function is uniformly continuous.
+    \end{proof}
+\end{corollary}
+\begin{exercise}
+	Show that if $f$ and $g$ are bounded on $A$ and uniformly continuous on $A$, 
+	then $fg$ is uniformly continuous on $A$.
+    \begin{proof}
+        To do this proof we will take an $\epsilon>0$ and show that $\delta$ exists for all elements in the domain. Let $u_f$ and $u_g$ be an an upperbound of $f$ and $g$ respectively, and let $F=\max(u_f,1)$ and $G=\max(u_g,1)$. Both of these will be positive upperbounds of the functions on A. Set $\epsilon'=\frac{\epsilon}{F+G}$, and choose a $\delta_f, \delta_g$ for both functions appropriate to $\epsilon'$. Set $\delta=\min(\delta_f, \delta_g)$, and now we have that for any $x,y\in A$ such that $|x-y|<\delta$, $|f(x)-f(y)|<\epsilon'$ and $|g(x)-g(y)|<\epsilon'$.
+
+        Based on these values, we have the following series of computations.\begin{align*}
+            |f(x)g(x)-f(y)g(y)|&=|f(x)g(x)-f(x)g(y)+f(x)g(y)-f(y)g(y)|\\
+            &=|f(x)(g(x)-g(y))+g(y)(f(x)-f(y))|\\
+            &\leq |f(x)||g(x)-g(y)|+|g(y)||f(x)-f(y)|\\
+            &<F\cdot\frac{\epsilon}{F+G}+G\cdot\frac{\epsilon}{F+G}\\
+            &=\epsilon.
+        \end{align*}
+        Therefore, for this delta, the function meets the condition, and as $\epsilon$ was an arbitrary positive number, this function is uniformly continuous on $A$.
+    \end{proof}
+\end{exercise}
+
+
+
+We are now ready to turn to integration. 
+
+\begin{definition}
+ From now on, when considering an interval $[a,b],$ we assume that $a<b,$ so that the interval is nonempty.
+		
+	 A \emph{partition} of the interval $[a, b]$ is a finite set of points in $[a, b]$ that includes $a$ and $b$. We usually write partitions as $P = \{t_0, t_1, \dots, t_n\}$, with the convention that
+	\[
+		a = t_0 < t_1 < \dots < t_{n - 1} < t_n = b.
+	\]
+	If $P$ and $Q$ are partitions of the interval $[a, b]$ and $P \subset Q$, we refer to $Q$ as a \emph{refinement} of $P$.
+\end{definition}
+
+\begin{definition}
+	Suppose that $f\colon [a, b] \to \bbR$ is bounded and that $P = \{t_0, t_1, \dots, t_n\}$ is a partition of $[a, b]$. Define
+	\begin{align*}
+		m_i(f) & = \inf \{ f(x) \mid t_{i - 1} \leq x \leq t_i \} \\
+		M_i(f) & = \sup \{ f(x) \mid t_{i - 1} \leq x \leq t_i \}.
+	\end{align*}
+	The \emph{lower sum} of $f$ for the partition $P$ is the number
+	\[
+		L(f, P) = \sum_{i = 1}^n m_i(f) (t_i - t_{i - 1}).
+	\]
+	The \emph{upper sum} of $f$ for the partition $P$ is the number
+	\[
+		U(f, P) = \sum_{i = 1}^n M_i(f) (t_i - t_{i - 1}).
+	\]
+\end{definition}
+
+
+Notice that it is always the case that $L(f, P) \leq U(f, P)$. 
+\begin{lemma}
+Suppose that $f\colon [a, b] \to \mathbb{R}$ is bounded. Suppose that $P$ and $Q$ are partitions of $[a, b]$ and that $Q$ is a refinement of $P$. Then,
+\[
+	L(f, P) \leq L(f, Q) \quad \text{and} \quad U(f, P) \geq U(f, Q).
+\]
+\begin{proof}
+Note: I am assuming $P\subsetneq Q$ as it was presented in class that way, the trivial case of $P=Q$ implies $L(f,P)= L(f,Q)$ and $U(f,P)= U(f,Q)$, which satisifies the inequality.
+
+Let $k$ be the number of points in $Q \setminus P$, and we will induct on $k$.
+
+The base case is $k=1$, that is suppose $Q$ contains exactly one more point than $P$, such that for some $t'\in [a,b]$, $t'=Q\setminus P$. Since $t' \in Q$ and $t' \notin P$ and $a<t'<b$, there must exist some index $i$ such that $t_{i-1} < t' < t_i$, where $t_{i-1}, t_i$ are adjacent points in $P$.
+
+The lower sum $L(f, P)$ is given by:
+\[
+L(f, P) = \sum_{j=1}^n {^P}m_j(f)(t_j - t_{j-1}).
+\]
+In $L(f, Q)$, the term ${^P}m_i(f)(t_i - t_{i-1})$ (to make it a bit simpler to write, I will say this term corresponds to $(t_{i-1}, t_{i})_P$) is replaced by two terms corresponding to $(t_{i-1}, t')_Q$ and $(t', t_i)_Q$. Let:
+\begin{align*}
+    {^Q}m_i(f) &= \inf \{ f(x) \mid t_{i-1} \leq x \leq t' \} \\
+    {^Q}m_{i+1}(f) &= \inf \{ f(x) \mid t' \leq x \leq t_i \}
+\end{align*}
+Since $[t_{i-1}, t'] \subset [t_{i-1}, t_i]$ and $[t', t_i] \subset [t_{i-1}, t_i]$, which means that $f([t_{i-1}, t']) \subset f([t_{i-1}, t_i])$ and $f([t', t_i]) \subset f([t_{i-1}, t_i])$, the infimum of both sets must be less than or equal to the overall set, and we have that
+\[
+{^Q}m_i(f) \geq {^P}m_i(f) \quad \text{and} \quad {^Q}m_{i+1}(f) \geq {^P}m_i(f).
+\]
+We can now compare the contribution of these intervals to the sums: 
+\begin{align*}
+    L(f, Q) - L(f, P) &= {^Q}m_i(f)(t' - t_{i-1}) + {^Q}m_{i+1}(f)(t_i - t') - {^P}m_i(f)(t_i - t_{i-1}) \\
+    &\geq {^P}m_i(f)(t' - t_{i-1}) + {^P}m_i(f)(t_i - t') - {^P}m_i(f)(t_i - t_{i-1}) \\
+    &= {^P}m_i(f)(t' - t_{i-1} + t_i - t') - {^P}m_i(f)(t_i - t_{i-1}) \\
+    &= {^P}m_i(f)(t_i - t_{i-1}) - {^P}m_i(f)(t_i - t_{i-1}) = 0.
+\end{align*}
+Thus, $L(f, Q) \geq L(f, P)$. A symmetric argument holds for the upper sum: since the supremum of a subset is less than or equal to the supremum of the whole set (${^Q}M \leq {^P}M$), we have $U(f, Q) \leq U(f, P)$.
+
+\textbf{Inductive Step:} Suppose the statement holds for a refinement containing $k$ additional points. Let $Q$ be a refinement of $P$ with $k+1$ additional points. We can pick a partition $P'$ such that $P \subset P' \subset Q$, where $P'$ contains $k$ additional points and $Q$ contains exactly one point more than $P'$.
+By the inductive hypothesis:
+\[
+L(f, P) \leq L(f, P').
+\]
+By the second base case (adding one point $t'$ to $P'$ to get $Q$):
+\[
+L(f, P') \leq L(f, Q).
+\]
+Therefore, $L(f, P) \leq L(f, Q)$. The same logic applies to show $U(f, P) \geq U(f, Q)$.
+\end{proof}
+\end{lemma}
+\newcommand{\unda}[1]{_{#1}}
+
+\begin{theorem}
+	Let $P_1$ and $P_2$ be partitions of $[a, b]$ and suppose that $f\colon [a, b] \to \bbR$ is bounded. Then,
+	\[
+		L(f, P_1) \leq U(f, P_2).
+	\]
+    \begin{proof}
+        Let $P=P_1\cup P_2$. This is also a partition of $[a,b]$ as it is a finite set of points in the interval including $[a,b]$. It is also a refinement of both $P_1,P_2$ Based on the previous lemma, $L(f,P_1)\leq L(f,P)$ and $U(f,P_2)\geq U(f,P)$. From the definitions, we know $L(f,P)\leq U(f,P)$, and by the transitive property of the ordering, $L(f,P_1)\leq U(f,P_2).$
+    \end{proof}
+\end{theorem}
+
+\begin{definition}
+	Let $f\colon [a, b] \to \bbR$ be bounded. We define:
+	\begin{align*}
+		L(f) & = \sup \{ L(f, P) \mid \text{$P$ is a partition of $[a, b]$} \} \\
+		U(f) & = \inf \{ U(f, P) \mid \text{$P$ is a partition of $[a, b]$} \}
+	\end{align*}
+	to be, respectively, the \emph{lower integral} and \emph{upper integral} of $f$ from $a$ to $b$.
+\end{definition}
+
+\begin{exercise}
+	Why do $L(f)$ and $U(f)$ exist? Find a function $f$ for which $L(f) = U(f)$. Find a function $f$ for which $L(f) \neq U(f)$. Prove that $L(f)\leq U(f).$ 
+    \begin{proof}
+        Both sets have an infimum and a supremum as these are a sum of real numbers, so the sets are subsets of the real numbers. They also are bounded, so that means that by the 4th axiom of a continuum, they have an infimum and a supremum.
+
+        A function for which $L(f)=U(f)$ is $f(x)=1$, as both sums will equal to $b-a$. The function for which they are inequal are $f(x)=\begin{cases}
+            1&x\in \bbQ\\
+            0&x\in \bbR\setminus\bbQ
+        \end{cases}.$ All $M_i(f)=1$ and $m_i(f)=0$ as there exists a rational and an irrational between any 2 points of the partition, so all $U(f,P)=b-a$ and $L(f,P)=0$. This means the supremum and infimum will be inequal.
+
+        We also want to show $L(f)\leq U(f)$. Assume towards contradiction $L(f)>U(f)$. Then there exists a $P$ such that $L(f,P)>U(f)$. By the properties of the infimum, there must exist a partition $Q$ such that $U(f)<U(f,Q)<L(f,P)$. This contradicts theorem 13.13.
+    \end{proof}
+\end{exercise}
+
+\begin{definition}
+	Let $f\colon [a, b] \to \bbR$ be bounded. We say that $f$ is \emph{integrable} on $[a, b]$ if $L(f) = U(f)$. In this case, the common value $L(f) = U(f)$ is called the \emph{integral} of $f$ from $a$ to $b$ and we write it as:
+	\[
+		\int_{a}^{b} f.
+	\]
+	Note that if $f$ is an integrable function on $[a,b],$ it is necessarily bounded.
+\end{definition}
+
+When we want to display the variable of integration, we write the integral as follows, including the symbol $dx$ to indicate that variable of integration:
+\[
+	\int_{a}^{b} f(x) \, dx.
+\]
+For example, if $f(x) = x^2$, we would write 
+$\displaystyle{\int_{a}^{b} x^2 \, dx}$ but not $\displaystyle{\int_{a}^{b} x^2}$.
+
+
+\begin{exercise}
+	Fix $c\in\bbR$ and let $f\colon [a, b] \to \bbR$ be defined by $f(x) = c$, for each $x \in [a, b]$. Show that $f$ is integrable on $[a, b]$ and that $\int_a^b f = c(b-a)$.
+    \begin{proof}
+        Trivially, $f$ is bounded by $c+1$ and $c-1$ as upper and lower bounds, so it meets the condition. Let us consider $L(f,P)$ and $U(f,P)$ for some partition $P$. Now $M_i(f)$ and $m_(f)$ are constant and equal to $c$ no matter the value of $i$ as the function $f$ is constant on $[a,b]$. This means $L(f, P)=U(f,P)=\sum_{i=1}^nc\cdot (t_i-t_{i-1})$. Now we can group all terms for $0<j<n$, and the sum of these becomes $0$:\begin{align*}
+            \sum_{i=1}^nc\cdot (t_i-t_{i-1})&=c\cdot(t_1-a)+c\cdot(t_2-t_1)+\cdots+c\cdot(t_{n-1}-t_{n-2})+c\cdot(b-t_{n-1})\\
+            &=-c\cdot a+c\cdot(t_1-t_1)+\cdots+c\cdot(t_{n-1}-t_{n-1})+c\cdot b\\
+            &= c\cdot(b-a).
+        \end{align*}
+        This proves that this is both integrable and that $\int_a^bf=c(b-a)$.
+    \end{proof}
+\end{exercise}
+
+\begin{theorem} 
+	\label{thm:int_criterion}
+	Let $f\colon [a, b] \to \bbR$ be bounded. Then $f$ is integrable if and only if for every $\epsilon > 0$ there exists a partition $P$ of $[a, b]$ such that
+	\[
+		U(f, P) - L(f, P) < \epsilon.
+	\]
+    \begin{proof}
+        We will show the biconditional by first assuming that $f$ is integrable and then showing for all $\epsilon>0$, there exists a partition $P$ such that $U(f, P) - L(f, P) < \epsilon.$ Now we know that $L(f)=U(f)$. By the definition of a supremum and infimum, there must exist partitions $P_1, P_2$ such that $L(f)\geq L(f,P_1)>L(f)-0.5\epsilon$ and $U(f)\leq U(f,P_2)<U(f)+0.5\epsilon$. We can then take the refinement of these $P=P_1\cup P_2$, and we have that $$L(f)-0.5\epsilon<L(f,P_1)\leq L(f,P)\leq L(f)$$ and $$U(f)\leq U(f,P)\leq U(f,P_2)<U(f)+0.5\epsilon.$$
+
+        As $L(f)=U(f)$, we have that $$L(f)-0.5\epsilon<L(f,P)\leq U(f,P)<L(f)+0.5\epsilon.$$ We can add $0.5\epsilon-L(f)$ to all the terms to get $$0<L(f,P)+0.5\epsilon-L(f)\leq U(f,P)+0.5\epsilon-L(f)<\epsilon.$$ Now as $0<L(f,P)+0.5\epsilon-L(f)$, we have that $$U(f,P)+0.5\epsilon-L(f)-(L(f,P)+0.5\epsilon-L(f))<U(f,P)+0.5\epsilon-L(f)<\epsilon,$$ which means $U(f,P)-L(f,P)<\epsilon$.
+
+        Now we can assume for every $\epsilon>0$, there exists a partition $P$ such that $U(f,P)-L(f,P)<\epsilon$. We want to show that $U(f)=L(f)$, to do which we will assume that $U(f)\neq L(f)$. Based on theorem 13.13, we can first show that it must be that $U(f)>L(f)$ if they are inequal.
+        
+        Assume towards contradiction $U(f)<L(f)$. Now there must exist some $P_1$ such that $U(f)<L(f,P_1)\leq L(f)$, and similarly some $P_2$ such that $U(f)\leq U(f,P_2)<L(f,P_1)\leq L(f)$, which is a contradiction with theorem 13.3.
+        
+        Therefore, for some $c\in \bbR$ such that $c>0$, $U(f)-L(f)=c$. Now consider the partition $P$ such that $U(f,p)-L(f,P)<c$. It must be the case that $U(f)\leq U(f,P)$ and $L(f)\geq L(f,P)$. This implies $U(f)-U(f,P)\leq 0$ and $L(f,P)-L(f)\leq 0$. If we sum these inequalities we get that $U(f)-L(f)+L(f,P)-U(f,P)\leq 0$, so $U(f)-L(f)\leq U(f,P)-L(f,P)<c$, which is a contradiction with the idea that $U(f)-L(f)=c$.
+    \end{proof}
+\end{theorem}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\begin{theorem}
+	\label{thm:cont_implies_integrable}
+	If $f\colon [a, b] \to \bbR$ is continuous, then $f$ is integrable.
+	
+	\hint{Use Theorem~\ref{thm:int_criterion} and uniform continuity.}
+\end{theorem}
+\begin{proof}
+    From the hypothesis, we know the function is uniformly continuous on $[a,b]$. Take an $\epsilon>0$, and we want to show there exists a $P$ such that $U(f,P)-L(f,P)<\epsilon$. To do this, we will use the uniform continuity, and set $\epsilon'=\frac{\epsilon}{b-a}$. For this $\epsilon'$, some $\delta$ exists by the uniform continuity. Let $P=\{a,b\in P\mid \forall x\in P,  x+\delta\in P\mid x\leq b\}$. This set is finite as it can atmost contain the floor of $\frac{b-a}{\delta}$ and 2 additional points, and as it contains $a,b$, it is a partition of the region. 
+
+    Now let us consider $U(f,P)-L(f,P)$. The following argument tells us $M_i(f)-m_i(f)<\epsilon'$: 
+    
+    By their definitions, we can treat each as the infimum and supremum of $f([t_{i-1}, t_i])$, and since this set is closed and bounded(compact), they must be attained by the function. That means there exists an $x,x'\in [t_{i-1}, t_i]$ such that $m_i(f)=f(x)$ and $M_i(f)=f(x')$. Trivially, $|x-x'|<\delta$ by the definition of $P$, so $|m_i(f)-M_i(f)|<\epsilon$, and as $M_i(f)\geq m_i(f)$, we have that $|m_i(f)-M_i(f)|=M_i(f)-m_i(f)$.
+
+    Now we can simplify and bound $U(f,P)-L(f,P)$ as the following:\begin{align*}
+        U(f,P)-L(f,P)&=\sum^n\unda{j=1}M_i(f)(t_j-t\unda{j-1})-\sum^n\unda{j=1}m_i(f)(t_j-t\unda{j-1})
+        \\&=\sum^n\unda{j=1}(M_i(f)-m_i(f))(t_j-t\unda{j-1})
+        \\&<\sum^n\unda{j=1}\epsilon'(t_j-t\unda{j-1})
+        \\&=\epsilon'(b-a)\quad\quad\text{This is done using the same logic as in 13.17}
+        \\&=\epsilon
+    \end{align*}
+    Therefore, we have shown that $U(f,P)-L(f,P)<\epsilon$, and as $\epsilon$ was an arbitrary positive number, it meets the condition of theorem 13.18. (Theorem 13.18 also requires the function to be bounded, which it is as the image is compact).
+\end{proof}
+
+
+\begin{lemma}
+	Let $f\colon [a, b] \to \bbR$ be bounded. Given $\Omega \in \bbR$, we have that $\Omega= \int_a^b f$ if, and only if, for all $\epsilon > 0$, there is some partition $P$ such that 
+	\[
+		U(f, P) - \Omega < \epsilon \qquad \text{and} \qquad \Omega - L(f, P) < \epsilon.
+	\]
+    \begin{proof}
+        First we will assume that $\Omega=\int_a^bf$, and show that the partition $P$ exists. Choose an arbitrary $\epsilon>0$, and we know that $\Omega=U(f)=L(f)$. Now we know based on the properties of the infimum and supremum, there exists a $P_1, P_2$ such that $L(f)-\epsilon<L(f,P_1)<L(f)$, and $U(f)<U(f,P_2)<U(f)+\epsilon$. We can do the same trick as in theorem 13.13, and take $P=P_1\cup P_2$. This implies $\Omega-\epsilon<L(f,P)$ which means $\Omega-L(f,P)<\epsilon$, and $U(f,P)<\Omega+\epsilon$ which means $U(f,P)-\Omega<\epsilon$.
+
+        Now let us assume for all $\epsilon$ the partition $P$ exists. First we will show this is integrable, which is trivial if we set $\epsilon'=\frac{\epsilon}{2}$, and if we add the 2 inequalities we get $U(f,P)-\Omega+\Omega-L(f,P)<\frac{\epsilon}{2}+\frac{\epsilon}{2}$, so $U(f,P)-L(f,P)<\epsilon$. As the function is bounded, it meets the condition for theorem 13.18.
+
+        Now we will show that $\Omega=L(f)=U(f)$. Now assume towards contradiction that $\Omega\neq L(f)$, and split it into 2 cases based on trichotomy. \begin{enumerate}
+            \item $\Omega>L(f)$\\
+                This means $\epsilon=\Omega-L(f)>0$, so there must exist a partition $P$ such that $\Omega-L(f,P)<\Omega-L(f)$, which implies $L(f)<L(f,P)$. This means that $L(f)$ is not the supremum.
+            \item $\Omega<U(f)$\\
+            This means $\epsilon=U(f)-\Omega>0$, so there must exist a partition $P$ such that $U(f,P) -\Omega<U(f)-\Omega$, which implies $U(f)>U(f,P)$. This means that $U(f)$ is not the infimum. 
+        \end{enumerate}
+    \end{proof}
+\end{lemma}
+
+\begin{exercise} 
+	Define $f\colon [0, b] \to \bbR$ by the formula $f(x) = x$. Show that $f$ is integrable on $[0, b]$ and that $\int_0^b f = \frac{b^2}{2}$.
+	{\em Hint: $\sum_{i=1}^n i = \frac12 n(n+1).$}
+    \begin{proof}
+        This function is integrable as it is continuous, and $[0,b]$ is a compact domain, so theorem 13.19 applies.
+        
+        Let us create the partition for some $n\in \bbN$ as $P_n=\brac{i\cdot\frac{b}{n}\in P_n\mid i\in [n]\cup \brac{0}}$.
+        Consider the value of $U(f,P_n)$. We can compute this value based on the fact that $M_i(f)=t\unda{i}$ and $t_i=i\frac{b}{n}$:\begin{align*}
+            U(f,P)&=\sum^n\unda{i=1}M_i(f)(t_i-t\unda{i-1})\\
+            &=\sum^n\unda{i=1}i\cdot\frac{b}{n}(i\cdot\frac{b}{n}-(i-1)\cdot\frac{b}{n})\\
+            &=\frac{b^2}{n^2}\sum^n\unda{i=1}i\cdot(i-i+1)
+            \\&=\frac{b^2}{n^2}\sum^n\unda{i=1}i\\
+            &=\frac{b^2}{n^2}\cdot\frac{1}{2}n(n+1)\\
+            &=\frac{b^2(n+1)}{2n}
+        \end{align*}
+
+        Similarly we can compute $L(f,P_n)$ to be $\frac{b^2(n-1)}{2n}$. We want to show $\Omega=\frac{b^2}{2}$, and to do that we just need to show there exists an $n\in \bbN$ such that $U(f,P)-\frac{b^2}{2}<\epsilon$ and $\frac{b^2}{2}-L(f,P)<\epsilon$. First let us compute with the following series of implications $U(f,P)-\frac{b^2}{2}<\epsilon$:\begin{align*}
+            &U(f,P)-\frac{b^2}{2}<\epsilon\\
+            \iff&\frac{b^2(n+1)}{2n}-\frac{b^2}{2}<\epsilon\\\iff&
+            b^2(n-n+1)<2n\epsilon
+            \\\iff&\frac{b^2}{2\epsilon}<n.
+        \end{align*}
+
+        This $n$ will exist as the integers are not bounded above in the reals, and we get the same result from $\frac{b^2}{2}-L(f,P)<\epsilon$:\begin{align*}
+            &\frac{b^2}{2}-L(f,P)<\epsilon\\\iff&
+            \frac{b^2}{2}-\frac{b^2(n-1)}{2n}<\epsilon
+            \\\iff&b^2(n-n+1)<2n\epsilon
+            \\\iff&\frac{b^2}{2\epsilon}<n.
+        \end{align*}
+    \end{proof}
+    Therefore, $\Omega=\frac{b^2}{2}$.
+\end{exercise}
+
+
+\begin{exercise} 
+	Show that the converse of Theorem~\ref{thm:cont_implies_integrable} is false in general.
+    \begin{proof}
+        We can define a function $f:[0,1.5]\to\bbR$ defined as $f(x)=\floor{x}$(floor function, we proved this in script 6). It is not continuous as the left hand limit at $1$ would be $0$ and the right hand limit would be $1$. We can show that is integrable by the fact that it is bounded by $0$ and $2$ and the following proof that it meets the condition in theorem 13.18.
+
+        We want to define a partition $P$ such that for some $\epsilon>0$, we have $U(f,P)-L(f,P)<\epsilon$. Let us define it as $P=\brac{0, 1-\frac{\epsilon}{3}, 1+\frac{\epsilon}{3}, 1.5}$.
+
+        Now let us compute $U(f,P)-L(f,P)$.\begin{align*}
+            &\sum^3\unda{i=1}M_i(f)(t_i-t\unda{i-1})-\sum^3\unda{i=1}m_i(f)(t_i-t\unda{i-1})\\
+            =&0(1-\frac{\epsilon}{3})+1(1+\frac{\epsilon}{3}-(1-\frac{\epsilon}{3}))+1(1.5-(1-\frac{\epsilon}{3}))-(0(1-\frac{\epsilon}{3})+0(1+\frac{\epsilon}{3}-(1-\frac{\epsilon}{3}))+1(1.5-(1-\frac{\epsilon}{3})))\\
+            =&\frac{2\epsilon}{3}<\epsilon.
+        \end{align*}
+    \end{proof}
+\end{exercise}
+
+\begin{theorem}
+	Let $a < b < c.$ A function $f\colon [a,c]\to \bbR$ is integrable on $[a, c]$ if and only if $f$ is integrable on $[a, b]$ and $[b, c]$. When $f$ is integrable on $[a, c]$, we have
+	\[
+		\int_{a}^{c} f = \int_{a}^{b} f + \int_{b}^{c}f.
+	\]
+	\bigskip
+    \begin{proof}
+        First we will show that $f$ is integrable on $[a,c]$ if it is integrable on $[a,b]$ and $[b,c]$. If it is integrable on $[a,b]$ and $[b,c]$, it is bounded on both, so we can tkae the max of both's upperbounds as the upperbound of the overall function, and min of both's lowerbounds as the lowerbound of overall function. To do this, we will just show that an $\Omega$ meeting the condition exists, and more specifically, it is the sum of the other 2 integrals. 
+
+        We will denote $\Omega_a=\int^b_af$ and $\Omega_b=\int^c_bf$, and $\Omega=\Omega_a+\Omega_b$. We want to show that for some $\epsilon>0$ and a partition $P$ we have $U(f,P)$ and $L(f,P)$ on $[a,c]$ is such that $U(f,P)-\Omega<\epsilon$ and $\Omega-L(f,P)<\epsilon$. Consider, for $0.5\epsilon$, the partitions $P_a$ for $\Omega_a$ and $P_b$ for $\Omega_b$ such that the condition is met. Now let $P=P_a\cup P_b$ which is a partition on $[a,c]$. 
+
+        We want to show $U(f,P)=U(f,P_a)+U(f, P_b)$ and $L(f,P)=L(f,P_a)+L(f, P_b)$. To do this we can compute $U(f,P)$ as the following. Let $n_a=|P_a|-1$ and $n_b=|P_b|-1$, so in reference to the indexing of $P$ we know that $t_0=a, t_{n_a}=b,$ and $t_n=c$, so we can write the upper sums as the following: $$U(f,P_a)=\sum^{n_a}_{i=1}M_i(f)(t_i-t_{i-1}) \text{ and }U(f,P_b)=\sum^{n}_{i=n_a+1}M_i(f)(t_i-t_{i-1}).$$ Now we can rewrite $$U(f,P)=\sum^n_{i=1}M_i(t_i-t_{i-1})=\sum^{n_a}_{i=1}M_i(t_i-t_{i-1})+\sum^{n}_{i=n_a+1}M_i(t_i-t_{i-1}),$$ so $U(f,P)=U(f,P_a)+U(f,P_b)$. Symmetric logic tells us $L(f,P)=L(f,P_a)+L(f,P_b)$. 
+
+        Now that we have these equations, we know that $L(f,P_a)-\Omega_a<0.5\epsilon$ and $L(f,P_b)-\Omega_b<0.5\epsilon$, which we can sum to get $U(f,P)-\Omega<\epsilon$. We sum the lower sum inequalities the same way for the result $\Omega-L(f,P)<\epsilon$.
+
+        Now assume the function is integrable on $[a,c]$, and we will show $[a,b]$ and $[b,c]$ are integrable. The same bounds for $[a,c]$ apply to both $[a,b]$ and $[b,c]$. To do this, consider an $\epsilon>0$, and we will show that there is a partition of $[a,b]$ denoted $P_a$ and for $[b,c]$ a partition $P_b$ such that $U(f,P_a)-L(f,P_a)<\epsilon$ and $U(f,P_b)-L(f,P_b)<\epsilon$. 
+
+        Now for this $\epsilon$, there exists a partition $P'$ of $[a,c]$ such that $U(f,P')-L(f,P')<\epsilon$. Let $P=P'\cup \brac{b}$, and let $P_a=\brac{p\in P\mid p\leq b}$ and $P_b=\brac{p\in P\mid p\geq b}$. These both will be partitions of $[a,b]$ and $[b,c]$ respectively as they are finite sets and contain the endpoints. 
+
+        We also know that $U(f,P)-L(f,P)<\epsilon$ as $P$ is a refinement of $P'$ so $U(f,P)\leq U(f,P')$ and $L(f,P)\geq L(f,P')$. Now we can split these summations as we did above into $U(f,P)=U(f,P_a)+U(f,P_b)$ and $L(f,P)=L(f,P_a)+L(f,P_b)$. Therefore, $U(f,P_a)+U(f,P_b)-L(f,P_a)-L(f,P_b)<\epsilon$. Now we can group these terms as $U(f,P_a)-L(f,P_a)$ and $U(f,P_b)-L(f,P_b)$, and we know both these groups are positive. Therefore, $U(f,P_b)-L(f,P_b)<\epsilon$ and $U(f,P_a)-L(f,P_a)<\epsilon$. and both the sub intervals are integrable. The proof above now applies to show that $\int_{a}^{c} f = \int_{a}^{b} f + \int_{b}^{c}f.$
+    \end{proof}
+\end{theorem}
+
+\begin{remark}
+If $a=b,$ we define
+\[ \int_a^b f=\int_a^a f = 0;
+\]
+ 
+ if $b < a$, we define
+\[
+	\int_{a}^{b} f = - \int_{b}^{a} f, 
+\]
+whenever the latter integral exists. With this notational convention, it follows that the equation
+\[
+\int_{a}^{c} f = \int_{a}^{b} f + \int_{b}^{c}f
+\]
+always holds, regardless of the ordering of $a$, $b$ and $c$, whenever $f$ is integrable on the largest of the three intervals.
+\end{remark}
+
+\begin{theorem}
+	Suppose that $f$ and $g$ are integrable functions on $[a, b]$ and that $c \in \bbR$ is a constant. Then $f + g$ and $cf$ are integrable on $[a, b]$ and
+	\begin{enumerate}[(a)]
+		\item $\displaystyle \int_{a}^{b} (f + g) = \int_{a}^{b} f + \int_{a}^{b} g$
+        \begin{proof}
+            We want to show $f+g$ is integrable, so we must show it is bounded. As both $f$ and $g$ are bounded(as they are integrable), there exists supremums and infimums $S_f,S_g,I_f,I_g$, which for all $x\in [a,b]$, we have $I_f\leq f(x)\leq S_f$ and $I_g\leq g(x)\leq S_g$. This means $I_f+I_g\leq (g+f)(x) \leq S_f+S_g$.
+        
+            To do this proof, let us denote $\Omega=\int_a^b(f+g)$, $\Omega_f=\int^b_af$, and $\Omega_g=\int^b_ag$. We want to show $\Omega=\Omega_f+\Omega_g$, to do which we will take an arbitrary $\epsilon>0$ and show that there exists a partition $P$ such that $\Omega-L(f+g,P)<\epsilon$ and $U(f+g,P)-\Omega<\epsilon$.
+
+            First, let us choose the partitions $P_1, P_2$ such that 
+            \begin{align}
+                \Omega_f-L(f,P_1)< \frac{\epsilon}{2}\\ \Omega_g-L(g,P_1)< \frac{\epsilon}{2}\\ U(f,P_1)-\Omega_f<\frac{\epsilon}{2}\\ U(g,P_1)-\Omega_g<\frac{\epsilon}{2}
+            \end{align}
+            Now by theorem 13.13, if $P=P_1\cup P_2$, and we replace all partitions $P_1$ and $P_2$ in statement 13.0.1 through 13.0.4 with $P$, they still hold. 
+
+            With this replacement, we can sum 13.0.1 and 13.0.2 to get $\Omega-(L(f,P)+L(g,P))<\epsilon$ and 13.0.3 with 13.0.4 to get $U(f,P)+U(g,P)-\Omega<\epsilon$. 
+
+            We will now show that $L(f+g,P)\geq L(f,P)+L(g,P)$ and $U(f+g,P)\leq U(f,P)+U(g,P)$. This can be done by considering the value of these summations. Combining the summations will give us that $$U(f,P)+U(g,P)=\sum^n_{i=1}(M_i(f)+M_i(g))(t_i-t_{i-1})$$ and $$L(f,P)+L(g,P)=\sum^n_{i=1}(m_i(f)+m_i(g))(t_i-t_{i-1}).$$ We also know that $$U(f+g,P)=\sum^n_{i=1}M_i(f+g)(t_i-t_{i-1})\text{ and }L(f+g,P)=\sum^n_{i=1}m_i(f+g)(t_i-t_{i-1}).$$
+
+            This means we just have to show that $M_i(f+g)\leq M_i(f)+M_i(g)$ and $m_i(f+g)\geq m_i(g)+m_i(f)$ for all $i\in [n]$. This has already been shown in the first paragraph if we consider that we can rewrite all $M_i$ and $m_i$ as $m_i(f+g)=\inf((f+g)([t_{i-1},t_i]))$ and $M_i(f+g)=\sup((f+g)([t_{i-1},t_i]))$(replace $f+g$ with $f$). 
+
+            For the same reasoning as the first paragraph about bounding the function $f+g$, we have that $m_i(f+g)\geq m_i(f)+m_i(g)$ and $M_i(f+g)\leq M_i(f)+M_i(g)$ as all point $x\in [t_{i-1},t_i]$ must be such that $ m_i(f)+m_i(g)\leq (f+g)(x)\leq  M_i(f)+M_i(g)$.
+        \end{proof}
+		\item $\displaystyle \int_{a}^{b} c \cdot f = c \int_{a}^{b} f$.
+        \begin{proof}
+            The trivial case is $c=0$. The function $cf$ becomes the constant function and $\int^b_acf=0(b-a)=0=0\int^b_af$.
+        
+            Now assume $c\neq 0$. First we will show that $cf$ is bounded. We know $f$ is bounded, so we can call its upper bound $u$. For all $x\in [a,b]$, $f(x)\leq u$, so $cf(x)\leq|c|f(x)\leq |c|u$, and therefore $cu$ is an upper bound for $cf$. Similarly, if $l$ is a lower bound, $|c|l$ is a lower bound for $cf$. 
+
+            Let $\Omega=\int^b_af$, we want to show $c\Omega=\int^b_acf$. To do this, let us consider an $\epsilon>0$ and the values of $U(cf,P)$ and $L(cf,P)$. There are 2 cases based on trichotomy:\begin{enumerate}
+                \item $c>0$\\
+                From the definition $U(cf,P)=\sum^n_{i=1}M_i(cf)(t_i-t_{i-1})$. We want to show that $M_i(cf)=cM_i(f)$. First let us show it is an upperbound. For all $x\in [t_{i-1}, t_i]$, $f(x)\leq M_i(f)$ and therefore $cf(x)\leq cM_i(f)$ as $c$ is positive. Now assume towards contradiction there exists an upperbound for $cf$, call it $u$, is such that $cf(x)\leq u<cM_i(f)$. Then $f(x)\leq \frac{u}{c}<M_i(f)$, so $M_i(f)$ is not the upperbound of $f(x)$ for this sub interval, and therefore $M_i(cf)=cM_i(f)$. From a symmetric reasoning, $m_i(cf)=cm_i(f)$.
+
+                Therefore, $U(cf,P)=cU(f,P)$ and $L(cf,P)=cL(f,P)$. Now consider the partition $P$ appropriate to $\frac{\epsilon}{c}$ such that $U(f,P)-\Omega<\frac{\epsilon}{c}$ and $\Omega-L(f,P)<\frac{\epsilon}{c}$. Multiply across by $c$, and we get the result $U(fc,P)-c\Omega<\epsilon$ and $c\Omega-L(fc,P)<\epsilon$.
+                \item $c<0$\\
+                Now we must consider $M_i(cf)$, and try and show it is equal to $cm_i(f)$. For all $x\in [t_{i-1}, t_i]$, $f(x)\geq m_i(f)$, and as $c<0$, $cf(x)\leq cm_i(f)$. Now consider an upper bound $u$ such that $cf(x)\leq u<cm_i(f)$. As $c<0$, we would have $f(x)\geq \frac{u}{c}>m_i(f)$, so $m_i(f)$ would not be an infimum. Therefore, $M_i(cf)=cm_i(f)$, and by a symmetric reasoning $m_i(cf)=cM_i(f)$.
+
+                That means we can rewrite $U(cf,P)=cL(f,P)$ and $L(cf,P)=cU(f,P)$.
+
+                Now consider the partition $P$ appropriate to the positive number $\frac{\epsilon}{-c}$. We have that $U(f,P)-\Omega<\frac{\epsilon}{-c}$, so $c\Omega-cU(f,P)<\epsilon$, and therefore $c\Omega-L(cf,P)<\epsilon$. With the same steps applied to $\Omega-L(f,P)<\frac{\epsilon}{-c}$, we get the result $U(cf,P)-c\Omega<\epsilon$.
+            \end{enumerate}
+        \end{proof}
+	\end{enumerate}
+\end{theorem}
+
+
+\begin{theorem}
+Suppose that $f$ and $g$ are integrable functions on $[a, b]$ with $f(x)\leq g(x),$ for all $x\in [a,b].$ Then
+$$\int_a^b f\leq \int_a^b g.$$
+\begin{proof}
+    Assume towards contradiction that $\int^b_af>\int^b_af$. That means $U(f)>U(g)$, so there is a partition $P$ such that $U(f)\geq U(f,P)>U(g)$. We want to show that $U(g,P)\geq U(f,P)$, as then $U(g)\geq U(f,P)$. We can do this by proving the lemma that $M_i(g)\geq M_i(f)$ as for all $x\in [t_{i-1},t_i]$, we have $f(x)\leq g(x)$. Consider the supremum $s_f$ of $f$. For any $x'\in [t_{i-1},t_i]$, we have that $g(x')\leq f(x')\leq i_f$. As $x'$ is arbitrary, this means that $s_f$ is an upper bound for the function, so $s_g\leq s_f$ by the definition of the supremum.
+    
+    This means that $$U(g,P)=\sum^n_{i=1}M_i(g)(t_i-t_{i-1})\geq \sum^n_{i=1}M_i(f)(t_i-t_{i-1})=U(f,P).$$ This proves the contradiction, so $\int^b_af\leq\int^b_af$
+\end{proof}
+\end{theorem}
+
+\begin{theorem}
+Suppose that $f$ is an integrable function on $[a,b].$ Then $|f|$ is also integrable on $[a,b]$ and 
+$$\left|\int_a^b f\right|\leq \int_a^b |f|.$$
+\begin{proof}
+    First we want to show $|f|$ is integrable, which we can do by taking an arbitrary $\epsilon>0$ and showing $P$ exists such that $U(|f|,P)-L(|f|,P)<\epsilon$, aswell as showing it is bounded. Let $u$ and $l$ be upper and lower bounds of $f$, so for all $x\in [a,b]$, $l\leq f(x)\leq u$. When you look at the cases of $f(x)$ being positive and negative, we get that $0\leq |f(x)|\leq \max(|u|,|l|)$.
+    
+    
+    To do this, consider the partition such that $U(f,P)-L(f,P)<\epsilon.$ This implies $$\sum^n_{i=1}(M_i(f)-m_i(f))(t_i-t_{i-1})<\epsilon.$$ We also have that $$U(|f|, P)-L(|f|,P)=\sum^n_{i=1}(M_i(|f|)-m_i(|f|))(t_i-t_{i-1}).$$ If we can show $M_i(f)-m_i(f)\leq M_i(|f|)-m_i(|f|)$, then we have $U(|f|, P)-L(|f|,P)\leq U(f, P)-L(f,P)<\epsilon$. Consider the values of $M_i(|f|)$ and $m_i(|f|)$. We need to take multiple cases of $m_i$ and $M_i$ to show this is true. In the following proofs, $x\in [t_{i-1},t_i]$:
+    \begin{enumerate}
+        \item $m_i(f)\geq 0, M_i(f)\geq 0$\\
+        That means $f(x)\geq 0$ and $|f(x)|=f(x)$, therefore $m_i(|f|)=m_i(f)$ and $M_i(|f|)=M_i(f)$.
+        \item $m_i(f)<0, M_i(f)\geq 0$\\
+        The value of $M_i(|f|)=\max(M_i(f), -m_i(f))$, but the value of $m_i(|f|)$ is not as the elements less that $0$ mapped to by $f(x)$ are not mapped to by $|f(x)|$. Due to the nature of the modulus, we have that $m_i(|f|)\geq 0$, so $m_i(|f|)>m_i(f)$. If $M_i(|f|)=M_i(f)$, then as $m_i(|f|)>m_i(f)$, we have $M_i(|f|)-m_i(|f|)<M_i(f)-m_i(f)$. If $M_i(|f|)=-m_i(f)$, then $M_i(|f|)-m_i(|f|)=-m_i(f)-m_i(|f|)$. As $-m_i(|f|)\leq 0\leq M_i(f)$, this tells us $-m_i(f)-m_i(|f|)\leq M_i(f)-m_i(f)$, so $M_i(|f|)-m_i(|f|)\leq M_i(f)-m_i(f)$.T
+        \item $m_i(f)<0, M_i(f)<0$\\
+        In this proof, we have that $f(x)<0$, so $|f(x)|=-f(x)$. This means that $m_i(f)\leq f(x)\leq M_i(f)$, which implies $-M_i(f)\leq |f(x)|\leq -m_i(f)$. With the same method of deriving the contradiction that we do in in the second case of 13.25(b) we can state that the supremums and infimums are $m_i(|f|)=-M_i(f)$ and $M_i(|f|)=-m_i(f)$. Based on this, $M_i(|f|)-m_i(|f|)=-m_i(f)+M_i(f)$. 
+    \end{enumerate}
+    Therefore, $|f|$ is integrable on $[a,b]$.
+
+    To prove the integrals are such that $\left|\int_a^b f\right|\leq \int_a^b |f|$, we can use 13.26. We have that $|f(x)|\geq f(x)$ for all $x\in [a,b]$ from the definition of the modulus, so $\int_a^b f\leq \int_a^b |f|$ by 13.26. We also know that $|f(x)|\geq -f(x)$, so for the same reason, $\int_a^b -f\leq \int_a^b |f|$, and by 13.25(b), $-\int_a^b f\leq \int_a^b |f|$, and since absolute is either the positive or the negative value, $$\left|\int_a^b f\right|\leq \int_a^b |f|$$
+\end{proof}
+\end{theorem}
+
+\begin{theorem}
+	Suppose that $f$ is integrable on $[a, b]$ and $m\leq f(x)\leq M,$ for all $x\in [a,b].$ Then 
+	\[
+		m (b - a) \leq \int_{a}^{b} f \leq M(b - a).
+	\]
+    \begin{proof}
+        Let $g_1(x)=m$ and $g_2(x)=M$. For all $x\in [a,b]$, we have $g_1(x)\leq f(x)\leq g_2(x)$, so from 13.26 we know $\int^b_ag_1<\int^b_af\leq\int^b_ag_2$ which evaluates to $$m(b-a)\leq \int^b_af\leq M(b-a)$$ based on 13.17.
+    \end{proof}
+\end{theorem} 
+
+\begin{theorem}
+	Suppose that $f$ is integrable on $[a,b].$  Define $F\colon [a, b] \to \bbR$ by
+	\[
+		F(x) = \int_{a}^{x} f.
+		\]
+	Then $F$ is continuous.
+    \begin{proof}
+        We will show this function is unformly continuous which implies continuity, so consider some $\epsilon>0$. We know $f$ must be bounded on $[a,b]$, so the supremum and infimum $s$ and $i$ exist. Let $A=\max(|i|,|s|)$ Let $\delta=\frac{\epsilon}{A}$, and now consider a $y\in [a,b]$ such that $0<|x-y|<\delta$. We can compute based on 13.23 and 13.24 that $$|F(x)-F(y)|=|\int^x_af-\int^y_af|=|\int^x_af-\int^x_af-\int^y_xf|=|\int^y_xf|.$$ If $x>y$ or $y<x$, because of remark 13.24 and the modulus, this statement holds. Furthermore, as we are proving uniform continuity, we could also just assume without a loss of generality $y>x$. 
+
+        Now consider that $U(f)\leq U(f,P)$ for all partitions $P$, and let $P=\{x,y\}$. If $x>y$, $U(f,P)=M_i(f)(x-y)=M_i(f)|x-y|$, and if $y>x$ then $U(f,P)=M_i(f)(y-x)=Mi(f)|x-y|$, so in both cases $U(f,P)=M_i(f)|x-y|$. We know that $M_i(f)\leq s$ since $s$ is also an upperbound of the image of which $M_i(f)$ is the supremum. Therefore $$U(P)\leq U(f,P)\leq s|x-y|<s\cdot \frac{\epsilon}{s}=\epsilon,$$ so $|\int^y_xf|<\epsilon$.
+    \end{proof}
+\end{theorem}
+\bigskip
+
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+\begin{enumerate}
+
+\item
+\begin{enumerate}
+\item[a)]
+Prove that if $A$ and $B$ are bounded nonempty sets with $A\subset B$ then $$\inf (B)\leq \inf A\leq \sup A\leq \sup B.$$
+\begin{proof}
+    If $a\in A$, then $a\in B$, so $\inf(B)\leq a$ and it is a lower bound of $A$. This means $\inf A\geq \inf B$ by definition of the infimum. Similarly, $\sup B$ is an upperbound of $A$, so $\sup A\leq \sup B$. 
+    
+    Let $a\in A$, so $\inf A\leq a\leq \sup A$, so $\inf B\leq \inf A\leq \sup A\leq \sup B$.
+\end{proof}
+\item[b)] Assume that $A$ and $B$ are non-empty bounded sets.  Let $A+B=\{a+b\mid a\in A, b\in B\}.$ 
+Prove that $$\sup(A+B)=\sup A+\sup B.$$
+\begin{proof}
+    First we want to show that $s=\sup(A+B)$ is an upperbound of the set. Consider $a+b\in A+B$, so $a\leq \sup A$ and $b\leq \sup B$, which tells us $a+b\leq \sup A+\sup B=s$. Now assume towards contradiction there exists a $u$ which is an upperbound for $A+B$ such that $u<s$. There exists a $c>0$ such that $s=u+c$, and we can take some value $a'\in A$ such that $\sup A-0.25c<a'\leq \sup A$ and $b'\in B$ such that $\sup B-0.25c<b'\leq \sup B$. By construction, $a'+b'\in A+B$ and $s-0.5c<a'+b'$, so $a'+b'>u$ and $u$ is not an upperbound, which is a contradiction.
+\end{proof}
+\item[c)] Let $A\subset \bbR$ be a non-empty set and let $f:A\colon\to\bbR$ be a bounded function. Show that $$\sup\{f(x)|x\in A\}-\inf\{f(x)|x\in A\}=\sup\{f(x)-f(y)\mid x,y\in A\}.$$ 
+\begin{proof}
+    Let 
+\end{proof}
+\end{enumerate}
+
+\item 
+
+Suppose that $|f(x)-g(x)|\leq \frac{\epsilon}{2}$ for all $x\in [a,b].$ Let $M_f=\sup\{f(x)\mid x\in [a,b]\}$ and $M_g=\sup \{g(x)\mid x\in [a,b]\}.$ 
+Prove that $$M_f-M_g <\epsilon.$$
+
+\item
+\begin{enumerate}
+\item[a)] Let $f\colon [a,b]\to \bbR$ and $M\in \bbR.$ Show that if $f$ is differentiable on $(a,b)$ with $|f'(x)|\leq M, \forall x\in (a,b),$ then $f$ is uniformly continuous on $(a,b).$ 
+
+
+ \item[b)] Give an example to show that the converse of a) fails. 
+ 
+
+   
+  \item[c)] Prove that if $f\colon [0,\infty) \to\bbR$ is differentiable and $f'$ is increasing and unbounded on $[0,\infty)$, then $f$ is not uniformly continuous on $[0,\infty).$
+
+
+ \end{enumerate}
+ 
+
+
+
+
+
+
+
+\item
+\begin{enumerate}
+\item[a)]
+Let $x_0\in[a,b]$ be fixed and $f:[a,b]\longrightarrow \bbR$ and $g:[a,b]\longrightarrow\bbR$ be bounded functions such that 
+$f(x)=g(x),\ \forall x\neq x_0.$  Prove that if $g$ is integrable then $f$ is also integrable and
+$\int_a^b f=\int_a^b g.$
+\item[b)] Let $f:[a,b]\longrightarrow \bbR$ and $g:[a,b]\longrightarrow\bbR$ be bounded functions such that 
+$f(x)=g(x)$ for all but finitely many $x\in [a,b].$ Prove that if $g$ is integrable then $f$ is also integrable and 
+$\int_a^b f=\int_a^b g.$
+\item[c)] Give an example of an integrable function $g:[a,b]\longrightarrow \bbR$ and a function $f:[a,b]\longrightarrow\bbR$ such that $g(x)=f(x)$ for all but countably many $x\in [a,b]$ and $f$ is not integrable on $[a,b]$.
+\item[d)] Show that a bounded function $f:[a,b]\to\bbR$ that has only finitely many points of discontinuity is integrable. Is it necessary to have only finitely many discontinuities?
+
+
+
+\end{enumerate}
+
+
+
+\item Suppose that $\phi : \bbR\to\bbR$ is continuous and $f: \bbR \to \bbR$ is bounded and integrable on $[a,b]$.  Show that $\phi \circ f$ is integrable on $[a,b]$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+ 
+ \end{enumerate}
+ 
+
+
+\end{document}

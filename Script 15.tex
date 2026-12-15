@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+%\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+%\usepackage{stmaryrd}
+%\usepackage[all]{xy}
+\usepackage[mathcal]{eucal} % changes meaning of \mathcal
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+\usepackage{multicol}
+
+%----------Commands----------
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+%% blackboard bold math capitals
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\O}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\newcommand{\arr}{\longrightarrow}
+
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\bridge}{bridge}
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{corollary*}{Corollary}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+\numberwithin{equation}{subsection}
+
+
+
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+\newcommand{\meta}[1]{{\color{green} #1}} % for making notes about the script that are not intended to end up in the script
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+
+\head{MATH 163, Spring 2026\\
+SCRIPT 15: Sequences } 
+
+%%---  sheet number for theorem counter
+\setcounter{section}{15}
+
+
+\begin{definition}
+	A \emph{sequence} (of real numbers) is a function $a\colon \bbN \to \bbR$.
+\end{definition}
+
+By setting $a_n = a(n)$, we can think of a sequence $a$ as a list $a_1, a_2, a_3, \dotsc$ of real numbers.  We use the notation $(a_n)_{n=1}^{\infty}$ for such a sequence, or if there is no possibility of confusion, we sometimes abbreviate this and write simply $(a_n)$.  More generally, we also use the term sequence to refer to a function defined on $\{n \in \bbN\cup\{0\} \mid n\geq n_0\}$ for any fixed $n_0 \in \bbN\cup\{0\}$.  We write $(a_n)_{n = n_{0}}^{\infty}$ for such a sequence.
+
+\begin{definition}  
+	We say that a sequence $(a_n)$ \emph{converges} to a point $p \in \bbR$ if, for every open interval $I$ containing $p$, there exists $N\in \bbN$ such that if $n\geq N$, then $a_n\in I$. If a sequence converges to some point, we say it is \emph{convergent}. If $(a_n)$ does not converge to any point, we say that the sequence \emph{diverges} or is \emph{divergent}.
+\end{definition}
+
+\begin{exercise}
+	Show that a sequence $(a_n)$ converges to $p$ if and only if any region containing $p$ contains all but finitely many terms of the sequence, i.e., the set $\{n\in\bbN\mid a_n\not\in R\}$ is finite.\begin{proof}
+	    First assume the sequence converges to $p$. Consider a region $R$ containing $p$, and this is an open interval. Therefore there exists an $N_R$ such that for all $n\geq N_R$, $a_n\in R$. That means $\{n\in\bbN\mid a_n\notin R\}\subset[N-1]$, so this is finite.
+
+        Now let us assume that any region containing $p$ does not contain finitely many terms of the sequence. Let $I$ be an open interval containing $p$, and choose $R$ such that $p\in R\subset I$. Now the set $\{n\in \bbN|a_n\notin R\}$ is finite, so let $N= \max(\{n\in \bbN|a_n\notin R\})+1$. Assume towards contradiction that $n\in\bbN$ such that $n\geq N$ and $a_n\notin I$. This means $n$ is in the set $\{n\in \bbN|a_n\notin R\}$, and from the definition of $N$, we know that $N\geq n+1$, so $N>n$ which is a contradiction.
+	\end{proof}
+\end{exercise}
+
+\begin{theorem}
+	Suppose that $(a_n)$ converges both to $p$ and to $p'$.
+	Then $p = p'$.
+    \begin{proof}
+        Assume towards contradiction $p\neq p'$. As this is a hausdorff space, there are 2 open disjoint regions $R_p$ and $R_p'$(for $p$ and $p'$ respectively) and we can consider the number of points in them. If $a_n\in R_p$, then $a_n\notin R_p'$. This means $\bbN\setminus\{n\in\bbN\mid a_n\notin R_p\}\subset\{n\in\bbN\mid a_n\notin R_p'\}$, which means the superset cannot be finite, and therefore it does not converge to $p'$. Therefore 2 disjoint regions cannot exist and $p=p'$.
+    \end{proof}
+\end{theorem}
+
+\begin{definition}
+	If a sequence $(a_n)$ converges to $p \in \bbR$, we call $p$ the \emph{limit} of $(a_n)$ and write
+	\[
+		\lim_{n \to \infty} a_n = p.
+	\]
+\end{definition}
+
+
+\begin{exercise} 
+	\label{exer:early sequence examples}
+	Which of the following sequences $(a_n)$ converge?  Which diverge? For each that converges, what is the limit? Give proofs for your answers.
+	\begin{enumerate}[(a)]
+		\item $a_n = 5$.
+        \begin{proof}
+            This converges to $5$. Every open internal containing $5$ contains all points, so $N=1$.
+        \end{proof}
+		\item $a_n = n$.
+        \begin{proof}
+            This sequence diverges. Assume towards contradiction that it converges to $p$. Let $I=(n-2, n)$ be the open interval where $n'\in \bbN$ such that $n'-2<p<n'$(exists through the Archemedian property). Now consider the $N$ for this interval such that for all $n\geq N$, $a_n\in I$. From the definition of the interval, $a_{\max(N,n')}\notin I$, so this is a contradiction.
+        \end{proof}
+		\item $a_n = \frac{1}{n}$.
+        \begin{proof}
+            This converges to $0$. Consider an interval $I$, and its upperbound. If it is unbounded above, the entire sequence is contained in the interval. Let $u$ be the supremum, and we can let $N$ be such that $\frac{1}{N}<u$. Now if $n\geq N$, $\frac{1}{n}\leq \frac{1}{N}<u$. There exists a $b$ such that $0<\frac{1}{N}<b\leq u$ from the properties of the supremum, and as it is an interval, $[0,b]\subset I$, so for all $n\geq N$, $\frac{1}{n}\in [0,b]\subset I$.
+        \end{proof}
+		\item $a_n = (-1)^n$.
+        \begin{proof}
+            This diverges. Assume towards contradiction $p$ is a limit. If $p\neq -1$ and $p\neq 1$, then we can take an open $I$ such that $p\in I$ and $1,-1\notin I$ by the Hausdorff property. This means no points will be contained in $I$. Now in the case $p=1$. Then we can take an $I$ without -1, and if $a_n\in I$, $a_{n+1}=-1$ so $a_{n+1}\notin I$. This means that if we take any $N$ such that $n\geq N$ implies $a_n\in I$, we will immediately have the next term leave $I$. A symmetric proof shows that $p=-1$ also creates a contradiction.
+        \end{proof}
+	\end{enumerate}
+\end{exercise}
+
+\begin{theorem}
+	\label{thm:converges distance}
+	A sequence $(a_n)$ converges to $p\in\bbR$ if, and only if, for all $\epsilon>0$, there is some $N\in\bbN$ such that for all $n \geq N$ we have $\abs{a_n - p} < \epsilon$.
+    \begin{proof}
+        Assume the sequence converges to $p$. Consider an $\epsilon>0$, and the region $R=(p-\epsilon, p+\epsilon)$ which means there exists an $N\in\bbN$ such that for all $n\geq N$, $a_n\in R$. We have already shown this is equivalent to $|a_n-p|<\epsilon$.
+
+        Now assume that the $N\in\bbN$ exists for all $\epsilon>0$. We can prove the equivalence statement in 15.3 so consider a region $R$. There exists a positive $\epsilon>0$ such that $(p-\epsilon,p+\epsilon)\subset R$. Now there exists an $N$ for this epsilon such that if $n\geq N$ then $|a_n-p|<\epsilon$, which means $a_n\in (p-\epsilon,p+\epsilon)\subset R$. That means $\{n\in \bbN\mid a_n\notin R\}\subset [N]$, so this is finite. 
+    \end{proof}
+\end{theorem}
+
+\begin{exercise} 
+	\begin{enumerate}[(a)]
+		\item Prove that $\displaystyle \lim_{n \to \infty} \frac{(-1)^n}{n} = 0$.
+        \begin{proof}
+            Take an $\epsilon>0$. We want to show for some $N$, we have $|\frac{(-1)^n}{n}|<\epsilon$. For all $n\in \bbN$, $(-1)^n$ is either $1$ or $-1$, so $|(-1)^n|=1$. This means we must just show that $|\frac{1}{n}|<\epsilon$. In exercise 15.6(c), as the sequence of $a_n=\frac{1}{n}$ converges to 0, so an $N$ must exist so if $n\geq N$ then $|\frac{1}{n}|<\epsilon.$
+        \end{proof}
+		\item Let $x \in \bbR$ with $\abs{x} < 1$. Prove that $\displaystyle \lim_{n \to \infty} x^n = 0$. 
+        \begin{proof}
+            
+        \end{proof}
+		\item Let $x\in\bbR$ with $\abs{x}>1$. Prove that $(x^n)$ is divergent.
+		
+		{\it Hint for b) and c): Use Bernoulli's inequality (Sheet 0, Exercise 3) to show that if $|y|>1$, then $|y|^n\geq n(|y|-1)+1$. }
+		
+	\end{enumerate}
+\end{exercise}
+\newcommand{\lims}[2]{\lim\limits_{#1 \to #2}}
+
+\begin{theorem}
+	If $\displaystyle \lim_{n\to \infty}a_n=a$ and $\displaystyle \lim_{n\to\infty} b_n=b$ both exist, then 
+	\begin{enumerate}[(a)]
+		\item \quad $\displaystyle\lim_{n\to \infty}(a_n+b_n) =a+b;$
+        \begin{proof}
+            We can do this the same way we established limit laws previously. Take some $\epsilon>0$, and take $N_a$ and $N_b$ according to $0.5\epsilon$ and let $N=\max(N_a,N_b)$. That means if $n\geq N$, $|a_n-a|<0.5\epsilon$ and $|b_n-b|<0.5\epsilon$. Now we want to show $|a_n+b_n-a-b|<\epsilon$, which we can do with the triangle inequality:$$|a_n+b_n-a-b|\leq |a_n-a|+|b_n-b|<\epsilon.$$
+            As $\epsilon$ was arbitrary the limit is $a+b.$
+        \end{proof}
+		\item \quad $\displaystyle\lim_{n\to \infty} (a_n\cdot b_n)  =ab$.
+        \begin{proof}
+            For this proof, take an arbitrary $\epsilon>0$. We want to show that for some $N\in\bbN$ such that if $n\geq N$ then $|a_n\cdot b_n-ab|<\epsilon$. First take the case of $b\neq 0$(assuming at least one term is non-zero without a loss of generality). Let $A\in (0,\frac{\epsilon}{|b|})$, and $B=\frac{\epsilon-A|b|}{A+|a|}.$ From its construction, $A$ is a positive number, and as $A<\frac{\epsilon}{|b|}$, the numerator and denominator of $B$ are positive.
+            
+            Now choose $N_a$ such that $|a_n-a|<A$ and $N_b$ such that $|b_n-b|<B$, and let $N=\max(N_a, N_b)$. To show this $N$ works, let us use the triangle inequality to bound $|a_nb_n-ab|$ by $\epsilon$:\begin{align*}
+                |a_nb_n-ab|&=0.5[|a_nb_n-ab|+|a_nb_n-ab|]\\&
+                \leq0.5[|a_nb_n-b_na|+|b_na-ab|+|a_nb_n-a_nb|+|a_nb-ab|]\\&
+                =0.5[|b_n||a_n-a|+|a||b_n-b|+|a_n||b_n-b|+|b||a_n-a|]\\&
+                <0.5[(|b_n|+|b|)A+(|a_n|+|a|)B]\\&
+                \leq 0.5[(|b_n-b|+2|b|)A+(|a_n-a|+2|a|)B]\\&
+                <0.5[(B+2|b|)A+(A+2|a|)B]\\&
+                =0.5[AB+2A|b|+AB+2|a|B]\\&
+                =AB+A|b|+|a|B\\&
+                =B(A+|a|)+A|b|\quad \quad \quad \quad \text{Plug in the value of B} \\&
+                =\epsilon-A|b|+A|b|\\&
+                =\epsilon.
+            \end{align*}
+
+            Now assume both $a=0$ and $b=0$. Then we need to show that $|a_nb_n|<\epsilon$. Take $N_b$ such that $|b_n-0|<1$, and $N_a$ such that $|a_n-0|<\epsilon$. Let $N=\max (N_a, N_b)$, and multiply the inequalities for the result $|a_nb_n-0|<\epsilon$.
+        \end{proof}
+		\item Moreover, if $b\neq 0$, then $\displaystyle\lim_{n\to \infty}\displaystyle\frac{a_n}{b_n}= \frac{a}{b}$.
+        \begin{proof}
+            To do this proof, we just need to establish a lemma where we can show that for some $N\in \bbN$, if $n\geq N$, $|b_n|>\frac{|b|}{2}$. We can do this using the fact that $\lims{n}{\infty}b_n=b$ and break the inequality $|b_n-b|<0.5|b|$(we set $N$ according to this inequality) into cases based on the absolute:\begin{enumerate}
+                \item $|b|=b, |b_n-b|=b_n-b$\\
+                This means that $b_n-b>0$ and $b\geq 0$ so $b_n>b>0$, so $|b_n|>0.5|b|$.
+                \item $|b|=-b, |b_n-b|=b_n-b$\\
+                This means that $b_n-b<-0.5b$, so $b_n<0.5b$, and as $b<0$, $|b_n|=-b_n$ and therefore $|b_n|>0.5|b|.$
+                \item $|b|=b, |b_n-b|=b-b_n$\\
+                This means $b\geq 0$ and $b-b_n<0.5b$, so $b_n>0.5b\geq 0$, so $|b_n|>0.5|b|$.
+                \item $|b|=-b, |b_n-b|=b-b_n$\\
+                This means $0>b>b_n$ so $-b<-b_n$ implies $|b|<|b_n|$ and therefore $0.5|b|<|b_n|$.
+            \end{enumerate}
+
+            Now that we have shown this, we can just show the limit $\lims{n}{\infty}\frac{1}{b_n}=\frac{1}{b}$, and use part (b) to combine the limit as $\lims{n}{\infty}(a_n\cdot\frac{1}{b_n})=\lims{n}{\infty}\frac{1}{b_n}\cdot\lims{n}{\infty}a_n$. To do this, choose $N$ as the max of the $N$ for $|b_n|>0.5|b|$ and $N$ for $|b_n-b|<\frac{\epsilon|b|^2}{2}$. Based on these bounds, we can compute:\begin{align*}
+                |\frac{1}{b_n}-\frac{1}{b}|&=\frac{|b_n-b|}{|b_n||b|}\\
+                &=|b_n-b|\cdot\frac{1}{|b_n|}\cdot\frac{1}{|b|}\\
+                &<\frac{\epsilon|b|^2}{2}\cdot\frac{2}{|b|}\cdot\frac{1}{|b|}\\
+                &=\epsilon.
+            \end{align*}
+            Therefore, $\lims{n}{\infty}\frac{1}{b_n}=\frac{1}{b}$. This means $\lims{n}{\infty}(a_n\cdot\frac{1}{b_n})=\frac{a_n}{b_n}.$
+        \end{proof}
+	\end{enumerate}	
+\end{theorem}
+
+
+\begin{exercise}\label{examples}
+	Which of the following sequences $(a_n)$ converge?  Which diverge? For each that converges, what is the limit? Give proofs for your answers.
+	\begin{enumerate}[(a)]
+		\item $a_n = (-1)^n \cdot n$.
+        \begin{proof}
+            This sequence does not converge. Assume towards contradiction that it converges. We have shown $\frac{1}{n}$ converges, and by limit laws and our assumption $a_n\cdot\frac{1}{n}$ which is equal to $(-1)^n$ would converge, and we have shown this sequence does not converge in 15.6(d), so it is a contradiction.
+        \end{proof}
+		\item $\! a_n = \frac{1}{n^2 + 1}(2+\frac{1}{n})$
+        \begin{proof}
+            This sequence does converge. We can rewrite it as $$\frac{1}{n^2 + 1}(2+\frac{1}{n})=\frac{1}{\frac{1}{n}\cdot\frac{1}{n}+1}\cdot(2+\frac{1}{n}).$$
+
+            Constant sequence converge to that constant by the proof to exercise 15.6(a), and $\frac{1}{n}$ converges to 0. Therefore $$\lims{n}{\infty}\frac{1}{n^2 + 1}(2+\frac{1}{n})=\frac{1}{0\cdot0+1}\cdot(2+0)=2.$$
+        \end{proof}
+		\item $a_n=\frac{5n+1}{2n+3}$.
+        \begin{proof}
+            This sequence does converge. We can write it as the composition of other convergent sequence, and limit laws tell us it converges:$$\frac{5n+1}{2n+3}=\frac{5+\frac{1}{n}}{2+\frac{1}{n}\cdot3}.$$
+
+            Constant sequence converge to that constant by the proof to exercise 15.6(a), and $\frac{1}{n}$ converges to 0. Therefore $$\lims{n}{\infty}\frac{5n+1}{2n+3}=\frac{5+0}{2+0\cdot3}=2.5.$$
+        \end{proof}
+		\item $a_n=\frac{(-1)^n+1}{n}$.
+        \begin{proof}
+            This function converges. It can be written as $\frac{(-1)^n}{n}+\frac{1}{n}$, both of which we have shown to converge.
+        \end{proof}
+	\end{enumerate}
+\end{exercise}
+
+
+
+
+We've used the word ``limit'' in two contexts now: the limit points of a set, and the limit of a sequence. The definitions of these two terms may seem similar. Is there a formal connection? Theorem~\ref{thm:closure sequence} alludes to an answer. 
+\newcommand{\A}{\overline{A}}
+\begin{theorem}
+	\label{thm:closure sequence}
+	Let $A \subset \bbR$. Then $p \in \overline{A}$ if and only if there exists a sequence $(a_n)$, with each $a_n \in A$, that converges to $p$.
+    \begin{proof}
+        First assume that $p\in \A$ and we can show a sequence exists. If $p\in A$, let $a_n=p$. All $a_n\in A$, and then this sequence converges to $p$. Now if $p\notin A$, $p\in LP(A)$. Now let $a_n$ be an element in the set $(p-\frac{1}{n}, p+\frac{1}{n})\cap A$, which we know exists because this is a limit point of the set. Now consider an open interval $I$, and there exists an $N\in \bbN$ and a region such that $p\in (p-\frac{1}{N},p+\frac{1}{N})\subset R\subset I$. Now $a_N\in I$ by construction, and every $n\geq N$ means that $(p-\frac{1}{n},p+\frac{1}{n})\subset (p-\frac{1}{N},p+\frac{1}{N})$, so $a_n\in I$.
+
+        Now assume a sequence converges at every point. Every region $R$ such that $p\in R$ contains, for some $n\in\bbN$, some $a_n\in A$ by the definition of a convergence, so we can state $a_n\in R\cap A$. Now there are 2 cases for $a_n$:\begin{enumerate}
+            \item $a_n=p$:
+            As $a_n\in A$, this means $p\in A$.
+            \item $a_n\neq p$:
+            This means $a_n\in R\cap A\setminus\{p\}$, so this set is non empty and $p\in LP(A)$ as $R$ was arbitrary.
+        \end{enumerate}
+        This means $p\in \overline{A}$.
+    \end{proof}
+\end{theorem}
+
+\begin{definition}
+	A sequence $(a_n)$ is \emph{bounded} if its image $\{a_n \mid n \in \bbN\}$ is bounded.
+\end{definition}
+
+
+\begin{theorem}
+	Every convergent sequence is bounded.
+    \begin{proof}
+        Let $p$ be the point the sequence $a_n$ converges to. Consider an $a,b\in\bbR$ such that $p\in (a,b)$. There are finitely many $n\in \bbN$ such that $a_n\notin (a,b)$, and since there is a bijection between $a_n$ and $n$, we can use the pigeonhole theorem to know the set $X=\{a_n\notin (a,b)\}$ is finite. Now $\max (X\cup \{b\})$ is an upperbound for the sequence as if $a_n\in (a,b)$, $a_n<b$ and if $a_n\notin (a,b)$ $a_n\leq \max(X)$, and $\min (X\cup \{b\})$ as if $a_n\in (a,b)$, $a_n>a$ and if $a_n\notin (a,b)$ $a_n\geq \min(X)$. 
+    \end{proof}
+\end{theorem}
+
+The converse is not true, but there are two important partial converses. For the first, Theorem~\ref{thm:increasing converges}, we recall Definition 8.16 along with Definition 15.1, which say that $(a_n)$ is an increasing sequence if $a_n\leq a_{n+1},$ for all $n\in \bbN,$ and  $(a_n)$ is decreasing if
+$a_n\geq a_{n+1},$ for all $n\in \bbN . $ The definitions for strictly increasing/strictly decreasing are similar but with strict inequalities.
+
+
+\begin{theorem}
+	\label{thm:increasing converges}
+	Every bounded increasing sequence converges to the supremum of its image. Every bounded decreasing sequence converges to the infimum of its image.
+    \begin{proof}
+        Let $s$ be the supremum of the image of an increasing sequence $a_n$, and $R=(a,b)$ be a region around it. By the definition of the supremum, there must exist an element $N\in \bbN$ such that $a<a_N\leq s$. Now if $n\geq N$, then $s\geq a_n\geq a_N$, so $a_n\in (a,b)$. By 15.3, this converges to $s$.
+
+        The proof for the decreasing sequence is symmetric. Let $a_n$ be this sequence and $i$ the infimum of the image, and $R=(a,b)$ such that $i\in R$. By the definition of the infimum, there must exist an element $N\in \bbN$ such that $b>a_N\geq i$. Now if $n\geq N$, then $i\leq a_n\leq a_N$, so $a_n\in (a,b)$. By 15.3, this converges to $i$.
+    \end{proof}
+\end{theorem}
+
+To discuss the second partial converse, Theorem~\ref{thm:convergent subsequence}, we need another definition.
+
+\begin{definition}
+	Let $(a_n)$ be a sequence.  A \emph{subsequence} of $(a_n)$ is a sequence $b\colon \bbN \to \bbR$ defined by the composition $b = a \circ i$, where $i\colon \bbN \to \bbN$ is a strictly increasing function. If $(a_n)$ has a subsequence with limit $p$, we call $p$ a \emph{subsequential limit} of $(a_n)$.
+\end{definition}
+
+We can write $b_k = a(i(k)) = a_{i(k)} = a_{i_k}$, so that $(b_k)$ is the sequence $b_1, b_2, b_3, \dotsc$, which is equal to the sequence $a_{i_1}, a_{i_2}, a_{i_3}, \dotsc, $ where $i_1 < i_2 < i_3 < \dotsb$. 
+
+
+
+\begin{theorem}
+	If $(a_n)$ converges to $p$, then so do all of its subsequences.
+    \begin{proof}
+        Let $b_n$ be a subsequence of $a_n$. Now $b_n=a_{i(n)}$. As $i$ is strictly increasing, then $i(n)\geq n$. Now for an open interval $I$ containing $p$, there exists an $N$ such that  for all $n\geq N$, $a_n\in I$. Now as $i(n)\geq n\geq N$, for this $N$, if $n\geq N$ then $b_n\in I$.
+    \end{proof}
+\end{theorem}
+
+\begin{exercise}
+	Construct a sequence with two subsequential limits. Construct a sequence with infinitely many subsequential limits.
+    \begin{proof}
+        The sequence with 2 subsequential limits is $a_n=(-1)^n$. Let $i_1(n)=2n$, so this converges to $1$, and $i_2(n)=2n+1$ so this converges to $-1$. 
+
+        Consider the set $X=\{(a,b)\in \bbN\times \bbN\}$. This is a countable set, so there exists a bijection with $\bbN$, which we can call $f:\bbN\to X$. We can equip it with the equivalence relation of the rations and let $\pi:X\to X/{\sim}$ [Quotient map, maps from an element in $X$ to its equivalence class]. Let $a_n=\pi \circ f(n)$. Each equivalence class of this set contains an infinite number of elements, and the subset of $\bbN$ that maps to it can be considered the subsequence. They all converge to a different positive rational number, and every single positive rational number is mapped to.
+    \end{proof}
+\end{exercise}
+
+\begin{theorem}
+	\label{thm:convergent subsequence}
+	Every bounded sequence has a convergent subsequence. 
+	
+	\hint{Use Theorem~10.21.}
+	\begin{proof}
+	    Let $a_n$ be a bounded sequence and $A=\{a_n\mid n\in\bbN\}$, and this is a bounded set. If it is finite set, then there are an infinite number of elements of the sequence which are equal to some $c\in A$, so this subsequence converges to $c$. 
+
+        Now we can assume this set is infinite, and we know it has at least one limit point by theorem 10.21. We can construct a convergent subsequence by first denoting $R_j=(p-\frac{1}{j}, p+\frac{1}{j})$. We can define $b_1$ as, for $N=\min(\{n\in \bbN\mid a_n\in R_1\})$, $a_N$. To map $b_j$, let us consider the smallest value which is greater than the values that have previously been chosen which are in the region $R_j$, which would be $$N=\min(\{n\in \bbN\mid a_n\in R_j\}\setminus[\min(\{n\in\bbN\mid a_n\in R_{j-1}\})]\}).$$ The first set is infinie by theorem 13.25, and the second set is finite so this complement will be non-empty, and we get this minimum value by the well ordering theorem. 
+        
+        This construction insures that if $b_j=a_n$ and $b_{j-1}=a_{n'}$, $n> n'$ as all elements being considered in the minimum are greater than $n'$/ so this is a subsequence. Now consider an $\epsilon>0$, and an $N\in \bbN$ such that $\frac{1}{N}<\epsilon$. Then for all $n\geq N$, we have $|p-b_n|<\frac{1}{N}$ by its construction as $R_{n}\subset R_N$. Therefore, this subsequence converges to the point $p$
+	\end{proof}
+	
+\end{theorem}
+
+
+We are now able to prove a useful characterization of convergent sequences.
+
+
+
+
+\begin{theorem} \label{CS}  A sequence $(a_n)$ of real numbers converges if, and only if, for all $\epsilon>0,$ there is some $N\in\bbN$ such that $|a_n-a_m|<\epsilon,\forall n\geq N, m\geq N.$
+\begin{proof}
+    For the forward direction, first assume a sequence $a_n$ converges to $p$. Take an $\epsilon>0$, and there exists an $N$ such that if $n\geq N$ then $|a_n-p|<0.5\epsilon$. This means if $n\geq N$ and $m\geq N$, we have $|a_n-p|+|p-a_m|<\epsilon$, and the triangle inequality gives us $|a_n-a_m|\leq |a_n-p|+|p-a_m|<\epsilon.$
+
+    For the backwards direction, now assume for all $\epsilon>0$, there is some $N\in \bbN$ such that for all $n\geq N$ and $m\geq N$, we have $|a_n-a_m|<\epsilon$. We want to show this sequence is bounded, as then we can use 15.18. Take $\epsilon=1$, and for some $N\in\bbN$, $|a_n-a_m|<1$. This means for all $m\geq N$, $a_m\in (a_n-1, a_n+1)$. Let $X=\{a_n\mid n<N\}$ and for a similar reasoning as 15.13, the set is bounded above by $\max(X,a_n+1)$ and below by $\min(X,a_n-1)$. 
+
+    Now that we know there is a convergent subsequence which we can call $b_n$, we can call the point it converges to $p$. Let us take an $\epsilon>0$. There exists an $N_1\in \bbN$ such that if $k\geq N_1$ then $b_k\in (p-0.5\epsilon,p+0.5\epsilon)$, which means $|b_k-p|<0.5\epsilon$. Now there exists an $N_2$ such that if $n\geq N_2$ and $m\geq N_2$, we have $|a_n-a_m|<0.5\epsilon$. Let $N=\max(N_1, N_2)$. Now for some $w\in \bbN$ any $b_w=a_{i(w)}$, where $i(w)\geq w$ as this is strictly increasing. So if $w>N$, then $|b_w-a_m|<0.5\epsilon$ and $|b_w-p|<0.5\epsilon$. We can use the triangle inequality for the result $$|p-a_m|\leq |b_n-a_m|+|p-b_n|<\epsilon.$$ This means if $n\geq N$, $|a_n-p|<\epsilon$. This means the sequence converges to $p$.
+\end{proof}
+\end{theorem}
+
+
+\begin{exercise} 
+Use Theorem~\ref{CS}  to show that the sequence in Exercise~\ref{examples}a) does not converge.
+\begin{proof}
+    Assume towards contradiction the sequence converges. Consider an $\epsilon=0.5$. Assume towards contradiction there exists an $N$ such that if $n\geq N$ and $m\geq N$, then $|a_n-a_m|<0.5$. Let us take an $n\geq N$, and set $m=n+1$. Then $$a_n-a_m=(-1)^n\cdot n-(-1)^{n+1}\cdot (n+1)=(-1)^n\cdot n+(-1)^n\cdot n+(-1)^n=(-1)^n\cdot (2n+1).$$
+
+    We can see that for any $n\in \bbN$, $|a_n-a_m|\geq 3$ as $2n+1\geq 3$. This is a contradiction, so the sequence does not converge.
+\end{proof}
+\end{exercise}
+
+
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+\begin{enumerate}
+
+\item
+\begin{enumerate}
+\item[i)] Suppose that for two convergent sequences of real numbers, $(a_n)$ and $(b_n),$ 
+$  a_n \leq b_n, \text{ for all } n\in \bbN. $
+ Prove that $ \lim_{n\to\infty} a_n \leq \lim_{n\to\infty}b_n.$
+\item[ii)] Suppose that $0\leq a_n\leq b_n,$ for all $n\in\bbN.$ Suppose $\lim_{n\to\infty} b_n=0.$ Show that $\lim_{n\to\infty} a_n=0$ also. 
+\item[iii)] Suppose that $(a_n), (b_n), (c_n)$ are sequences of real numbers such that $a_n\leq b_n\leq c_n,$ for all $n\in \bbN.$ Suppose also that $\lim_{n\to\infty} a_n = \lim_{n\to\infty} c_n = L.$ Prove that $\lim_{n\to\infty} b_n = L$ also.
+\item[iv)] Let $a\in\bbR$ with $a>1.$ Prove that $\displaystyle \lim_{n\to\infty} a^{\frac{1}{n}}=1.$ Does this result hold for $0<a\leq 1$ also? 
+{\em Hint: Use iii) and Bernoulli's inequality (Script 0, Exercise 3) with an appropriate choice of $x.$}
+\item[v)] Justify the following inequalities:
+$$\left(1+\frac{1}{\sqrt{n}}\right)^n\geq 1+\sqrt{n}\geq \sqrt{n}.$$
+Hence prove that $\lim_{n\to \infty} n^{\frac{1}{n}}=1.$
+
+\end{enumerate}
+
+\item
+Suppose that the sequence $(a_n)$ converges to $0$  and the sequence $(b_n)$ is bounded. Prove that 
+$$ 
+\lim_{n\to\infty} (a_n b_n)=0.
+$$ 
+
+
+
+\item Suppose that $(a_n)$ is a sequence of real numbers. Prove that $(a_n)$ has either an increasing subsequence or a decreasing subsequence (or both).
+
+
+\item For $n\in\bbN,$ define $a_{n+1}=2+a_n/3$ and let $a_0=100.$ Show that $(a_n)$ is convergent.
+
+\item Find the limit of each of the following sequences:
+\begin{enumerate}
+\item $a_n=\sqrt{n+1}-\sqrt{n-1};$
+\item $a_n=n-\sqrt{n+1}\sqrt{n+2}.$
+\end{enumerate}
+
+\item
+ Let $a>0$ and consider a sequence 
+$$
+x_n=\sqrt{a+\sqrt{a+...\sqrt{a}}},
+$$
+where $n$ is the number of roots. Prove that $x_n$ converges and find its limit. You may assume that square roots are well-defined, i.e. there is a bijective, continuous, strictly increasing 
+function $g:\bbR^{+}\to \bbR^{+}$ such that $g(x)^2=x$ for all $x\in \bbR^{+}.$
+
+{\em Here $\bbR^{+}$ denotes the set of non-negative real numbers.}
+
+
+
+
+
+\item Let $f:[a,b]\to\bbR$ be a bounded function and $\Omega\in\bbR$. Prove that $\int_a^b f$ exists and equals $\Omega$ if and only if there  exists a sequence of partitions $(P_n)_{n\in\bbN}$ such that
+$$\lim_{n\to\infty} U(P_n,f)=\lim_{n\to\infty} L(P_n,f)=\Omega.$$
+
+
+\item
+\begin{enumerate}
+\item[a)] 
+
+Let $f:[a,b]\longrightarrow \bbR$ be a bounded function. Let $P_n$ be a partition of $[a,b]$ into $n$ equal subintervals. Prove that
+if $\displaystyle \lim_{n\longrightarrow\infty} U(f,P_n)=\displaystyle\lim_{n\longrightarrow\infty} L(f,P_n)=L,$ then
+$f$ is integrable on $[a,b]$ and $\int _a^b f=L.$
+
+
+\item[b)] Use a) to prove that $f(x)=x^2$ is integrable on $[a,b]$ and find $\int_a^b f.$ 
+{\em Hint: Sheet 0 Exercise 2 should be useful.}
+ \end{enumerate}
+ 
+ \item Let $A$ be an open set and $f\colon A\to \bbR.$ 
+\begin{enumerate}
+\item[a)] Write down the negation of the statement:
+``Given $\epsilon>0,$ there is some $\delta>0$ such that if $x\in A$ and  $|x-a|<\delta,$ then  $|f(x)-f(a)|<\epsilon.$''
+
+\item[b)] Prove that if $f\colon A\longrightarrow \bbR$ is not continuous at $a\in A,$ then there is some $\epsilon>0$ and a sequence $(x_n)$ in $A$ such that 
+$|x_n-a|<\frac{1}{n}$ and $|f(x_n)-f(a)|\geq \epsilon.$
+
+\item[c)]
+Prove that a function $f\colon A\longrightarrow \bbR$ is continuous  at $a\in A$ if, and only if, $\displaystyle \lim_{n\longrightarrow \infty}f(x_n)=f(a)$ for every sequence $(x_n)$ in $A$ such that
+$\displaystyle \lim_{n\longrightarrow \infty} x_n=a.$
+
+
+\item[d)] Prove that a function $f\colon A\longrightarrow \bbR$ is uniformly continuous if, and only if, for every pair of sequences $(x_n),(y_n)$ in $A$ such that $(x_n-y_n)$ converges to 0,  $(f(x_n)-f(y_n))$ converges to 0.
+
+\end{enumerate}
+
+\item We say that a sequence is {\em a close sequence} if it satisfies the condition in Theorem~\ref{CS}, i.e. if, for all $\epsilon >0,$ there is some $N\in \bbN$ such that $|a_n-a_m|<\epsilon,$ for all $n\geq N, m\geq N.$ Suppose that $f\colon A\longrightarrow \bbR$ is uniformly continuous and $(x_n)$ is a close sequence in $A.$ Prove that $(f(x_n))$ is a close sequence in $\bbR.$
+
+\item Suppose that $f: \bbR\setminus\{0\}\to\bbR$ is a continuous function.
+\begin{enumerate}
+\item Show that if $f$ is uniformly continuous, then $\displaystyle\lim_{x\to 0}f(x)$ exists.
+\item Give an example to show that $\displaystyle\lim_{x\to 0}f(x)$ need not exist if $f$ is only continuous (but not uniformly).
+\end{enumerate}
+
+\item
+Suppose that $A \subset B$ and that $A$ is dense in $B$.  Suppose $f: A \to \bbR$ is uniformly continuous. Prove that there exists a unique continuous function $\overline f : B \to \bbR$ such that $f(x) = \overline f(x)$ for all $x \in A$.  Moreover, $\overline f$ is uniformly continuous.
+
+\item
+\begin{enumerate}
+\item
+A {\em close sequence} (of rational numbers) is a sequence $(a_n)$ with $a_n\in\bbQ$ such that, given an $\epsilon\in\bbQ$ with $\epsilon>0,$ there is some $N\in\bbN$ such that for all $n,m\geq N$ we have $|a_n-a_m|<\epsilon.$ (This is the condition we see in Theorem~\ref{CS}.) Prove that 
+\begin{enumerate}
+\item[i)] Any sequence of rationals that converges in $\bbQ$ is a close sequence. 
+\item[ii)] Close sequences are bounded. 
+\item[iii)] If $(x_n)$ and $(y_n)$ are close sequences then so are $(x_n+y_n)$ and $(x_n y_n).$ 
+\item[iv)] The set of close sequences of rationals has additive and multiplicative identities, additive inverses, but many close sequences fail to have multiplicative inverses.
+\end{enumerate}
+
+
+
+
+
+\item  Define $X$ to be the set of all close sequences of rational numbers. Then we define an equivalence relation on $X$ by 
+$(a_n)\sim (b_n)$ if $\displaystyle \lim_{n\longrightarrow \infty}|a_n-b_n|=0$.  Prove that this is indeed an equivalence relation.
+
+
+
+
+
+We let ${\mathcal R}$ denote the set of equivalences classes of close sequences of rationals and define addition and multiplication in ${\mathcal R}$ by
+
+\begin{eqnarray*}
+[(a_n)]+[(b_n)] & = & [(a_n+b_n)] \\
+{ } [(a_n)] [(b_n)] & = & [(a_n b_n)].
+\end{eqnarray*}
+
+
+
+Note that we can view $\bbQ$ as a subset of ${\mathcal R}$ by identifying a rational number $q$ with the equivalence class of the constant sequence, $[(q,q,q,.....)].$
+
+\item Prove that addition and multiplication are well-defined.
+
+\item
+Prove that ${\mathcal R}$ is a field.
+
+{\it Note: The field axioms should all be very routine, except for FA8.}
+\item
+We say that an equivalence class $[(a_n)]$ is {\em positive} and write $[(a_n)]>0,$ or $0<[(a_n)],$  if there is some $N\in\bbN$ and $\epsilon\in\bbQ,\epsilon>0,$ such that $a_n>\epsilon$ for all $n\geq N.$ We say that $[(a_n)]>[(b_n)]$ (or $[(b_n)]<[(a_n)]$),  if $[(a_n-b_n)]>0.$  Prove that $<$ is well-defined and that ${\mathcal R}$ is an ordered field with this ordering.
+
+\item 
+\begin{enumerate}
+\item[i)] Prove that ${\mathcal R}$ satisfies Axioms 1-3. 
+\item[ii)] Prove that if $x,y\in {\mathcal R}, x<y,$ there is some $z\in {\mathcal R}$ such that $x<z<y.$ 
+\item[iii)] Prove every nonempty bounded subset of ${\mathcal R}$ has a supremum.
+\item[iv)] Does ${\mathcal R}$ satisfy Axiom 4?
+\item[v)] Does ${\mathcal R}$ satisfy Axiom 5?
+\end{enumerate}
+
+{\em Hint for iii): Let $X$ be a bounded subset of ${\mathcal R}.$ Consider 
+$$Y=\{q\in\bbQ\mid [(q,q,q,\cdots)]\text{ is not an upper bound of }X\}.$$ 
+Construct a suitable sequence $(q_n)$ of points in $Y.$  }
+
+
+\item 
+What can you say about ${\mathcal R}$?
+\end{enumerate}
+\end{enumerate}
+
+
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+

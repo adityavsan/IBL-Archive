@@ -1,0 +1,985 @@
+\documentclass[11pt]{article}
+
+\usepackage{color}
+%\input{rgb}
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage[all]{xy}
+\usepackage[mathcal]{eucal}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+%----------Commands----------
+
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+
+
+
+
+%% bold math capitals
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+
+%% blackboard bold math capitals
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+%% script math capitals
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+
+
+\renewcommand{\phi}{\varphi}
+
+\renewcommand{\emptyset}{\O}
+
+\providecommand{\abs}[1]{\lvert #1 \rvert}
+\providecommand{\norm}[1]{\lVert #1 \rVert}
+
+
+\providecommand{\ar}{\rightarrow}
+\providecommand{\arr}{\longrightarrow}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+
+
+\DeclareMathOperator{\ext}{ext}
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+\newtheorem{axiom}{Axiom}
+
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+\newtheorem{warning}[theorem]{Warning}
+
+
+\numberwithin{equation}{subsection}
+
+
+%----------Title-------------
+
+
+%----------QED symbol and macros used in my journal work----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\s}{\sim}
+\providecommand{\eclass}[2]{\left[\frac{#1}{#2}\right]}
+
+\begin{document}
+
+\head{MATH 161, Autumn 2025\\  SCRIPT 3: Introducing a Continuum }
+
+
+
+
+This sheet introduces a continuum $C$ through a series of axioms.
+
+
+\setcounter{section}{3}   
+
+\begin{axiom} A continuum is a nonempty set $C$.  
+\end{axiom}
+
+We often refer to elements of $C$ as \emph{points}.
+
+
+\begin{definition}  Let $X$ be a set.  An \emph{ordering} on the set $X$ is a subset $<$ of $X \times X$, with elements $(x, y) \in <$ written as $x < y$, satisfying the following properties:
+
+\begin{itemize}
+\item[(a)] {\it (Trichotomy) }
+
+For all $x, y \in X$ exactly one of the following holds:
+ $x < y,\  y < x\   \text{or } x=y.$ 
+\item[(b)] {\it (Transitivity)} For all $x, y, z \in X$, if $x < y$ and $y < z$ then $x < z$.
+\end{itemize}
+\end{definition}
+
+
+\begin{remarks}
+\begin{enumerate}
+\item[a)]  In mathematics ``or'' is understood to be inclusive unless stated otherwise. So in a) above, the word ``exactly'' is needed.
+\item[b)] $x<y$ may also be written as $y>x.$
+\item[c)] By $x \leq y$, we mean $x < y$ or $x = y$;  similarly for $x \geq y$.
+\end{enumerate}
+\end{remarks}
+
+
+\begin{axiom}  A continuum $C$ has an ordering $<$.
+\end{axiom}
+
+
+
+\begin{definition}  If $A \subset C$ is a subset of $C$, then a point $a \in A$ is a \emph{first} point of $A$ if, for every element $x \in A$, either $a < x$ or $a = x$.  Similarly, a point $b \in A$ is called a \emph{last} point of $A$ if, for every $x \in A$, either $x < b$ or $x = b$.
+\end{definition}
+
+\begin{lemma}  If $A$ is a nonempty, finite subset of a continuum $C$, then $A$ has a first and last point.
+\end{lemma}
+\begin{proof}
+    Let $A$ be a nonempty, finite subset of $C$ with cardinality $n \ge 1$. Let $A=\{a_1, a_2, \dots, a_n\}$. Since a continuum has an ordering $<$ (Axiom 3.3), we can say for $i\in [n-1]$, $a_i$ is such that $a_i<a_{i+1}$.
+
+    We wll now assumme towards contradiction that there is no first point. Let $P(k)$, for $k\in [n]$, be the statement that $a_1, a_2,a_3,...,a_k\not \in A$. \\
+    The base case is $a_1\not \in A$. By the construction of $A$, $a_1<a_j$ for all $j\in [n]\setminus\{1\}$. If $A$ has no first point (as defined in Definition 3.2.3), then $a_1$ cannot be in $A$.\\
+    We can assume $P(k)$ is true, so $a_1, \dots, a_k \not\in A$. Based on this assumption and construction, $a_{k+1}$ is now the least value. If $A$ has no first point, it must be removed aswell. Therefore if the set $A$ has no least value, it must be empty, which contradicts the definition of $A$ as nonempty.
+
+    We wll now assumme towards contradiction that there is no last point. Let $P(k)$, for $k\in [n]$, be the statement that $a_n, a_{n-1},...,a_{n-k+1}\not \in A$. \\
+    The base case is $a_n\not \in A$. By the construction of $A$, $a_n>a_j$ for all $j\in [n-1]$. If $A$ has no last point, $a_n$ must not be in $A$.\\
+    We can assume $P(k)$ is true, and based on this assumption and construction, now $a_{n-k}$ is the last value, so it must be removed aswell. Therefore if the set $A$ has no last value, it must be empty, which contradicts the definition of $A$.
+\end{proof}
+
+
+\begin{theorem}  Suppose that $A$ is a set of $n$ distinct points in a continuum $C$, or, in other words, $A \subset C$ has cardinality $n$.  Then symbols $a_1, \dotsc, a_n$ may be assigned to each point of $A$ so that $a_1 < a_2 < \dotsm < a_n$, i.e. $a_i < a_{i + 1}$ for $1 \leq i \leq n - 1$.
+\end{theorem}
+\begin{proof}
+    We wll prove this by induction on $n$, the cardinality of $A$. The statement $P(n)$ is that a set $A$ such that $|A|=n$ can be assigned symbols $a_1, a_2\dots, a_n$ such that $a_1 < a_2 < \dots < a_n$.\\
+    
+    The base case is $P(1)$, so $|A|=1$. Let $x$ be any element in the continuum and $A = \{x\}$. We assign can $a_1 = x$, and all the elements have been assigned a value and therefore the base case is true.
+
+    We can assumme $P(n)$, that for any set $A'$ of $n$ distinct points, we can assign symbols $a'_1,a'_2, \dots, a'_n$ such that $a'_1 < a'_2 < \dots < a'_n$.
+
+    To prove the inductive step, $P(n+1)$, ;let $A$ be a set with $|A|=n+1$ distinct points. Since $A$ is a nonempty and finite subset of the continuum, $A$ has a first point. We wll assign this first point the symbol $a_1$. Now consider the set $A' = A \setminus \{a_1\}$. This set $A'$ has $n$ distinct points. Based on our assumption, we can label the points of $A'$ as $a_2, \dots, a_{n+1}$ such that $a_2 < a_3 < \dots < a_{k+1}$. By the definition of $a_1$ as the first point of $A$, $a_1 \le x$ for all $x \in A$. Since $a_2 \in A$, $a_1 \le a_2$. Because all points in $A$ are distinct, $a_1 \ne a_2$. By Trichotomy, since $a_1 \le a_2$ and $a_1 \ne a_2$, we must have $a_1 < a_2$. Therefore, $a_1 < a_2 < \dots < a_{n+1}$. This means the set $A$ with cardinality $n+1$
+\end{proof}
+
+
+\begin{definition}  If $x, y, z \in C$ and either (i) both $x < y$ and $y < z$ or (ii) both $z<y$ and $y<x,$ then we say that $y$ is \emph{between} $x$ and $z$.
+\end{definition}
+
+\begin{corollary}  Of three distinct points in a continuum, one must be between the other two.
+\end{corollary}
+\begin{proof}
+    Let $A$ be any subset of the continuum such that $|A|=3$. Based on theorem 3.4, these 3 points always meet the condition $a_1<a_2<a_3$, and $a_2$ is in the middle of the other 2 points, so it is true. 
+\end{proof}
+
+
+\begin{axiom} A continuum $C$ has no first or last point.
+\end{axiom}
+
+
+In the next exercise we show that the integers and the rationals both have orderings that satisfy Axioms 1-3.
+
+\begin{exercise}
+\begin{enumerate}
+\item[a)]  We define a relation $<$ on $\bbZ$ by $m<n$ if $n=m+c$ for some $c\in \bbN.$  Show that,
+$\bbZ,$ with the ordering $<,$ satisfies Axioms 1-3.
+\begin{proof}
+    By construction, $\bbZ$ is non empty so it satisfies axiom 1.\\
+
+    To prove axiom 2, we must show the ordering satisifies transitivity and trichotomy. Let us assume that $x,y,z\in \bbZ$. 
+
+    For trichotomy, let us first take the case of $x=y$. If $x=y$, then for any $k\in \N$, $x\not =y+k$, so $x>y$. And $x+k\not =y$, so $x<y$ either.\\ Now let us take the case $x>y$. Therefore, for some $k\in \N$, $x=y+k$. Therefore $x\not = y$ or for any $k'\in \N$, $x+k'\not =y$ either, so $x<y$. This case is the same as $y<x$, so trichotomy is true.
+
+    For transitivity, if $x<y$ and $y<z$, then for some $k,k'\in \N$, $x+k=y$ and $y+k'=z$. Let $a=k+k'$ and therefore $a\in \N$. We can say $z=x+k+k'=x+a$, so $z>a$ and transitivity is true.
+
+    To prove axiom 3, we must assume that there is a last or first point and show by contradiction that it is not true. Let $l,f\in \bbZ$ such that $l$ is the last point and $f$ is the first. If $l\in \bbZ$, then $l+1\in \bbZ$, and $l+1>l$,, which is a contradiction, so there is no last point. If $u\in \bbZ$, then $u-1\in \bbZ$, and $u-1<u$, which is a contradiction, so there is no first point.
+    
+\end{proof}
+ 
+
+\item[b)] Show that, for any $p=\left[\frac{a}{b}\right]\in\bbQ,$ there is some $(a_1,b_1)\in p$ with $0<b_1.$
+\begin{proof}
+We will split this proof into 2 cases based on the possible values of b.\\
+\textbf{Case 1:} $b > 0$ \\
+This case is trivial as it proves the theorem by the case assumption.\\
+\textbf{Case 2:} $b < 0$ \\
+Let $a_1 = -a$, \quad $b_1 = -b$. Since $b < 0$, we know $b_1 > 0$.\\
+We want to show $(a_1, b_1) \in \left[\frac{a}{b}\right]$. We know based on the reflexive nature of the relation that we have:
+$$a_1 b = (-a)b = -ab$$
+$$a b_1 = a(-b) = -ab$$
+Since $a_1 b = a b_1$, the pairs are in the same equivalence class, so $(-a,-b)\in \left[\frac{a}{b}\right]$.
+Therefore, we have proved the denominator of the equivalence class can always be positive.
+\end{proof}
+
+
+\item[c)] We define a relation $<_{\bbQ}$ on $\bbQ$ as follows. 
+For $p,q\in\bbQ,$ let $(a_1,b_1)\in p$ be such that $0<b_1,$ and let $(a_2,b_2)\in q$ be such that $0<b_2.$  Then we define $p<_{\bbQ} q$ if $a_1b_2<a_2 b_1.$ 
+Show that $<_{\bbQ}$ is a well-defined relation on $\bbQ.$
+\begin{proof}
+    Let $p, q \in \mathbb{Q}$. Based on this, we can declare the following variables:
+\begin{align}
+    (a_1, b_1), (a_1', b_1') \in p\\
+    (a_2, b_2), (a_2', b_2') \in q.
+\end{align}
+We want to show if $a_1 b_2 < a_2 b_1$ then $a_1' b_2' < a_2' b_1'$.
+
+We can multiply both sides of the assumed inequality by $b_1' b_2'$ to get $a_1 b_2 b_1' b_2' < a_2 b_1 b_1' b_2'$.\\
+Based on the construction of the variables, we know $a_1 b_1' = a_1' b_1 \text{ and } a_2 b_2' = a_2' b_2$.\\
+We can therefore rewrite the inequality to be $a_1' b_2 b_2' b_1' < a_2' b_2 b_1 b_1'$, and both sides cancel to $a_1' b_2' < a_2' b_1'$. 
+\end{proof}
+\begin{proof}
+    Let $p, q \in \mathbb{Q}$. We choose representatives where $b_1, b_2, b_1', b_2'$ are all positive integers.
+\begin{align*}
+    (a_1, b_1), (a_1', b_1') \in p \\
+    (a_2, b_2), (a_2', b_2') \in q.
+\end{align*}
+We want to show if $a_1 b_2 < a_2 b_1$ then $a_1' b_2' < a_2' b_1'$.
+
+We can multiply both sides of the assumed inequality $a_1 b_2 < a_2 b_1$ by $b_1' b_2'$ (which is positive) to get:
+$$ (a_1 b_2) (b_1' b_2') < (a_2 b_1) (b_1' b_2'). $$
+Based on the construction of the variables (equivalence), we know $a_1 b_1' = a_1' b_1 \text{ and } a_2 b_2' = a_2' b_2$.
+We can therefore rewrite the inequality to be:
+$$ (a_1' b_1) (b_2 b_2') < (a_2' b_2) (b_1 b_1'); $$
+$$ a_1' b_2' (b_1 b_2) < a_2' b_1' (b_1 b_2). $$
+Since $b_1 b_2$ is a positive integer, dividing by it means both sides cancel to $a_1' b_2' < a_2' b_1'$. 
+\end{proof}
+
+\item[d)] Show that $\bbQ,$ with the ordering $<_{\bbQ},$ satisfies Axioms 1-3.
+\begin{proof}The proof for each axiom is the following:\\
+    \textbf{Axiom 1:} $\mathbb{Q}$ is non-empty by construction.
+
+\textbf{Axiom 2:} \\
+\textbf{Trichotomy} 
+
+Let $p, q \in \mathbb{Q}$. Choose representatives $(a_1, b_1) \in p$ and $(a_2, b_2) \in q$ such that $b_1, b_2 > 0$.
+By trichotomy of $\Z$, we know exactly one of the following statements is true: 
+\[
+a_1 b_2 < a_2 b_1, \quad a_1 b_2 > a_2 b_1, \quad \text{or} \quad a_1 b_2 = a_2 b_1.
+\]
+This means the following statement is also true:
+\[
+\frac{a_1}{b_1}<\frac{a_2}{b_2},\quad \frac{a_1}{b_1} > \frac{a_2}{b_2}, 
+\quad\text{or} \quad \frac{a_1}{b_1} = \frac{a_2}{b_2}.
+\]
+Let $p, q \in \mathbb{Q}$ such that 
+\[
+p = \left[ \frac{a_1}{b_1} \right], \quad q = \left[ \frac{a_2}{b_2} \right]
+\]
+Therefore, for any equivalence class $p,q$
+\[ p > q, \quad p < q, \quad \text{or} \quad p = q
+\]
+
+\textbf{Transitivity:}
+
+Let $x, y, z \in \mathbb{Q}$. We choose representatives $(a_i, b_i)$ where $b_1, b_2, b_3 > 0$.
+We can assume $x < y$ and $y < z$ without a loss of generality. We want to show that $x<z$.
+Our assumptions mean $a_1 b_2 < a_2 b_1$ and $a_2 b_3 < a_3 b_2$.
+
+We can multiply both sides of $a_1b_2<a_2b_1$ by $b_3$ and $a_2 b_3 < a_3 b_2$ by $b_1$ to get the inequalities $a_1b_2b_3<a_2b_1b_3$ and $a_2 b_3 b_1 < a_3 b_2 b_1$. Both sides of the inequalities are integers, and based on the transitivity of $\Z$, we can therefore say $a_1 b_2 b_3 < a_3 b_2 b_1$.
+Since $b_2 > 0$, this cancels out to $a_1b_3<a_3b_1$, so $x<z$.
+
+\textbf{Axiom 3:} We will use 2 proofs by contradiction for this axiom.
+
+First assume towards contradiction $\mathbb{Q} \ \text{has a first point.}$
+\[
+\text{By that assumption there exists} \left[ \frac{a}{b} \right] \in \mathbb{Q} \ \text{such that for all} \ \left[ \frac{z}{y} \right] \in \mathbb{Q}, \ \left[ \frac{a}{b} \right] \leq \left[ \frac{z}{y} \right]. 
+\]
+We can write the equivalence class such that $b>0$.
+\[
+\text{Let} \left[ \frac{c}{d} \right] \in \Q \text{ such that} \left[ \frac{c}{d} \right] = \left[ \frac{a}{b} \right] + \left[ \frac{-1}{1} \right] = \left[ \frac{a - b}{b} \right].
+\]
+We check the ordering using the definition:
+\[
+\left[ \frac{a - b}{b} \right] <_{\mathbb{Q}} \left[ \frac{a}{b} \right] \text{ if and only if } (a-b)b < ab.
+\]
+Since $b$ is positive, we know that $a - b < a$.
+$b$ being positive means the statement
+\[
+a - b < a\text{ if and only if } (a - b)b < ab
+\]
+is also true.
+\[
+\text{Therefore }\left[ \frac{a - b}{b} \right] < \left[ \frac{a}{b} \right].
+\]
+And therefore $\left[ \frac{c}{d} \right]<\left[ \frac{a}{b} \right]$ is true, which means that this first point does not exist.
+
+
+\bigskip
+
+Now assume towards contradiction $\mathbb{Q} \ \text{has a last point.}$
+\[
+\text{By that assumption there exists} \left[ \frac{a}{b} \right] \in \mathbb{Q} \ \text{such that for all} \ \left[ \frac{z}{y} \right] \in \mathbb{Q}, \ \left[ \frac{a}{b} \right] \geq \left[ \frac{z}{y} \right]. 
+\]
+We can write the equivalence class such that $b>0$.
+\[
+\text{Let} \left[ \frac{c}{d} \right] \in \Q \text{ such that} \left[ \frac{c}{d} \right] = \left[ \frac{a}{b} \right] + \left[ \frac{1}{1} \right] = \left[ \frac{a + b}{b} \right].
+\]
+We check the ordering using the definition:
+\[
+\left[ \frac{a + b}{b} \right] >_{\mathbb{Q}} \left[ \frac{a}{b} \right] \text{ if and only if } (a+b)b > ab.
+\]
+Since $b$ is positive, we know that $a + b > a$.
+$b$ being positive means the statement
+\[
+a + b > a\text{ if and only if } (a + b)b > ab
+\]
+is also true.
+\[
+\text{Therefore }\left[ \frac{a + b}{b} \right] > \left[ \frac{a}{b} \right].
+\]
+And therefore $\left[ \frac{c}{d} \right]>\left[ \frac{a}{b} \right]$ is also true, so this last point does not exist.
+\end{proof}
+
+
+\end{enumerate}
+\end{exercise}
+
+\begin{definition} If $a,b\in C$ and $a < b$, then the set of points between $a$ and $b$ is called a \emph{region}, denoted by $\_{ab}$.  
+\end{definition}
+
+\begin{warning}  One often sees the notation $(a, b)$ for regions.  We will reserve the notation $(a, b)$ for ordered pairs in a product $A \times B$.  These are very different things.  
+\end{warning}
+
+\begin{theorem} If $x$ is a point of a continuum $C$, then there exists a region $\_{ab}$ such that $x \in \_{ab}$.
+\begin{proof}
+If $x$ is a point of a continuum $C$. Since a continuum has no last point, then for any $x$ there exists a point $b \in C$ such that $x<b$.
+    Similarly, since a continuum has no first point, there exists a point $a \in C$ such that $x>a$.
+    Since $a < x$ and $x < b$, this means $x$ is between $a$ and $b$, so $x\in \_{ab}$.
+\end{proof}
+
+\end{theorem}
+
+We now come to one of the most important definitions of this course:
+
+\begin{definition}
+Let $A$ be a subset of a continuum $C$.  A point $p$ of $C$ is called a \emph{limit point} of $A$ if every region $R$ containing $p$ has nonempty intersection with $A \setminus \{p\}$.  Explicitly, this means:
+\[
+\text{for every region $R$ with $p \in R$, we have $R \cap (A \setminus \{p \}) \neq \emptyset$.}
+\]
+\end{definition}
+
+Notice that we do not require that a limit point $p$ of $A$ be an element of $A$. We will use the notation $LP(A)$ to denote the set of limit points of $A.$ 
+
+\begin{theorem} If $A \subset B$, then $LP(A)\subset LP(B).$
+\begin{proof}
+Let $x \in LP(A)$. We must show that $x\in LP(B)$.\\
+Based on the definition of a limit point, for all $R$ such that $x \in R$, $ R \cap (A \setminus \{x\}) \neq \emptyset$. We must show for this same $x$, for all $R$ with $x \in R$, $R \cap (B \setminus \{x\}) \neq \emptyset$.\\
+Given some $R$ such that $x \in R$, there exists an element $a$ such that $a \in R$ and $a \in A \setminus \{x\}$.
+Since $A\subset B$, this implies $a \in R$ and $a \in B \setminus \{x\}$.
+Therefore, $a \in R \cap (B \setminus \{x\})$, which means $R \cap (B \setminus \{x\}) \neq \emptyset$.
+So if $x$ is a limit point of $A$, it is of $B$ as well. Therefore, $LP(A)\subset LP(B)$.
+\end{proof}
+
+\end{theorem}
+
+
+
+\begin{definition} If $\_{ab}$ is a region in a continuum $C$, then $C \setminus (\{a\} \cup \_{ab} \cup \{b\})$ is called the \emph{exterior} of $\_{ab}$ and is denoted by $\ext{\_{ab}}$.
+\end{definition}
+
+
+\begin{lemma} If $\_{ab}$ is a region in a continuum $C,$ then
+$$\ext{\_{ab}}=\{x\in C\mid x<a\}\cup\{x\in C\mid b<x\}.$$
+\begin{proof}
+    To make it easier to write, for a region $\_{ab}$ let $X=C \setminus (\{a\} \cup \_{ab} \cup \{b\})$ and $Y=\{x\in C\mid x<a\}\cup\{x\in C\mid b<x\}$. To show that $\ext{\_{ab}}= X=Y$, we must show $X\subset Y$ and $Y\subset X$. 
+    
+    First, let us prove $X\subset Y$. Let $d\in X$. Then $d\in C, d\notin \{a\},d\notin \{b\},d\notin \_{ab}$. Based on the fact that it must not be in the region $\_{ab}$, $d\not >a$(which means $d\leq a$) and $d \not < b$(which means $d\geq b$). We also know $d\neq a, d\neq b$, so by trichotomy, $d<a$ and $d>b$. Therefore, $d\in C \text{ and } (d<a \text{ or } d>b)$. This can be rewritten to $d\in C, d<a$ or $d\in C, d>b$, so $d\in \{x\in C\mid x<a\}\cup\{x\in C\mid b<x\}$. Therefore if $d\in X$, then $d\in Y$.
+
+    Now let us prove $Y\subset X$. Let $d\in Y$. Therefore, $d\in C, d <a$ or $d\in C, d>b$. This is equivalent to $d\in C$ and $d<a$ or $d>b$. The condition $d<a$ or $d>b$ is the same as $a\not \leq d\not \leq b$, so $d \not \in \{a\}$, $d \not \in \_{ab}$ or $d \not\in \{b\}$.  So $d\in C, d <a$ or $d\in C, d>b$ is the same as $d\in C, d\not \in \{a\},\_{ab},\{b\}$. Therefore, $d\in Y$ if $d\in X$.
+
+    This means $X=Y$, and since $\ext{\_{ab}}\stackrel{\text{def}}{=}X, \ext{\_{ab}}=Y$.
+\end{proof}
+\begin{proof}
+ To make it easier to write, for a region $\_{ab}$ let $X=C \setminus (\{a\} \cup \_{ab} \cup \{b\})$ and $Y=\{x\in C\mid x<a\}\cup\{x\in C\mid b<x\}$. To show that $\ext{\_{ab}}= X=Y$, we must show $X\subset Y$ and $Y\subset X$.
+
+ First, let us prove $X\subset Y$. Let $d\in X$.
+ By the definition of $X$, $d \in C$ and $d$ is not in $\_{ab}$, $\{a\}$, or $\{b\}$.Based on the fact that $d$ must not be in the region $\_{ab}$, by trichotomy, $d \leq a$ or $d \geq b$.
+We also know $d\neq a, d\neq b$, so this means $d<a$ or $d>b$.
+Therefore, $d\in C \text{ and } (d<a \text{ or } d>b)$, so $d\in Y$. Therefore if $d\in X$, then $d\in Y$.
+
+Now let us prove $Y\subset X$. Let $d\in Y$.
+Therefore, $d\in C \text{ and } (d <a$ or $d>b)$.
+    The condition $d<a$ or $d>b$ means $d$ is not in the set $\{a\} \cup \_{ab} \cup \{b\}$.
+So $d\in C \text{ and } d\not \in \{a\}\cup \_{ab}\cup \{b\}$. Therefore, $d\in X$. Thus, if $d\in Y$ then $d\in X$.
+
+This means $X=Y$, and since $\ext{\_{ab}}\stackrel{\text{def}}{=}X, \ext{\_{ab}}=Y$.
+\end{proof}
+
+\end{lemma}
+
+
+
+\begin{lemma}  No point in the exterior of a region is a limit point of that region.  No point of a region is a limit point of the exterior of that region.
+\begin{proof}
+There are two statements to be proved:
+\begin{enumerate}
+    \item $LP(\underline{ab}) \cap \ext(\underline{ab}) = \emptyset$
+    \item $LP(\ext(\underline{ab})) \cap \underline{ab} = \emptyset$
+\end{enumerate}
+
+\noindent \textbf{Proof of 1: No limit point of a region is in its exterior.}
+We will assume towards contradiction $x \in LP(\underline{ab}) \cap \ext(\underline{ab})$.
+Since $x \in \ext(\underline{ab})$, $x \notin \{a, b\}$ and $x \notin \underline{ab}$. Therefore, by the law of trichotomy, either $x < a$ or $x > b$.
+
+\textbf{Case 1: $x < a$.}
+Since $C$ is a continuum, there exists a point $a' \in C$ such that $ a'<x < a$.
+Construct the region $R = \underline{a'a}$. Since $x > a'$ and $x < a$, $x \in R$.
+For any $y \in R$, $y < a$. Since $\underline{ab} = \{z \in C \mid a < z < b\}$, it follows that $R \cap \underline{ab} = \emptyset$.
+Therefore $R \cap (\underline{ab} \setminus \{x\}) = \emptyset$.
+Since $x \in R$ and $R \cap (\underline{ab} \setminus \{x\}) = \emptyset$, $x$ cannot be a limit point of $\underline{ab}$. This contradicts the assumption $x \in LP(\underline{ab})$.
+
+\textbf{Case 2: $x > b$.}
+Since $C$ is a continuum, there exists a point $b' \in C$ such that $b < x< b' $.
+Construct the region $R = \underline{bb'}$. Since $b <x$ and $b' > x$, $x \in R$. 
+For any $y \in R$, $y > b$. Since $\underline{ab} = \{z \in C \mid a < z < b\}$, it follows that $R \cap \underline{ab} = \emptyset$.
+Therefore $R \cap (\underline{ab} \setminus \{x\}) = \emptyset$.
+Since $x \in R$ and $R \cap (\underline{ab} \setminus \{x\}) = \emptyset$, $x$ cannot be a limit point of $\underline{ab}$. This contradicts the assumption $x \in LP(\underline{ab})$.
+
+In both all, there is a contradiction. Therefore $x\notin LP(\underline{ab}) \cap \ext(\underline{ab})$ so $LP(\underline{ab}) \cap \ext(\underline{ab}) = \emptyset$.\\
+
+
+\noindent \textbf{Proof of 2: No point of a region is a limit point of its exterior.}
+We assume towards contradiciton $x \in LP(\ext(\underline{ab})) \cap \underline{ab}$.
+Since $x \in \underline{ab}$, the region $R = \underline{ab}$ contains $x$.
+For $x$ to be a limit point of $\ext(\underline{ab})$, the definition requires that for this region $R$:
+$$R \cap (\ext(\underline{ab}) \setminus \{x\}) \neq \emptyset$$
+Since $x \in \underline{ab}$, $x \notin \ext(\underline{ab})$ by definition, so $\ext(\underline{ab}) \setminus \{x\} = \ext(\underline{ab})$.
+The intersection becomes:
+$$R \cap \ext(\underline{ab}) = \underline{ab} \cap \ext(\underline{ab}) = \emptyset.$$
+Therefore, the intersection $\underline{ab} \cap \ext(\underline{ab}) = \emptyset$.
+Thus, $x$ is not a limit point of $\ext(\underline{ab})$, which contradicts the assumption.
+Therefore, $LP(\ext(\underline{ab})) \cap \underline{ab} = \emptyset$.
+\end{proof}
+
+\end{lemma}
+
+
+\begin{theorem}  If two regions have a point $x$ in common, their intersection is a region containing $x$.
+\begin{proof}
+Let $\underline{ab}$ and $\underline{cd}$ be two regions in $C$ with a common point $x$.
+Since $\underline{ab}$ and $\underline{cd}$ are both non-empty, we must have $a < b$ and $c < d$.
+Since $x$ is in both, we have $a < x < b$ and $c < x < d$.
+
+Let $e = \max\{a, c\}$ and $f = \min\{b, d\}$.
+Since $a < x$ and $c < x$, we have $e < x$.
+Since $x < b$ and $x < d$, we have $x < f$.
+Therefore, $e < f$, so $\underline{ef}$ is a region in $C$ containing $x$.
+
+We want to show that $\underline{ab} \cap \underline{cd} = \underline{ef}$.
+
+\noindent \textbf{1. Show $\underline{ab} \cap \underline{cd} \subset \underline{ef}$.}
+Let $y \in \underline{ab} \cap \underline{cd}$.
+By definition, $a < y < b$ and $c < y < d$.
+Since $y > a$ and $y > c$, $y$ must be greater than the maximum of $a$ and $c$: $y > \max\{a, c\} = e$.
+Since $y < b$ and $y < d$, $y$ must be less than the minimum of $b$ and $d$: $y < \min\{b, d\} = f$.
+Thus, $e < y < f$, so $y \in \underline{ef}$.
+
+\noindent \textbf{2. Show $\underline{ef} \subset \underline{ab} \cap \underline{cd}$.}
+Let $y \in \underline{ef}$. By definition, $e < y < f$.
+Since $e = \max\{a, c\}$, we have $a \leq e < y$ and $c \leq e < y$. Thus, $a < y$ and $c < y$.
+Since $f = \min\{b, d\}$, we have $y < f \leq b$ and $y < f \leq d$. Thus, $y < b$ and $y < d$.
+Since $a < y < b$, $y \in \underline{ab}$. Since $c < y < d$, $y \in \underline{cd}$.
+Therefore, $y \in \underline{ab} \cap \underline{cd}$.
+
+Since the two sets are subsets of each other, $\underline{ab} \cap \underline{cd} = \underline{ef}$.
+Since $x \in \underline{ef}$, the intersection is a region containing $x$.
+\end{proof}
+
+\end{theorem}
+
+\begin{corollary}  If $n$ regions $R_1, \dotsc, R_n$ have a point $x$ in common, then their intersection $R_1 \cap \dotsm \cap R_n$ is a region containing $x$.
+\begin{proof}
+We prove this by induction on the number of regions $n$.
+Let $P(n)$ be the statement: If $R_1, \dotsc, R_n$ are regions in $C$ that all have a common point $x$, then their intersection $R_1 \cap \dotsm \cap R_n$ is a region containing $x$.
+
+\noindent \textbf{Base Case ($n=1$):}
+The statement $P(1)$ is true by the contstruction of $R_1$.
+
+\noindent \textbf{Inductive Hypothesis:}
+Assume $P(k)$ is true for some $k \in \bbN$. That is, assume $R' = R_1 \cap \dotsm \cap R_k$ is a region containing $x$.
+
+\noindent \textbf{Inductive Step:}
+We want to show $P(k+1)$ is true. Consider $k+1$ regions $R_1, \dotsc, R_{k+1}$ with a common point $x$.
+Their intersection is:
+$$R_1 \cap \dotsm \cap R_{k+1} = (R_1 \cap \dotsm \cap R_k) \cap R_{k+1} = R' \cap R_{k+1}$$
+By the Inductive Hypothesis, $R'$ is a region containing $x$.
+By construction, $R_{k+1}$ is a region containing $x$.
+Since $R'$ and $R_{k+1}$ are two regions with a common point $x$, by Theorem 3.17, their intersection $R' \cap R_{k+1}$ is a region containing $x$.
+Thus, $P(k+1)$ is true.
+
+By the principle of mathematical induction, the intersection of $n$ regions with a common point is a region containing that point.
+\end{proof}
+
+\end{corollary}
+
+\begin{theorem}  Let $A, B$ be subsets of a continuum $C$.  Then  $LP(A \cup B)=LP(A)\cup LP(B).$
+\begin{proof}
+We will prove $LP(A \cup B)$ is a subset and a superset of $LP(A)\cup LP(B).$.
+
+\noindent \textbf{1. Show $LP(A)\cup LP(B)\subset LP(A\cup B)$.}
+Since $A \subset A \cup B$, by Lemma 3.13, $LP(A) \subset LP(A\cup B)$.
+Similarly, since $B \subset A \cup B$, $LP(B) \subset LP(A\cup B)$.
+Therefore
+$LP(A)\cup LP(B)\subset LP(A\cup B)$
+
+\noindent \textbf{2. Show $LP(A\cup B)\subset LP(A)\cup LP(B)$.}
+Let $x \in LP(A\cup B)$.
+By the definition of a limit point, for every region $R$ in $C$ such that $x \in R$, the intersection $R\cap ((A\cup B)\setminus \{x\}) \neq \emptyset$.
+We use the distributive property of set operations:
+$$ R\cap ((A\cup B)\setminus \{x\}) = (R\cap (A\setminus \{x\})) \cup (R\cap (B\setminus \{x\}))\neq \emptyset.$$
+Since the union on the is non-empty, at least one of the component intersections must be non-empty. That is, for every region $R$ containing $x$:
+$$ R\cap (A\setminus \{x\})\ne\emptyset \quad \text{or} \quad R\cap (B\setminus \{x\})\ne\emptyset $$
+If the first condition holds for every region $R$ containing $x$, then $x \in LP(A)$.
+If the second condition holds for every region $R$ containing $x$, then $x \in LP(B)$.
+Since $x$ must satisfy at least one of these conditions for every $R$, $x \in LP(A)$ or $x \in LP(B)$.
+Thus, $x \in LP(A) \cup LP(B)$.
+Therefore $LP(A\cup B)\subset LP(A)\cup LP(B)$.
+
+Since both inclusions hold, $LP(A \cup B)=LP(A)\cup LP(B)$.
+\end{proof}
+
+\end{theorem}
+
+
+
+\begin{corollary}
+Let $A_1, \dotsc, A_n$ be $n$ subsets of a continuum $C$.  Then  $p$ is a limit point of $(A_1 \cup \dotsm \cup A_n)$ if, and only if, $p$ is a limit point of at least one of the sets $A_k$.
+\begin{proof}
+We will do a proof by induction on $n$.
+Let $P(n)$ be the statement: $LP(\bigcup_{i=1}^n A_i) = \bigcup_{i=1}^n LP(A_i)$.
+The proposition is equivalent to the statement $p \in LP(\bigcup_{i=1}^n A_i) \text{ if and only if } p \in \bigcup_{i=1}^n LP(A_i)$, which is the definition of the equality $LP(\bigcup_{i=1}^n A_i) = \bigcup_{i=1}^n LP(A_i)$.
+
+\noindent \textbf{Base Case ($n=1$):}
+The statement $P(1)$ is true by construction of $A_1$.
+
+\noindent \textbf{Inductive Hypothesis:}
+Assume $P(n)$ is true for some $n \in \bbN$. That is, $LP(\bigcup_{i=1}^n A_i) = \bigcup_{i=1}^n LP(A_i)$.
+
+\noindent \textbf{Inductive Step:}
+We want to show $P(n+1)$ is true. Consider the union of $n+1$ sets:
+$$ LP(\bigcup_{i=1}^{n+1} A_i) = LP((\bigcup_{i=1}^n A_i) \cup A_{n+1}) $$
+Let $A' = \bigcup_{i=1}^n A_i$. Applying Theorem 3.19 to the union of $A'$ and $A_{n+1}$:
+$$ LP(A' \cup A_{n+1}) = LP(A') \cup LP(A_{n+1}) $$
+Applying the Inductive Hypothesis to $LP(A')$:
+$$ LP(A') \cup LP(A_{n+1}) = (\bigcup_{i=1}^n LP(A_i)) \cup LP(A_{n+1}) = \bigcup_{i=1}^{n+1} LP(A_i) $$
+Thus, $LP(\bigcup_{i=1}^{n+1} A_i) = \bigcup_{i=1}^{n+1} LP(A_i)$, which means $p$ is a limit point of $\bigcup_{i=1}^{n+1} A_i$ if, and only if, $p$ is a limit point of at least one of the sets $A_k$ for $1 \le k \le n+1$.
+
+By the principle of mathematical induction, the statement is true for all $n \in \mathbb{N}$.
+\end{proof}
+
+\end{corollary}
+
+
+
+\begin{theorem}  If $p$ and $q$ are distinct points of a continuum $C$, then there exist disjoint regions $R$ and~$S$ containing $p$ and $q$, respectively.
+\begin{proof}
+Let $p$ and $q$ be distinct points of a continuum $C$. Without loss of generality, assume $p < q$.
+
+\noindent \textbf{Case 1: There is a point $r \in C$ such that $p < r < q$.}
+Since $C$ has no first point, there exists $a \in C$ such that $a < p$.
+Since $C$ has no last point, there exists $b \in C$ such that $b > q$.
+We construct two regions: $R = \underline{aq}$ and $S = \underline{pb}$.
+$p \in R$ as $a < p < q$, and $q \in R$ as $p < q < b$. $q$ is not in $S$ as $S=\underline{rq}$ does not contain $q$. Let $b$ be such that $b>q$. Let $S=\underline{rb}$. Then $r<q<b$, so $q \in S$.
+To show the regions are disjoint, let $x\in \underline{ar} \cap \underline{rb}$.
+A point $x$ is in the intersection if $a < x < r$ and $r < x < b$.
+The condition $x < r$ and $x > r$ is impossible by trichotomy.
+Therefore, $\underline{ar} \cap \underline{rb} = \emptyset$, and $R$ and $S$ are disjoint regions containing $p$ and $q$, respectively.\\
+
+\noindent \textbf{Case 2: There is no point $r \in C$ such that $p < r < q$.}
+Since $C$ has no first or last point, there exist $a, b \in C$ such that $a < p$ and $b > q$.
+
+We construct two regions $R = \underline{a q}$ and $S = \underline{p b}$. $a<p<q$ and $p<q<b$, so $p\in R$ and $q\in S$. Let $x\in R\cap S$. Therefore $a<x<q$ and $p<x<b$, so $p<x<q$, and by the case assumption no such $x$ exists, so $R$ and $S$ are disjoint regions containing $p$ and $q$, respectively.
+\end{proof}
+
+\end{theorem}
+
+\begin{corollary}  A subset of a continuum $C$ consisting of one point has no limit points.
+\begin{proof}
+Let $A \subset C$ be a subset consisting of one point, $A=\{x\}$. We want to show $LP(A)=\emptyset$.
+We will assume towards contradiction $p \in LP(A)$.
+There are three cases of $p$ if it exists in $C$, but the proof for the last 2 are the same, so we can combine them:
+
+\noindent \textbf{Case 1: $p = x$.}
+If $x$ is a limit point of $A=\{x\}$, then for every region $R$ containing $x$, we must have $R \cap (A \setminus \{x\}) \neq \emptyset$.
+However, $A \setminus \{x\} = \{x\} \setminus \{x\} = \emptyset$.
+The intersection is $R \cap (A \setminus \{x\}) = R \cap \emptyset = \emptyset$.
+This contradicts the definition of a limit point, so $p\neq x$.
+
+\noindent \textbf{Case 2: $p < x$ or $p>x$.}
+By Theorem 3.21, there exist disjoint regions $R$ and $S$ containing $p$ and $x$, respectively, so $R \cap S = \emptyset$.
+For $p$ to be a limit point of $A=\{x\}$, $R \cap (A \setminus \{p\}) \neq \emptyset$
+Since $p \neq x$, $A \setminus \{p\} = \{x\}$.
+The condition becomes $R \cap \{x\} \neq \emptyset$. This means $x \in R$.
+However, $x \in S$, and since $R$ and $S$ are disjoint, $x \notin R$.
+This is a contradiction, so $p\not < x$ or $p\not > x$.
+
+Since $x\neq p, p\not < x$ or $p\not > x$, and by trichotomy any 2 elements in the continuum must meet one of these conditions, $p$ does exist, so $A$ does not have any limit points.
+\end{proof}
+
+\end{corollary}
+
+\begin{theorem} A finite subset $A$ of a continuum $C$ has no limit points.
+\begin{proof}
+We prove $LP(A)=\emptyset$ by induction on the cardinality of $A$, $n = |A|$.
+
+\noindent \textbf{Base Case ($n=1$):}
+If $|A|=1$, by Corollary 3.22, the set $A$ has no limit points. Thus $LP(A) = \emptyset$.
+
+\noindent \textbf{Inductive Hypothesis:}
+Assume the statement holds for some $n \in \mathbb{N}$. That is, if $|A'| = n$, then $LP(A') = \emptyset$.
+
+\noindent \textbf{Inductive Step:}
+We want to show the statement holds for $|A| = n+1$.
+Since $n \geq 1$, we can write $A$ as the union of two disjoint subsets, $A'$ and $B$, such that $|A'| = n$ and $|B| = 1$.
+Using the property of limit points of a union (Theorem 3.19):
+$$LP(A) = LP(A' \cup B) = LP(A') \cup LP(B).$$
+By the Inductive Hypothesis, $LP(A') = \emptyset$.
+By the Corollary 3.22, $LP(B) = \emptyset$.
+Substituting these into the equation:
+$$LP(A) = \emptyset \cup \emptyset = \emptyset.$$
+Thus, a finite set $A$ with $|A|=n+1$ has no limit points.
+
+By the principle of mathematical induction, any finite subset $A$ of a continuum $C$ has no limit points.
+\end{proof}
+
+\end{theorem}
+
+\begin{corollary}  If $A$ is a finite subset of a continuum $C$ and $x \in A$, then there exists a region $R,$ containing $x,$ such that $A \cap R = \{ x \}$.
+\begin{proof}
+Let $A$ be a finite subset of a continuum $C$. Since $A$ is finite, we can order its elements (where $n=|A|)$:
+$$A = \{a_1, a_2, \dotsc, a_n\} \text{ where } a_1 < a_2 < \dots < a_n.$$
+Let $x \in A$. Then $x = a_i$ for some $i \in [n]$. We must construct a region $R$ containing $x$ such that $R \cap A = \{x\}$.
+
+Assume $n=1$, $A=\{a_1\}$. $a_1$ is the only element in $A$, so $x=a_1$. Since $C$ has no first or last point, choose $a,b \in C$ such that $a < a_1<b$. The region $R=\underline{ab}$ satisfies $a < a_1 < b$, so $R \cap A = \{a_1\}= \{x\}$ as $a_1$ is the only element of $A$ so the Corollary is true for this assumption. Now we can assume $n>1$, and break this into 3 cases.
+
+\noindent \textbf{Case 1: $x = a_n$ (The last element in $A$).}
+Since $C$ has no last point, choose $b \in C$ such that $a_n<b$. We can construct the region $R = \underline{a_{n-1}b}$.
+Since $a_{n-1} < a_n < b$, $a_n \in R$.
+For any $a_k \in A$ to be in $R$, we require $a_{n-1} < a_k < b$. Since $a_n$ is the largest element in $A$, and $a_{n-1}$ is the point immediately preceding it, the only element satisfying this is $a_n$. Thus $R \cap A = \{a_n\} = \{x\}$.
+
+\noindent \textbf{Case 2: $x = a_1$ (The first element in $A$).}
+Since $C$ is a continuum, there exists a point $a \in C$ such that $a < a_1$.
+We can construct the region $R = \underline{aa_2}$.
+Since $a < a_1 < a_2$, $a_1 \in R$.
+For any $a_k \in A$ to be in $R$, we require $a < a_k < a_2$. Since $a_1$ is the smallest element in $A$, and $a_2$ is the point immediately succeeding it, the only element satisfying this is $a_1$. Thus $R \cap A = \{a_1\} = \{x\}$.
+
+\noindent \textbf{Case 3: $x = a_i$, where $i\in \bbN, 1<n<n$.}
+Construct the region $R = \underline{a_{i-1}a_{i+1}}$.
+Since $a_{i-1} < a_i < a_{i+1}$, $a_i \in R$.
+For any $a_k \in A$ to be in $R$, we require $a_{i-1} < a_k < a_{i+1}$. Since $a_{i-1}$ and $a_{i+1}$ are the elements immediately surrounding $a_i$ in the ordered set $A$, the only element satisfying this is $a_i$. Thus $R \cap A = \{a_i\} = \{x\}$.
+
+In all cases, we have constructed a region $R$ containing $x$ such that $A \cap R = \{x\}$.
+\end{proof}
+
+\end{corollary}
+
+
+\begin{theorem}  If $p$ is a limit point of $A$ and $R$ is a region containing $p$, then the set $R \cap A$ is infinite.
+\begin{proof}
+Assume towards contradiction $R \cap A$ is a finite set. Let $a,b$ be arbitrary elements of $C$ and $R=\underline{ab}$. Since $p \in LP(A)$, $R \cap (A \setminus \{p\}) \neq \emptyset$.\\
+
+Let $X = R \cap (A \setminus \{p\})$.
+Since $X$ is a subset of $R \cap A$, and $R \cap A$ is assumed to be finite, $X$ must also be a finite set.
+Since $X$ is non-empty and finite, we can assign symbols to its points, $x_1, \dots, x_n$, such that $x_1 < x_2 < \dots < x_n$.
+Since $X \subset \underline{ab}$, all elements of $X$ are between $a$ and $b$. Thus, $a < x_1 < \dots < x_n < b$.
+By the questions assumption, $p \in \underline{ab}$, but $p\not \in X$ by the construction of $X$.
+Based on this, there are three possible cases for the value of $p$.\\
+
+\noindent \textbf{Case 1: $a < p < x_1$.}
+We construct a new region $R' = \underline{ax_1}$.
+Since $a < p < x_1$, $p$ is in the region $R'$.
+Since $p \in LP(A)$, by definition, $R' \cap (A \setminus \{p\})\neq \emptyset$.
+Let $y \in R' \cap (A \setminus \{p\})$. $y \in R'$ implies $a < y < x_1$ and $y \in R$ (since $y < x_1 < b$, $a < y < b$, so $\underline{ax_1} \subset \underline{ab}$). Since $y \in R$ and $y \in (A \setminus \{p\})$, $y$ must be an element of $X$. But $y \in X$ implies $y \ge x_1$, because $x_1$ is the first point of $X$. This is a contradiction, as $y$ cannot satisfy both $y < x_1$ and $y \ge x_1$.
+Therefore, the intersection $R' \cap (A \setminus \{p\})$ must be empty, which contradicts $p \in LP(A)$.
+
+\noindent \textbf{Case 2: $x_n < p < b$.}
+We construct the region $R' = \underline{x_n b}$. Since $x_n < p < b$, $p \in R'$. Since $p \in LP(A)$, $R' \cap (A \setminus \{p\})\neq \emptyset$. Let $y \in R' \cap (A \setminus \{p\})$. $y \in R'$ implies $x_n < y < b$. This also implies $y \in R$ (since $a < x_n < y$, $a < y < b$, so $\underline{x_n b} \subset \underline{ab}$). Since $y \in R$ and $y \in (A \setminus \{p\})$, $y \in X$. But $y \in X$ implies $y \le x_n$, because $x_n$ is the last point of $X$. This is a contradiction, as $y$ cannot satisfy both $y > x_n$ and $y \le x_n$. Therefore, $R' \cap (A \setminus \{p\}) = \emptyset$, which contradicts $p \in LP(A)$.
+
+\noindent \textbf{Case 3: $x_i < p < x_{i+1}$ for some $i \in \{1, \dots, n-1\}$.}
+We construct the region $R' = \underline{x_i x_{i+1}}$. Since $x_i < p < x_{i+1}$, $p \in R'$. Since $p \in LP(A)$, $R' \cap (A \setminus \{p\})\neq \emptyset$. Let $y \in R' \cap (A \setminus \{p\})$. $y \in R'$ implies $x_i < y < x_{i+1}$. This also implies $y \in R$ (since $a < x_i < y < x_{i+1} < b$, so $\underline{x_i x_{i+1}} \subset \underline{ab}$). Since $y \in R$ and $y \in (A \setminus \{p\})$, $y \in X$. But $y \in X$ and $y > x_i$ implies $y \ge x_{i+1}$, because $x_{i+1}$ is the next point in the ordered set $X$ after $x_i$. This is a contradiction, as $y$ cannot satisfy both $y < x_{i+1}$ and $y \ge x_{i+1}$. Therefore, $R' \cap (A \setminus \{p\}) = \emptyset$, which contradicts $p \in LP(A)$.
+
+All possible cases for $p$ lead to a contradiction.
+Therefore, the initial assumption that $R \cap A$ is finite must be false. $R \cap A$ must be infinite.
+\end{proof}
+
+\end{theorem}
+
+\begin{exercise}  Find realizations of a continuum $(C, <)$.  That is, find concrete sets $C$ endowed with a relation $<$ satisfying all of the axioms (so far).  Are they the same?  What does ``the same'' mean here?
+\end{exercise}
+\bigskip
+
+\begin{center}
+{\em Additional Exercises}
+\end{center} 
+
+{\em In all exercises you are expected to prove your answer, unless explicitly stated otherwise.}
+
+\begin{enumerate}
+
+\item Show that for all $p,q\in \bbQ$ such that $p<_{\bbQ}q,$ there is some $r\in \bbQ$ with $p<_{\bbQ} r <_{\bbQ}q.$
+\begin{proof}
+Let $p = \eclass{a}{b}$. We can assume $b$ is a positive integer, $b > 0$.
+We are looking for an integer $n \in \mathbb{Z}$ (written as $n = \eclass{n}{1}$) such that $p <_{\mathbb{Q}} n$.
+By definition, $p <_{\mathbb{Q}} n$ is the same as the integer inequality $a \cdot 1 < n \cdot b$, or $a < n b$.
+
+\textbf{Case 1: $b = 1$}
+Let $p = \eclass{a}{1}$. Choose $n = a+1$.
+We check the inequality $p <_{\Q} n$:
+$$\eclass{a}{1} < \eclass{a+1}{1} \iff a \cdot 1 < (a+1) \cdot 1$$
+This simplifies to $a < a+1$, which is always true.
+
+\textbf{Case 2: $b > 1$}
+We split this into sub-cases based on the value of $a$.
+\begin{itemize}
+\item \textbf{Sub-case 2a: $a > 0$}
+Let $n = a$. We check the inequality $p <_{\Q} n$:
+$$\eclass{a}{b} < \eclass{a}{1} \iff a \cdot 1 < a \cdot b.$$
+Since $a > 0$, we can divide by $a$ to get $1 < b$. This is true by our case assumption $b > 1$.
+
+\item \textbf{Sub-case 2b: $a = 0$}
+Then $p = \eclass{0}{b}$. Let $n = 1$.
+We check the inequality $p <_{\Q} n$:
+$$\eclass{0}{b} < \eclass{1}{1} \iff 0 \cdot 1 < 1 \cdot b.$$
+This simplifies to $0 < b$. This is true since we assume $b > 1$.
+
+\item \textbf{Sub-case 2c: $a < 0$}
+Let $n = 0$. We check the inequality $p <_{\Q} n$:
+$$\eclass{a}{b} < \eclass{0}{1} \iff a \cdot 1 < 0 \cdot b.$$
+This simplifies to $a < 0$. This is true by our sub-case assumption.
+\end{itemize}
+
+In all possible cases, we have found an integer $n$ such that $p <_{\Q} n$.
+\end{proof}
+
+
+
+
+\item By identifying $n\in \bbZ$ with $[\frac{n}{1}]\in \bbQ$ we can think of $\bbZ$ as a subset of $\bbQ.$ 
+We shall write $n$ to mean $[\frac{n}{1}].$ Show that for all $p\in \bbQ,$ there is some 
+$n\in \bbZ$ such that $p<_{\bbQ} n.$
+
+
+
+
+\item
+
+
+\begin{definition}
+	Given two sets $A$ and $B$, we say that $A\subsetneq B$ if $A\subset B$ and $A\neq B$.
+\end{definition}
+
+For each set $X$ and subset $<_X \subset X\times X$, determine if $<_X$ is an ordering:
+\begin{enumerate}
+\item Let $X = \wp(\bbN)$ and $<_X = \{(A,B) \in \wp(\bbN)\times\wp(\bbN) | A \subset B\}$.
+\item Let $X = \big\{ \{x \in \bbN | x \leq n\} \in \wp(\bbN) | n \in \bbN \big\}$ and $<_X = \{ (A, B)\in X\times X | A \subsetneq B\}$.
+\item Let $X = \{ f \subset \bbN \times \bbN | f \text{ is a function}\}$ and $<_X = \{ (f,g) \in X\times X | f(n) < g(n) \text{ for all }n\in\bbN\}$.
+\item Let $X = \{ f \subset \bbN \times \bbN | f \text{ is a function}\}$ and $<_X = \{ (f,g) \in X\times X | f(n) \leq g(n) \text{ for all }n\in\bbN \text{ and there exists } n\in\bbN \text{ such that } f(n) < g(n)\}$.
+\end{enumerate}
+(For the purposes of this exercise, ``$<$'' means the usual ordering on $\bbN$, i.e. if $m,n\in\bbN$ then $m < n$ if and only if $n = m+k$ for some $k\in\bbN$.)
+
+\item
+	Which of the following pairs of a set and an ordering satisfy Axioms 1,2, and 3 (and are thus examples of a ``continuum'')?
+	\begin{enumerate}
+		\item[i)] $C_1 = \{[n] \in \mathcal{P}(\bbN) \mid n \in \bbN\cup\{0\}\}$, where, for $[n], [m] \in C_1$, we say $[n] <_{C_1} [m]$ if $[n] \subsetneq [m]$;
+		\item[ii)] $C_2 = \bbZ$, where $<_\bbZ$ is the usual ordering on $\bbZ$;
+		\item[iii)] $C_3 = \bbZ\times \bbN$, where, for $(a,b), (x,y) \in \bbZ\times\bbN$ we say that $(a,b) <_3 (x,y)$ if $a < x$ or if $a=x$ and $b < y$.
+	\end{enumerate}
+
+
+\item
+		Find, without proof, the exterior of each region.
+		\begin{enumerate}
+			\item Let $C_2$ and $<_\bbZ$ be as in Exercise 5.  Let $R = \underline{38}$.
+			\item Let $C_3$ and $<_3$ be as in Exercise 5.  Let $R = \underline{(-2,5)(-2,10)}$.
+			\item Let $C_3$ and $<_3$ be as in Exercise 5.  Let $R = \underline{(-2,5)(1,10)}$.
+		\end{enumerate}
+
+
+
+\item
+		Find the limit points of each region.
+		\begin{enumerate}
+			\item Let $C_2$ and $<_\bbZ$ be as in Exercise 5.  Let $R = \underline{38}$.
+			\item Let $C_3$ and $<_3$ be as in Exercise 5.  Let $R = \underline{(-2,5)(-2,10)}$.
+			\item Let $C_3$ and $<_3$ be as in Exercise 5.  Let $R = \underline{(-2,5)(1,10)}$.
+		\end{enumerate}
+
+
+ 
+
+\item Let $A$ and $B$ be realizations of the continuum, with orderings $<_A, <_B,$ respectively. We say that $A$ and $B$ are {\em isomorphic} if there is a bijection $f:A\longrightarrow B$ such that 
+$$a_1<_A a_2\Longrightarrow f(a_1)<_B f(a_2).$$
+Show that $\bbZ$ and $\bbQ$ (with the orderings given in Scripts 1 and 2) are realizations of the continuum that are {\em not} isomorphic.
+\begin{proof}
+Assume towards contradiction that $\mathbb{Z}$ and $\mathbb{Q}$ are isomorphic.
+Then there exists an order-preserving bijection $f: \mathbb{Z} \to \mathbb{Q}$.
+
+Consider the integers $0 \in \mathbb{Z}$ and $1 \in \mathbb{Z}$. We know $0 < 1$. Since $f$ is order-preserving, this implies $f(0) <_{\mathbb{Q}} f(1)$.
+
+Let $p = f(0)$ and $q = f(1)$. We have $p, q \in \mathbb{Q}$ with $p <_{\mathbb{Q}} q$.
+From Problem 1 there must exist some $r \in \mathbb{Q}$ such that $p < r < q$.
+This means $f(0) < r < f(1).$
+
+Since $f$ is a bijection, it must be surjective. Therefore, for this $r \in \mathbb{Q}$, there must exist some $k \in \mathbb{Z}$ such that $f(k) = r$.
+
+Substituting $f(k)$ for $r$, we have:
+$$f(0) < f(k) < f(1).$$
+
+Since $f$ is order-preserving, this implies:
+$$0 < k < 1.$$
+
+However, there is no integer $k$ between 0 and 1. This is a contradiction.
+Therefore, our initial assumption is false, and $\mathbb{Z}$ and $\mathbb{Q}$ are not isomorphic.
+\end{proof}
+
+
+
+
+
+\item
+Suppose that $R_1, R_2, \dots$ are regions in a continuum $C$ and that $x \in LP(\displaystyle \bigcup_{i=1}^\infty R_i)$.  Is it true that there exists $i \in \bbN$ such that $x \in LP(R_i)$?  Does this answer change if we add the additional hypothesis that there exists $k\in \bbN$ such that $x \in R_k$?
+
+\item Show that any continuum $C$ satisfying Axioms 1-3 is infinite and write $C$ as a union of regions in $C.$
+\begin{proof}
+    Assume towards contradiction that a continuum $C$ is finite.
+    If $C$ is finite, then there exists a bijection $f: [n] \to C$ for some $n \in \mathbb{N}$, where $[n]$ is a finite set.
+    
+    Since $C$ is ordered and $[n]$ is finite, there must be a maximum element in the image of $f$. That is, there exists some $m \in [n]$ such that for all other $m' \in [n]$, $m' \neq m$, $f(m') < f(m)$]. This $f(m)$ would be the last point in $C$.
+    
+    However, one of the axioms of a continuum is that it has no first or last point.
+    This means for $f(m) \in C$, there must exist some other $c \in C$ such that $f(m) < c$.
+    
+    Since $f$ is a bijection, this $c$ must be in the image of $f$. But this contradicts the fact that $f(m)$ was the greatest element in this image..
+    This $c$ cannot be in the image of $f$, because $f(m)$ is the maximum value in the image. This means $f$ is not surjective, which contradicts $f$ being a bijection.
+    
+    This contradiction shows our assumption is false. $C$ cannot be finite.
+    Therefore, $C$ must be infinite.
+
+    Suppose that for each $x \in C$, there exist $a_x, b_x, c_x, d_x \in C$ such that $a_x < b_x < c_x < d_x$. These values can exist as the continuum has no last point.
+    Then $C$ can be written as the union of regions:
+    $$C = \bigcup_{x \in C} (\_{a_x c_x} \cup \_{b_x d_x})$$
+\end{proof}
+
+
+
+
+\item  Prove that if $A\subset\bbZ,$ $A $ has no limit points.
+\begin{proof}
+Let $A \subset \mathbb{Z}$. Assume towards contradiction that there exists $x \in LP(A)$.
+By the definition of a limit point, for all regions $R$ in the continuum such that $x \in R$, $R \cap (A \setminus \{x\}) \neq \emptyset$.
+
+Since $x \in \mathbb{Z}$, we can construct the region $R = \_{a b}$ using $a = x-1$ and $b = x+1$.
+The region $R$ in $\mathbb{Z}$ is defined as $R = \{z \in \mathbb{Z} \mid x-1 < z < x+1\}$.
+ Since $x$ is an integer, the only integer $z$ that satisfies this inequality is $x$ itself.
+Therefore, $R = \{x\}$.
+For $x$ to be a limit point of $A$, the definition requires that for this region $R$:
+$$R \cap (A \setminus \{x\}) \neq \emptyset.$$
+
+However, substituting $R = \{x\}$, the intersection becomes:
+$$\{x\} \cap (A \setminus \{x\}) = \emptyset.$$
+
+This result contradicts the requirement that the intersection be non-empty.Since we found a region $R$ containing $x$ whose intersection with $A \setminus \{x\}$ is empty, $x$ cannot be a limit point of $A$.
+Since $x$ was an arbitrary point, no subset $A \subset \mathbb{Z}$ has a limit point.
+\end{proof}
+
+
+
+
+\item Let $i^2=-1$ and define $\bbZ [i]=\{a+bi\mid a,b\in\bbZ\}.$ Define an ordering on $\bbZ[i]$ by $a+bi<c+di$ if, and only if,
+either $a<c,$ or $a=c$ and $b<d.$
+\begin{enumerate}
+\item Prove that $<$ is indeed an ordering. (So you must verify the properties in Definition 3.1. Note that you may assume the usual properties of $\bbZ$ - see Script 0 for full details.)
+\item Prove that, with this ordering, $\bbZ[i]$ satisfies Axioms 1,2 and 3, so is a realization of the continuum as defined so far. 
+
+
+
+\end{enumerate}
+
+
+
+
+\end{enumerate}
+
+
+\end{document}

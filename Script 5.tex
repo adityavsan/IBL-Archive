@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+
+\usepackage{color}
+%\input{rgb}
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage[mathcal]{eucal}
+\usepackage[all]{xy}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+%----------Commands----------
+
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+
+
+
+
+%% bold math capitals
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+
+%% blackboard bold math capitals
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+%% script math capitals
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+
+
+\renewcommand{\phi}{\varphi}
+
+\renewcommand{\emptyset}{\O}
+
+\providecommand{\abs}[1]{\lvert #1 \rvert}
+\providecommand{\norm}[1]{\lVert #1 \rVert}
+
+
+\providecommand{\ar}{\rightarrow}
+\providecommand{\arr}{\longrightarrow}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+
+
+\DeclareMathOperator{\ext}{ext}
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+\newtheorem*{axiom4}{Axiom 4}
+
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newtheorem{exercise*}{Exercise 3.26}
+
+\numberwithin{equation}{subsection}
+
+
+%----------Title-------------
+
+\newcommand{\hide}[1]{{\color{red} #1}} 
+\newcommand{\com}[1]{{\color{blue} #1}} 
+\newcommand{\meta}[1]{{\color{green} #1}} 
+%----------QED symbol and macros used in my journal work----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+
+\head
+{MATH 161, Autumn 2025\\ SCRIPT 5: Connectedness and Boundedness} 
+
+
+
+
+
+\setcounter{section}{5}   
+
+
+
+We introduce a new axiom for a continuum $C$ and derive many interesting properties from it.  From now on, we will always assume that $C$ satisfies axiom 4 (as well as axioms 1,2 and 3).
+
+\medskip
+
+\begin{axiom4}
+A continuum is connected.
+\end{axiom4}
+
+
+
+\begin{theorem}
+The only subsets of a continuum $C$ that are both open and closed are $\emptyset$ and~$C$.
+\begin{proof} This proof is 2 parts.
+
+\textbf{1. Show $\emptyset$ and $C$ are open and closed.}\\
+$\emptyset$: By Theorem 4.2, $\emptyset$ is closed. The complement $C \setminus \emptyset = C$ is also closed (Theorem 4.2). Since the complement of $\emptyset$ is closed, $\emptyset$ is open.\\
+$C$: $C$ is closed. Its complement $C \setminus C = \emptyset$ is also closed. Since the complement of $C$ is closed, $C$ is open.
+
+\textbf{2. Show no other set is both open and closed.}\\
+We assume towards contradiction that there exists a subset $A \subset C$ such that $A \neq \emptyset$ and $A \neq C$, and $A$ is both open and closed.
+Since $A$ is open and $A \neq \emptyset$, $C \setminus A$ must be closed.
+Since $A$ is closed and $A \neq C$, $C \setminus A$ must be open.
+Thus, $A$ and $C \setminus A$ are both non-empty, disjoint, and open subsets whose union is $C$.
+This means $C$ is a disconnected continuum.
+Therefore, no such set $A$ exists.
+\end{proof}
+
+\end{theorem}
+
+
+\begin{corollary}  Every region is infinite.
+\begin{proof}
+\noindent Let $R = \underline{ab}$ be an arbitrary region.
+We assume towards contradiction that $R$ is finite. We have proved that any finite subset of the continuum has no limit points(3.23), so $LP(R)=\emptyset$. This means $R$ is closed as $\emptyset\subset R$. However, we have proved that every region must be open(4.10), so this is a contradiction as then we have a clopen set which is not $C$ or $\emptyset$. Therefore, a region cannot be finite.
+\end{proof}
+
+\end{corollary}
+
+\begin{corollary}  Every point of $C$ is a limit point of $C$.  
+\begin{proof}
+\noindent Let $x \in C$. We want to show $x \in LP(C)$.
+Let $R = \underline{ab}$ be any region containing $x$, so $a < x < b$.
+For $x$ to be a limit point of $C$, the definition requires that $R \cap (C \setminus \{x\}) \neq \emptyset$.
+By Theorem 4.23, since $a < x$, there exists a point $r \in C$ such that $a < r < x$.
+Since $r$ is in $C$ and $a < r < x < b$, $r$ is in the region $R$.
+Since $r \neq x$, we have $r \in R \cap (C \setminus \{x\})$.
+Therefore, $R \cap (C \setminus \{x\}) \neq \emptyset$, and $x$ is a limit point of $C$.
+\end{proof}
+
+\end{corollary}
+
+\begin{corollary}  Every point of the region $\_{ab}$ is a limit point of $\_{ab}$.
+\begin{proof}
+\noindent Let $x \in \underline{ab}$. We want to show $x \in LP(\underline{ab})$.
+Let $R = \underline{a'b'}$ be any region containing $x$.
+For $x$ to be a limit point of $\underline{ab}$, $R \cap (\underline{ab} \setminus \{x\}) \neq \emptyset$.
+Since $x \in R$, we have $a' < x < b'$.\\
+If $a'<a$, then there exists an $r$ such that $a'<a<r<x$.\\
+If $a<a'$, then there exists an $r$ such that $a<a'<r<x$.\\
+In both cases $r \neq x$, we have $r \in R \cap \_{ab}\setminus \{x\}$.
+Therefore, $R \setminus \{x\} \neq \emptyset$, and $x$ is a limit point of $\underline{ab}$.
+\end{proof}
+
+\end{corollary}
+
+
+
+
+We will now introduce boundedness.   The first definition should be intuitively clear.  The second is subtle and powerful. Note that for these definitions and Exercises 5.7-5.9 we only need the continuum to satisfy Axioms 1-3.
+
+
+\begin{definition}  Let $X$ be a subset of $C$.  A point $u$ is called an \emph{upper bound} of $X$ if for all $x \in X$, $x \leq u$.  A point $l$ is called a \emph{lower bound} of $X$ if for all $x \in X$, $l \leq x$.  If there exists an upper bound of $X$, then we say that $X$ is \emph{bounded above}.  If there exists a lower bound of $X$, then we say that $X$ is \emph{bounded below}.  If $X$ is bounded above and below, then we simply say that $X$ is \emph{bounded}.
+\end{definition}
+
+
+\begin{definition}  Let $X$ be a subset of $C$.  We say that $u$ is a \emph{least upper bound} of $X$ and write $u = \sup X$ if:
+\begin{enumerate}
+\item  $u$ is an upper bound of $X$, and
+\item  if $u'$ is an upper bound of $X$, then $u \leq u'$.
+\end{enumerate}
+We say that $l$ is a \emph{greatest lower bound} and write $l = \inf X$ if:
+\begin{enumerate}
+\item $l$ is a lower bound of $X$, and
+\item if $l'$ is a lower bound of $X$, then $l' \leq l$.
+\end{enumerate}
+\end{definition}
+
+\noindent The notation $\sup$ comes from the word \emph{supremum}, which is another name for least upper bound.  The notation $\inf$ comes from the word \emph{infimum}, which is another name for greatest lower bound.
+
+\begin{exercise}  If $\sup X$ exists, then it is unique, and similarly for $\inf X$.
+\end{exercise}
+
+\begin{exercise} If $X$ has a first point $L,$ then $\inf X$ exists and equals $L.$ Similarly, if $X$ has a last point $U,$ then $\sup X$ exists and equals $U.$
+\end{exercise}
+
+
+\begin{exercise} For this exercise, we assume that $C=\bbR.$ Find $\sup X$ and $\inf X$ for each of the following subsets
+of $\bbR,$ or state that they do not exist. You need not give proofs.
+\begin{enumerate}
+\item $X=\bbN$
+\item $X=\bbQ$
+\item $X=\{\frac1n\mid n\in\bbN\}$
+\item $X=\{x\in\bbR\mid 0<x<1\}$
+\item  $X=\{3\}\cup \{x\in\bbR\mid -7\leq x\leq -5\}$ 
+\end{enumerate}
+\end{exercise}
+
+
+
+The following lemma is extremely useful when dealing with suprema; an analogous statement can be made for infima.
+\begin{lemma} Let $C$ satisfy Axioms 1-3.
+\label{lem1}
+Suppose that $X$ is a subset of $C$ and $s = \sup X$ exists.
+If $p<s$, then there exists an $x\in X$ such that $p < x \le s$.
+\end{lemma} 
+
+
+\begin{theorem} Let $C$ satisfy Axioms 1-3, but not necessarily Axiom 4. Suppose also that all regions of  $C$ are nonempty. Let $a < b$.  The least upper bound and greatest lower bound of the region $\_{ab}$ are:
+\[
+\sup \_{ab} = b \quad \text{and} \quad \inf \_{ab} = a.
+\]
+\end{theorem}
+
+
+
+
+\begin{lemma} Let $C$ satisfy Axioms 1-3.
+Let $X$ be a subset  of $ C$ and suppose  $\sup X$ exists. Then $\sup X\in \overline{X}.$ Similarly, $\inf X\in \overline{X}.$
+\end{lemma} 
+
+
+\begin{corollary}  Let $C$ satisfy Axioms 1-3, but not necessarily Axiom 4. Suppose also that all regions of  $C$ are nonempty.  Then both $a$ and $b$ are limit points of the region $\underline{ab}$.
+\end{corollary}
+
+Let $[a, b]$ denote the closure $\overline{\_{ab}}$ of the region $\_{ab}$.  
+
+\begin{corollary} Let $C$ satisfy Axioms 1-3, but not necessarily Axiom 4. Suppose also that all regions of  $C$ are nonempty. Then  $[a, b] = \{x \in C \mid a \leq x \leq b  \}$.
+\end{corollary}
+
+
+
+\begin{lemma}  Let $C$ satisfy Axioms 1-3, $X \subset C$ and define:
+\[
+\Psi(X) = \{ x \in C \mid \text{$x$ is not an upper bound of $X$} \}.
+\]
+Then $\Psi(X)$ is open.
+Define:
+\[
+\Omega(X) = \{ x \in C \mid \text{$x$ is not a lower bound of $X$} \}.
+\]
+Then $\Omega(X)$ is open.
+\end{lemma}
+
+
+\begin{theorem}  Suppose that $C$ satisfies Axioms 1-4 and $X\subset C$ is nonempty and bounded above. Then $\sup X$ exists. Similarly, if $X$ is nonempty and bounded below, then $\inf X$ exists.
+\end{theorem}
+
+\begin{corollary} Suppose that $C$ satisfies Axioms 1-4. Then every nonempty closed and bounded set has a first point and a last point.
+\end{corollary}
+
+
+\begin{exercise}  Is this true for $\mathbb{Q}$? More explicitly, is it true that in $\bbQ,$ every nonempty closed and bounded set has a first point and a last point?
+\end{exercise}
+\newpage
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+\begin{enumerate}
+\item
+For this exercise, we assume that $C=\bbR.$ Find $\sup X$ and $\inf X$ for each of the following subsets
+of $\bbR,$ or state that they do not exist. You should give proofs.
+\begin{enumerate}
+\item $X=\{-2^n\mid n\in \bbN\}$
+\item $X=\{ x\mid  a\leq x\leq b\}$
+\item $X=\{-1\}\cup\{\frac{1}{n}\mid n\in\bbN\}$
+\item $X=\bigcup_{k\geq 0}\{\frac{k}{n}\mid n\in\bbN\}.$
+\end{enumerate}
+
+
+\item Prove that if $A,B$ are subsets of a continuum $C$ and $a\leq b,$ for all $a\in A,b\in B,$ then
+$$\sup A \leq \inf B.$$
+\begin{proof}
+        First, let us assume that $A\cap B\neq \emptyset$. We will now prove that this is a singleton. From the case assumption, we know there exists $c\in A\cap B$. Let us assume towards contradiction there exists a $c'\in A\cap B$ such that $c'\neq c$. $c,c'\in A, B$, so for all $a\in A$ and $b\in B$, $a\leq c\leq b$ and $a\leq c'\leq b$, so $c'\leq c \leq c'$, so $c'=c$.\\
+        As for all $a\in A, b\in B, a\leq b$, then all $b\in B$ is an upper bound of $A$ and all $a\in A$ is a lower bound of $B$. Therefore, $c=\sup A=\inf B$ in this case.
+        The second case is that $A\cap B=\emptyset$ and are disjoint. Therefore, for all $a\in A, b\in B, a<b$ as $a\neq b$. There exists a $c\in C$ such that for all $a\in A, b\in B$ there is a $a<c<b$. This $c$ is a last point of $A$ and a first point of $B$. However, there exists an $a',b'\in C$ such that $a<a'<c<b'<b$, and $a'$ is a last point of $A$ and $b'$ is a first point of $B$, so any $\sup A$ or $\inf B$ must be such that $\sup A\leq a'<b'\leq \inf B$, so $\sup A< \inf B$. 
+    \end{proof}
+
+
+
+
+
+
+
+\item
+	Let $a,b \in C$ with $a < b$.  Show that $\underline{ab}$ is a continuum.
+\begin{proof}
+    \noindent To show that $R = \underline{ab}$ is a continuum, we must prove the four axioms hold for $R$.
+    
+    \noindent \textbf{Axiom 1: $R$ is non-empty.}
+    Since $C$ is a continuum and $a < b$, there exists $x \in C$ such that $a < x < b$. Thus, $x \in \underline{ab}$, so $R$ is non-empty.
+    
+    \noindent \textbf{Axiom 2: $R$ is ordered.}
+    Since $R \subset C$, and $C$ is ordered, any $x,y,z\in R$ will follow the same trichotomy and transistivity as they are also elements in $C$.
+    
+    \noindent \textbf{Axiom 3: $R$ has no first or last point.}
+    We assume towards contradiction that $R$ has a last point $l \in R$.
+    Since $l \in \underline{ab}$, we have $a < l < b$.
+    Since $C$ is connected, there exists $l' \in C$ such that $a<l < l' < b$. Therefore $l' \in \underline{ab} = R$. Since $l' \in R$ and $l' > l$, $l$ cannot be the last point of $R$. This is a contradiction.
+    
+    We assume towards contradiction that $R$ has a first point $f \in R$.
+    Since $f \in \underline{ab}$, we have $a < f < b$.
+    Since $C$ is connected, there exists $f' \in C$ such that $a<f' < f < b$. Therefore $f' \in \underline{ab} = R$. Since $f' \in R$ and $f' < f$, $f$ cannot be the first point of $R$. This is a contradiction.
+    
+    \noindent \textbf{Axiom 4: $R$ is connected.}
+    Let us assume towards contradiction there exist 2 open sets, $A,B\subset \underline{ab}$ such that $A\cap B=\emptyset$ and $A\cup B=\underline{ab}$. To prove these sets do not exist, we can use them to construct open sets $X, Y\subset C$ such that $X\cap Y=\emptyset$ and $X\cup Y=C$.
+    
+    To do this we will choose 2 elements $a_0\in A$ and $b_0\in B$. Without loss of generality we can assume $a_0<b_0$. Construct the region $\underline{a_0b_0}$. Since $A$ and $B$ are open sets, there exists a region $R_a$ such that $a_0\in R_a\subset A$ and a region $R_b$ such that $b_0\in R_b\subset B$.
+    The intersection of the sets $\underline{a_0b_0}\cap A$ and $\underline{a_0b_0}\cap B$ are open as any region is open and the intersection of 2 open regions is also open (4.17).
+    
+    Now, we can construct the sets:
+    $$ X=\{x\in C\mid x<a_0\}\cup R_a \cup (\underline{a_0b_0}\cap A) $$
+    $$ Y=\{x\in C\mid x>b_0\}\cup R_b \cup (\underline{a_0b_0}\cap B) $$
+    These are the union of 3 open sets, so $X$ and $Y$ are open (3.16). They are disjoint by construction.
+    We check their union. $X$ covers everything less than $a_0$ and the portion of $R$ in $A$. $Y$ covers everything greater than $b_0$ and the portion of $R$ in $B$. Since $A \cup B = R$, any point between $a_0$ and $b_0$ must be in $A$ or $B$. Thus $X \cup Y$ makes up the complete continuum $C$.
+    Since $X$ and $Y$ are disjoint, non-empty open sets whose union is $C$, $C$ is disconnected. This contradicts the fact that $C$ is a continuum.
+    Therefore, $R$ is connected.
+    
+    Since all four axioms hold, $R = \underline{ab}$ is a continuum.
+\end{proof}
+
+	
+
+
+\item
+Assume that $C$ satisfies Axioms 1,2 and 3. Do not assume that $C$ satisfies Axiom 4. Suppose also that
+\begin{enumerate}
+\item every nonempty subset $X$ of $C$ that is bounded above has a supremum 
+\item all regions of $C$ are nonempty.
+\end{enumerate}
+Show that $C$ is connected. 
+
+{\it Hint: Argue by contradiction. }
+\end{enumerate}
+
+
+
+
+
+
+
+\end{document}

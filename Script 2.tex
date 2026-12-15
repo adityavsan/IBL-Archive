@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage[all]{xy}
+\usepackage[mathcal]{eucal}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+%----------Commands----------
+
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+
+
+
+
+%% bold math capitals
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+
+%% blackboard bold math capitals
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+%% script math capitals
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+
+\newcommand{\fr}[2]{\frac{\underline{#1}}{#2}}
+
+
+\renewcommand{\phi}{\varphi}
+
+\renewcommand{\emptyset}{\O}
+
+\providecommand{\abs}[1]{\lvert #1 \rvert}
+\providecommand{\norm}[1]{\lVert #1 \rVert}
+
+
+\providecommand{\ar}{\rightarrow}
+\providecommand{\arr}{\longrightarrow}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+
+
+\DeclareMathOperator{\ext}{ext}
+
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+\newtheorem*{axiom4}{Axiom 4}
+
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+
+\newcommand{\set}[1]{\left\lbrace #1 \right\rbrace}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\st}{\ |\ }
+\newcommand{\Hskip}{\vspace{0.7in}}
+\numberwithin{equation}{subsection}
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+
+
+%----------QED symbol and macros used in my journal work----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+\providecommand{\s}{\sim}
+\providecommand{\eclass}[2]{\left[\frac{#1}{#2}\right]}
+\providecommand{\Qadd}{+_\bbQ}
+\providecommand{\Qmult}{\cdot_\bbQ}
+
+\begin{document}
+
+\head{MATH 161, Autumn 2025\\ SCRIPT 2: The Rationals} 
+
+
+
+
+
+%%---  sheet number for theorem counter
+\setcounter{section}{2}   
+
+
+Note that all of the following proofs should be straightforward consequences of properties of the integers; you should be sure to make it clear what facts about the integers you are using. 
+See Script 0 for a list of the defining properties of $\bbZ$. 
+
+ 
+\begin{definition}
+Let $X$ be a nonempty set. A {\em relation} $R$ on $X$ is a subset of $X\times X.$ The statement $(x,y)\in R$ is read as `$x$ is related to $y$ by the relation $R,$' and is often denoted $x\sim y.$ \medskip
+
+\noindent A relation is {\em reflexive} if $x\sim x$ for all $x\in X.$\\
+A relation is {\em symmetric} if $y\sim x$ whenever $x\sim y.$\\
+A relation is {\em transitive} if  $x\sim z$ whenever $x\sim y$ and $y\sim z.$ \\
+A relation is an {\em equivalence relation} if it is reflexive, symmetric and transitive.\medskip
+\end{definition}
+
+\begin{exercise}\label{equivclassex}
+Determine which of the following are equivalence relations.
+\begin{enumerate}
+\item[a)] Any set $X$ with the relation $=.$ So $x\sim y$ if and only if $x=y.$
+\begin{proof}
+    For all $x\in X$, $x=x$ so $x\s x$ therefore it is reflexive.\\
+    $y=x$ if and only if $x=y$, so $x\s y$ if and only if $y\s x$ so it is symmetrical.\\
+    If $x\s y$ and $y \s z$, then $x=y=z$ so $x=z$ and therefore $x\s z$ so it is transitive.\\
+    Therefore, this is an equivalence relation.
+\end{proof}
+
+\item[b)] $\mathbb{Z}$ with the relation $<.$
+\begin{proof}
+    For the relation to be reflexive, for all $x\in \bbZ$, $x\s x$, so $x<x$, but $x=x$ so this cannot be true, and therefore it is not an equivalence relation.
+\end{proof}
+ 
+\item[c)] Any subset $X $ of $\mathbb{Z}$ with the relation $\leq.$ So $x\sim y$ if and only if $x\leq y.$
+\begin{proof}
+    If the relationship is not symmetric, it is not an equivalence class. For $x,y\in X$, such that $x\s y$ then $x\leq y$ then $y>x$ or $y=x$. If $y>x$, then $x\geq y$ is not possible, so $y\s x$ is not true and it is not symmetric.
+\end{proof}
+ 
+\item[d)] $X=\mathbb{Z}$ with $x\sim y$ if and only if $y-x$ is divisible by 5.
+\begin{proof}
+    For all $x \in X, x\s x$ as $x-x=0$, which is divisible by 5 therefore it is reflexive.\\ For some $x,y \in X$, if $x\s y$ then $\frac{y-x}{5}=z$ where $z$ is an integer. Then $\frac{x-y}{5}=-z$, so $x-y$ is also divisible by 5, and therefore $y\s x$ and it is symmetric.\\ If $x\s y$ and $y \s z$, then for some integers $z, z'$,$\frac{y-x}{5} = z$ and $\frac{z-y}{5} = z'$. We can then compute $\frac{z-y}{5}-\frac{x-y}{5}=\frac{z-x}{5}=z'-z$. Therefore, $z-x$ is divisible by 5, so $x\s z$, and it is transitive.\\Therefore, this relation is an equivalence.
+\end{proof}
+
+\item[e)]  $X=\{(a,b)\mid a,b\in \mathbb{Z}, b\neq 0\}$ with the relation $\sim$ defined by
+$$(a,b)\sim (c,d)\hspace{10pt}\mbox{if and only if}\hspace{10pt}ad=bc.$$
+\begin{proof}
+    For all $(a,b) \in X$, $ab=ab$ so $ab\s ab$ and therefore it is reflexive.\\
+    For any $(a,b), (c,d)\in X$, if $(a,b)\s (c,d)$ then $ad=bc$ which can be written as $cb=da$, so $(c,d)\s (a,b)$, so it is symmetric.\\
+    For any $(a,b), (c,d), (e,f) \in X$, if $(a,b)\s (c,d)$ and $(c,d)\s (e,f)$ then $ad=bc$ and $cf=de$, so $\frac{c}{d}=\frac{a}{b}$ and $\frac{c}{d}=\frac{e}{f}$, so $\frac{a}{b}=\frac{e}{f}$. If this is true, then $af=be$ so $(a,b)\s (e,f)$ so it is transitive.\\
+    Therefore this is an equivalence relation.
+\end{proof}
+
+
+
+ \end{enumerate}
+ \end{exercise}
+
+
+\begin{remark}  
+A {\em partition} of a set is a collection of non-empty
+disjoint subsets whose union is the original set.  
+Any equivalence relation on a set creates a partition of that set by collecting into subsets all
+of the elements that are equivalent (related) to each other.
+When the partition of a set arises from an equivalence relation in this manner, the subsets
+are referred to as {\em equivalence classes}. (See Exercises 2 and 3 in the Additional Exercises section below.)
+\end{remark}  
+
+\begin{remark}  
+If we think of the set $X$ in \ref{equivclassex}e) as representing the collection of all fractions whose denominators are not
+zero, then the relation $\sim$ may be thought of as representing the equivalence of two fractions.
+\end{remark}  
+
+\begin{definition}
+As a set, the {\em rational numbers}, denoted $\bbQ$, are the equivalence classes in the set $X=\{(a,b)\mid a,b\in \mathbb{Z}, b\neq 0\}$ under
+the equivalence relation $\sim$ as defined in \ref{equivclassex}e).
+If $(a,b)\in X$, we denote the equivalence class of this element as $\left[ \frac{a}{b}\right]$.   So
+$$\left[\frac{a}{b}\right]=\{(x_1,x_2)\in X\mid (x_1,x_2)\sim (a,b)\}=\{(x_1,x_2)\in X\mid x_1 b=x_2 a\}.$$
+Then,
+$$
+\bbQ=\left\{ {\left[\frac{a}{b}\right]} \mid (a,b)\in X\right\}.
+$$
+\end{definition}
+
+\begin{exercise}
+$\displaystyle \left[\frac{a}{b}\right]=\displaystyle \left[\frac{a'}{b'}\right]\Longleftrightarrow (a,b)\sim (a',b').$
+\end{exercise}
+\begin{proof}
+    This is a 2 part proof. The first part is if $\eclass{a}{b}=\eclass{a'}{b'}$, then $(a,b)\s (a',b')$. The proof for this is the following series of implications.
+    \begin{equation}
+      \eclass{a}{b}=\eclass{a'}{b'}\implies(a,b)\in\eclass{a'}{b'}\implies (a,b)\s (a',b')   
+    \end{equation}
+    The logic for this is the following: If both equivalence classes are equal, and we know $(a,b)\in \eclass{a}{b}$, so it must be in the other equivalence class aswell as both are subsets of eachother. If it is in the other equivalence class, it must have the relation $\s$ with the other equivalence class.
+
+    The second part of this proof is the reverse implication. If $(a,b)\s (a',b')$ then $\eclass{a}{b}=\eclass{a'}{b'}$. Let $(x,y)\in \eclass{a}{b}$. Then $(x,y)\s (a,b)$, so by the transistive propert of this relation, $(x,y)\s (a',b')$, and therefore $(x,y) \in \eclass{a'}{b'}$. This shows $\eclass{a}{b}\subset \eclass{a'}{b'}$.\\
+    Now let $(x,y)\in \eclass{a'}{b'}$. Then $(a',b')\s (x,y)$, so by the transistive propert of this relation, $(a,b)\s (x,y)$, and therefore $(x,y) \in \eclass{a}{b}$. This shows $\eclass{a'}{b'}\subset \eclass{a}{b}$. Therefore, $\eclass{a}{b}=\eclass{a'}{b'}$, and $\eclass{a}{b}=\eclass{a'}{b'} \iff (a,b)\s (a',b')$.
+\end{proof}
+
+
+\begin{definition}
+We define the binary operations addition and multiplication on $\bbQ$ as follows.  If $\displaystyle \left[ \frac{a}{b}\right]$ and $\displaystyle \left[\frac{c}{d}\right]$ are in $\bbQ$, then:
+$$
+\left[\frac{a}{b}\right]+_\bbQ \left[\frac{c}{d}\right]=\left[\frac{ad+bc}{bd}\right]
+$$
+$$
+\left[\frac{a}{b}\right]\cdot_\bbQ \left[\frac{c}{d}\right]=\left[\frac{ac}{ bd}\right].
+$$
+We use the notation $+_\bbQ$ and $\cdot_\bbQ$ to represent addition and multiplication in $\bbQ$
+so as to distinguish these operations from the usual addition ($+$) and multiplication ($\cdot$) in $\bbZ$.
+\end{definition}
+
+
+We want to know that addition and multiplication are ``well-defined'', by which we mean that if we change the representatives of the
+classes $\left[\frac{a}{b}\right]$ and $\left[\frac{c}{d}\right]$, then does this not change the
+resulting classes on the right-hand-side of the equalities in the definition.  To prove the next theorem first you will need to formulate a precise statement about what needs to be checked.
+
+\begin{theorem}
+Addition and multiplication in $\bbQ$ are well-defined.  
+\end{theorem}
+\begin{proof}
+    To prove they are well defined, we must show that no matter the element of the equivalence class, the definitions\begin{equation}
+        \eclass{a}{b}\Qadd \eclass{c}{d}=\eclass{ad+bc}{bd} \text{ and }
+        \eclass{a}{b}\Qmult \eclass{c}{d}=\eclass{ac}{bd}
+    \end{equation}
+    are true. To prove addition, we will need to prove the following statement: If $(a,b)\s (a',b')$ and $(c,d)\s (c',d')$ \begin{equation}
+        \eclass{a}{b}\Qadd \eclass{c}{d}=\eclass{ad+bc}{bd} \implies \eclass{a'}{b'}\Qadd \eclass{c'}{d'}=\eclass{ad+bc}{bd}.
+    \end{equation}
+    We know from the definition of $\Qadd$ that $\eclass{a'}{b'}\Qadd \eclass{c'}{d'}=\eclass{a'd'+b'c'}{b'd'}$. We must show that $\eclass{a'd'+b'c'}{b'd'}=\eclass{ad+bc}{bd}$. This is true if and only if $(a'd'+b'c', b'd')\s(ad+bc, bd)$. Therefore we must prove the statement $(a'd'+b'c')\cdot bd=(ad+bc)\cdot b'd'$. We can do this with the following series of computations and substitutions(using  $ab'=a'b$ and $cd'=c'd$ which we know from the construction of our variables):\begin{align}
+        (ad+bc)\cdot b'd'&=(a'd'+b'c')\cdot bd\\
+        &=a'd'bd+b'c'bd\\
+        &=(a'b)\cdot (d'd)+(c'd)\cdot (b'b)\\
+        &=(ab')\cdot (d'd)+(cd')\cdot (b'b)\\
+        &=ad(b'd')+cb(d'b')\\
+        &=(ad+bc)\cdot b'd'.
+    \end{align}
+    Therefore, we have shown addition is well defined.\\
+
+    To prove that multiplcation is well defined, we will need to prove the following statement: If $(a,b)\s (a',b')$ and $(c,d)\s (c',d')$ \begin{equation}
+        \eclass{a}{b}\Qmult \eclass{c}{d}=\eclass{ac}{bd} \implies \eclass{a'}{b'}\Qmult \eclass{c'}{d'}=\eclass{ac}{bd}.
+    \end{equation}
+    We know from the definition of $\Qmult$ that $\eclass{a'}{b'}\Qmult \eclass{c'}{d'}=\eclass{a'c'}{b'd'}$. We must show that $\eclass{a'c'}{b'd'}=\eclass{ac}{bd}$.  This is true if and only if $(a'c', b'd')\s(ac, bd)$. Therefore we must prove that $a'c'bd=b'd'ac$ which we can do through the following series of computations and substitutions:
+    \begin{align}
+        a'c'bd&=b'd'ac\\
+        &=(ab')\cdot (cd')\\
+        &=(a'b)\cdot(c'd)\\
+        &=a'c'bd
+    \end{align}
+    Therefore, multiplication is well defined.
+\end{proof}
+
+
+\begin{theorem} 
+
+ \begin{enumerate}
+   \item[a)] {\bf Commutativity of addition}
+   
+   $\displaystyle \left[\frac{a}{b}\right]+_{\bbQ} \left[\frac{c}{d}\right] =\left[\frac{c}{d}\right]+_{\bbQ}\left[\frac{a}{b}\right]$ for all $\displaystyle  \left[\frac{a}{b}\right],\left[\frac{c}{d}\right] \in\bbQ.$
+\begin{proof}
+       The left hand side of the equation can be computed to\begin{equation}
+           \eclass{a}{b}+\eclass{c}{d} = \eclass{ad+bc}{bd}=\eclass{da+cb}{db}=\eclass{c}{d}+\eclass{a}{b}.
+       \end{equation}
+       This shows that the left side is equal to the right side.
+   \end{proof}
+
+\item[b)] {\bf Associativity of addditon}
+  
+  $\displaystyle \left(\left[\frac{a}{b}\right]+_{\bbQ}\left[\frac{c}{d}\right] \right)+_{\bbQ}\left[\frac{e}{f}\right] = 
+  \left[\frac{a}{b}\right]+_{\bbQ}\left( \left[\frac{c}{d}\right] +_{\bbQ} \left[\frac{e}{f}\right]\right) $ for all $\displaystyle \left[\frac{a}{b}\right],\left[\frac{c}{d}\right] , \left[\frac{e}{f}\right]\in \bbQ.$ 
+\begin{proof}
+      The left hand side can be computed to equal the right side through the following steps:
+      \begin{align}
+        (\eclass{a}{b}\Qadd\eclass{c}{d})\Qadd\eclass{e}{f}&=\eclass{ad+cb}{bd}+\eclass{e}{f}\\
+        &=\eclass{adf+cbf+bde}{bdf}\\
+        &=\eclass{a(df)+b(cf+de)}{b(df)}\\
+        &=\eclass{a}{b}\Qadd\eclass{cf+de}{df}\\
+        &=\eclass{a}{b}\Qadd(\eclass{c}{d}\Qadd\eclass{e}{f}).
+      \end{align}
+  \end{proof}
+
+\item[c)] {\bf Existence of an additive identity}
+  
+  $\displaystyle \left[\frac{a}{b}\right]+_{\bbQ}\left[\frac{0}{1}\right]=\left[\frac{a}{b}\right],$ for all $\displaystyle \left[\frac{a}{b}\right]\in\bbQ.$
+\begin{proof}
+      The computation for this is the following:\begin{equation}
+          \eclass{a}{b}\Qadd\eclass{0}{1}=\eclass{a\cdot1+b\cdot0}{b\cdot1}=\eclass{a}{b}.
+      \end{equation}
+  \end{proof}
+
+\item[d)] {\bf Existence of additive inverses}
+  
+  $\displaystyle \left[\frac{a}{b}\right]+_{\bbQ}\left[\frac{-a}{b}\right]=\left[\frac{0}{1}\right],$ for all $\displaystyle \left[\frac{a}{b}\right] \in \bbQ.$
+  
+\begin{proof}
+        We can perform the following series of computations:
+        \begin{equation}
+          \eclass{a}{b}\Qadd\eclass{-a}{b}=\eclass{a\cdot b+b\cdot(-a)}{b\cdot b}=\eclass{ab-ab}{b^2}=\eclass{0}{b^2}.
+        \end{equation}
+        We know that $(0,b^2)\s (0,1)$ as $0\cdot 1=0\cdot b^2=0$, so $\eclass{0}{1}=\eclass{0}{b^2}$, so therefore we have proven that $ \eclass{a}{b}\Qadd\eclass{-a}{b}=\eclass{0}{1}$
+  \end{proof}
+
+\item[e)] {\bf Commutativity of multiplication}
+  
+  $\displaystyle \left[\frac{a}{b}\right]\cdot_{\bbQ} \left[\frac{c}{d}\right] =\left[\frac{c}{d}\right]\cdot_{\bbQ} \left[\frac{a}{b}\right]$ for all $\displaystyle  \left[\frac{a}{b}\right],\left[\frac{c}{d}\right] \in\bbQ.$
+\begin{proof}
+      The right hand side can be computed to equal the left, using the definition of multiplication, through the following steps:
+      \begin{equation}
+          \eclass{a}{b}\Qmult\eclass{c}{d}=\eclass{ac}{bd}=\eclass{ca}{db}=\eclass{c}{d}\Qmult\eclass{a}{b}.
+      \end{equation}
+  \end{proof}
+
+\item[f)] {\bf Associativity of multiplication}
+  
+   $\displaystyle \left(\left[\frac{a}{b}\right]\cdot_{\bbQ} \left[\frac{c}{d}\right] \right)\cdot_{\bbQ} \left[\frac{e}{f}\right] = 
+  \left[\frac{a}{b}\right]\cdot_{\bbQ} \left( \left[\frac{c}{d}\right] \cdot_{\bbQ} \left[\frac{e}{f}\right]\right) $ for all $\displaystyle \left[\frac{a}{b}\right],\left[\frac{c}{d}\right] , \left[\frac{e}{f}\right]\in \bbQ.$ 
+  
+\begin{proof}
+      We can perform the following series of computations on the left side to equate it to the right:\begin{align}
+          (\eclass{a}{b}\Qmult\eclass{c}{d})\Qmult\eclass{e}{f}&=\eclass{ac}{bd}\Qmult\eclass{e}{f}\\
+          &=\eclass{ace}{bdf}\\
+          &=\eclass{a(ce)}{b(df)}\\
+          &=\eclass{a}{b}\Qmult\eclass{ce}{df}\\.
+          &=\eclass{a}{b}\Qmult(\eclass{c}{d}\Qmult\eclass{e}{f})
+      \end{align}
+  \end{proof}
+
+\item[g)]  {\bf Existence of a multiplicative identity}
+    
+     $\displaystyle \left[\frac{a}{b}\right] \cdot_{\bbQ}\left[\frac{1}{1}\right]=\left[\frac{a}{b}\right],$ for all $\displaystyle \left[\frac{a}{b}\right] \in\bbQ.$
+     
+\begin{proof}
+        We can perform the following series of computations to the leftside to make it the right:\begin{equation}
+            \eclass{a}{b}\Qmult\eclass{1}{1}=\eclass{a\cdot1}{b\cdot1}=\eclass{a}{b}.
+        \end{equation}
+     \end{proof}
+
+\item[h)] {\bf Existence of multiplicative inverses for nonzero elements}
+    
+    $\displaystyle \left[\frac{a}{b}\right] \cdot_{\bbQ}\left[\frac{b}{a}\right]=\left[\frac{1}{1}\right],$ for all $\displaystyle \left[\frac{a}{b}\right] \in\bbQ$ such that $\displaystyle\left[\frac{a}{b}\right]\neq \left[\frac{0}{1}\right].$ 
+\begin{proof}
+        We can perform the following series of computations to the left hand side:\begin{equation}
+            \eclass{a}{b}\Qmult\eclass{b}{a}=\eclass{ab}{ba}=\eclass{1}{1}
+        \end{equation}
+    \end{proof}
+
+\item[i)] {\bf Distributivity} 
+  
+  $\displaystyle \left[\frac{a}{b}\right]\cdot_{\bbQ} \left(\left[\frac{c}{d}\right]+_{\bbQ}\left[\frac{e}{f}\right]\right)=\left(\left[\frac{a}{b}\right]\cdot_{\bbQ} \left[\frac{c}{d}\right]\right) +_{\bbQ} \left( \left[\frac{a}{b}\right]\cdot_{\bbQ} \left[\frac{e}{f}\right]\right),$ for all $\displaystyle \left[\frac{a}{b}\right],\left[\frac{c}{d}\right], \left[\frac{e}{f}\right] \in\bbQ.$  
+\begin{proof}
+      We can perform the following computations to the left hand side:\begin{align}
+          \eclass{a}{b}\Qmult(\eclass{c}{d}\Qadd\eclass{e}{f})&=\eclass{a}{b}\Qmult\eclass{cf+ed}{df}\\
+          &=\eclass{acf+aed}{bdf}.
+      \end{align}
+      We can perform the following series of computations on the right hand side:\begin{align}
+          (\eclass{a}{b}\Qmult\eclass{c}{d})\Qadd(\eclass{a}{b}\Qmult\eclass{e}{f})&=\eclass{ac}{bd}\Qadd\eclass{ae}{bf}\\
+          &=\eclass{abcf+abde}{b^2df}\\
+          &=\eclass{acf+ade}{bdf}.
+      \end{align}
+      Both sides compute to the same equivalence class, so they are equal.
+  \end{proof}
+
+\end{enumerate}    
+
+
+
+\end{theorem}
+
+
+\begin{theorem} 
+
+$\Q$ is countable.
+\begin{proof}
+    Let the function $f:\Q\rightarrow \bbZ\times\bbZ$ be defined by $f(\eclass{x}{y})=(x,f)$. If this is proved to be an injection, as $\N \times \N$ is countable, $\Q$ is also countable. To prove this is an injection, we must show that for any $\eclass{a}{b},\eclass{c}{d}\in \Q$, if $f(\eclass{a}{b})=f(\eclass{c}{d})$, then $\eclass{a}{b}=\eclass{c}{d}$. By definition, if $f(\eclass{a}{b})=f(\eclass{c}{d})$, then $(a,b)=(c,d)$, and since the relation $\s$ is reflexive, $(a,b)\s(c,d)$, so $(a,b)\in f(\eclass{c}{d})$ and $(c,d)\in f(\eclass{a}{b})$, and therefore $\eclass{a}{b}=\eclass{c}{d}$. Therefore, $\Q$ is countable.
+\end{proof}
+
+\end{theorem}
+{\em Hint: look back at Script 1} \bigskip
+
+We will now lose the equivalence class notation and simply refer to elements of $\Q$ as usual. So for example, if we refer to $0,$ we really mean $[
+\frac{0}{1}],$ but this distinction should no longer be necessary or relevant.
+\bigskip
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+{\em In all exercises you are expected to prove your answer, unless explicitly stated otherwise.}
+
+
+\begin{enumerate}
+
+\item
+Prove that for every $q=\left[\frac{a}{b}\right]\in\bbQ,$ there is exactly one element $(a_0,b_0)\in q$ such that $a_0$ and $b_0$ have no common factors and $b_0>0$.
+\begin{proof}
+    We wll first prove the existence of such an element.
+    Let $q = \eclass{a}{b} \in \bbQ$. By definition, $b \ne 0$.
+    If $b < 0$, we can use the element $(-a, -b)$. We know $(a,b) \s (-a, -b)$ because $a(-b) = -ab$ and $b(-a) = -ab$. So $\eclass{a}{b} = \eclass{-a}{-b}$, and in this case $-b > 0$. Therefore, we can always assumme we have a representative $(a,b)$ with $b > 0$.
+
+    Now, let $g = \gcd(a,b)$, where $g \ge 1$. We can write $a = g \cdot a_0$ and $b = g \cdot b_0$ for some integers $a_0, b_0$.
+    By the definition of the greatest common divisor, we know $\gcd(a_0, b_0) = 1$.
+    Since $g \ge 1$ and $b > 0$, it must be that $b_0 > 0$.
+    We must show that $\eclass{a}{b} = \eclass{a_0}{b_0}$. This is true if and only if $(a,b) \s (a_0, b_0)$, which means $a \cdot b_0 = b \cdot a_0$.
+    We can perform the following series of computations:
+    \begin{align}
+        a \cdot b_0 &= (g \cdot a_0) \cdot b_0 = g a_0 b_0 \\
+        b \cdot a_0 &= (g \cdot b_0) \cdot a_0 = g a_0 b_0
+    \end{align}
+    Since $a \cdot b_0 = b \cdot a_0$, the relation holds. Thus, $q = \eclass{a_0}{b_0}$ where $\gcd(a_0, b_0) = 1$ and $b_0 > 0$. This proves existence.
+
+    We wll now prove uniqueness.
+    Assumme $\eclass{a}{b} = \eclass{c}{d}$ where both are in this reduced form. This means:
+    \begin{itemize}
+        \item $\gcd(a,b) = 1$ and $b > 0$
+        \item $\gcd(c,d) = 1$ and $d > 0$
+    \end{itemize}
+    Since $\eclass{a}{b} = \eclass{c}{d}$, we know $(a,b) \s (c,d)$, so $ad = bc$.
+    From this equation, we see that $b$ divides $ad$. Since $\gcd(a,b) = 1$, by Euclid's Lemma, it must be that $b$ divides $d$.
+    Similarly, $d$ divides $bc$. Since $\gcd(c,d) = 1$, by Euclid's Lemma, it must be that $d$ divides $b$.
+    We have $b | d$ and $d | b$. Since both $b$ and $d$ are positive integers ($b > 0, d > 0$), the only possibility is $b = d$.
+    
+    Now we substitute $b=d$ back into $ad = bc$:
+    \begin{equation}
+        ad = bd
+    \end{equation}
+    Since $d = b > 0$, we can divide both sides by $d$, which gives $a = c$.
+    Therefore, $(a,b) = (c,d)$, and the reduced element is unique.
+\end{proof}
+
+
+
+
+
+
+
+\item Let $\sim$ be an equivalence relation on $X$. Let $[x]$ be the equivalence class of $x$. Show that
+\begin{enumerate}
+\item $[x] = [y]$ if and only if $x\sim y$
+\begin{proof}
+    This is a 2 part proof. The first part is if $[x] = [y]$, then $x\s y$. The proof for this is the following series of implications.
+    \begin{equation}
+      [x]=[y] \implies x\in[x] \implies x\in[y] \implies x\s y
+    \end{equation}
+    The logic for this is the following: By reflexivity, $x\in[x]$. If both equivalence classes are equal, $x$ must be in $[y]$ aswell. By definition of $[y]$, if $x\in[y]$, then $x\s y$.
+
+    The second part of this proof is the reverse implication. If $x\s y$ then $[x] = [y]$.
+    Let $z\in [x]$. Then $z\s x$. By the transistive propert of this relation, $z\s x$ and $x\s y$ implies $z\s y$. Therefore $z \in [y]$. This shows $[x]\subset [y]$.
+    
+    Now let $z\in [y]$. Then $z\s y$. By the symmetric propert, $x\s y$ implies $y\s x$. By the transistive propert, $z\s y$ and $y\s x$ implies $z\s x$. Therefore $z \in [x]$. This shows $[y]\subset [x]$.
+    
+    Therefore, $[x]=[y]$, and $[x]=[y] \iff x\s y$.
+\end{proof}
+
+\item for all $x, y \in X$,
+\[[x] \cap [y] = \begin{cases} [x] =[y] & \text{if $x \sim y$} \\
+\emptyset & \text{if $x \not\sim y $}.
+\end{cases}\]
+\begin{proof}
+    We wll prove this in two cases.
+    
+    Case 1: $x \s y$.
+    From part (a) of this exercise, we know that if $x \s y$, then $[x] = [y]$.
+    Therefore, the intersection is $[x] \cap [y] = [x] \cap [x] = [x]$.
+    Since $[x] = [y]$, this matches the first case.
+    
+    Case 2: $x \not\s y$.
+    We wll assumme towards contradiction that $[x] \cap [y] \ne \emptyset$.
+    If the intersection is not empty, there must be some element $z$ such that $z \in [x]$ and $z \in [y]$.
+    By definition of an equivalence class, $z \s x$ and $z \s y$.
+    By the symmetric propert, $z \s x$ implies $x \s z$.
+    By the transistive propert, we have $x \s z$ and $z \s y$, which implies $x \s y$.
+    This is a contradiction to our assumption that $x \not\s y$.
+    Therefore, the assumption that the intersection is not empty must be false, and $[x] \cap [y] = \emptyset$.
+\end{proof}
+
+\item $X = \displaystyle \bigcup_{x \in X}[x]$
+\begin{proof}
+    We must show the set equality $X = \displaystyle \bigcup_{x \in X}[x]$. We wll show this by proving subset containment in both directions.
+    
+    First, we show $\bigcup_{x \in X}[x] \subset X$.
+    Let $y \in \bigcup_{x \in X}[x]$. By the definition of union, this means $y \in [x]$ for some $x \in X$.
+    By the definition of an equivalence class, $[x] = \{z \in X \mid z \s x\}$.
+    So, any equivalence class $[x]$ is a subset of $X$.
+    Therefore, if $y \in [x]$, then $y \in X$. This proves $\bigcup_{x \in X}[x] \subset X$.
+    
+    Second, we show $X \subset \bigcup_{x \in X}[x]$.
+    Let $y \in X$. By the reflexive propert of an equivalence relation, $y \s y$.
+    By the definition of an equivalence class, $y \s y$ implies that $y \in [y]$.
+    Since $y$ is an element of its own equivalence class $[y]$, it must be in the union of all possible equivalence classes.
+    Therefore, $y \in \bigcup_{x \in X}[x]$. This proves $X \subset \bigcup_{x \in X}[x]$.
+    
+    Since we have shown subset containment in both directions, the sets are equal.
+\end{proof}
+
+\end{enumerate}
+    
+    
+
+
+\item For the equivalence relations found in Exercise~\ref{equivclassex}, what are the equivalence classes?
+
+
+\end{enumerate}
+
+
+\end{document}
+

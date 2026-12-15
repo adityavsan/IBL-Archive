@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+
+\usepackage{color}
+%\input{rgb}
+%----------Packages----------
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage[mathcal]{eucal}
+\usepackage[all]{xy}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+%----------Commands----------
+
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+
+
+
+
+%% bold math capitals
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+
+%% blackboard bold math capitals
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+%% script math capitals
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+\newcommand{\sub}{\subset}
+\newcommand{\nsub}{\not\subset}
+
+
+\renewcommand{\phi}{\varphi}
+
+\renewcommand{\emptyset}{\O}
+
+\providecommand{\abs}[1]{\lvert #1 \rvert}
+\providecommand{\norm}[1]{\lVert #1 \rVert}
+
+
+\providecommand{\ar}{\rightarrow}
+\providecommand{\arr}{\to}
+\providecommand{\sm}{\setminus}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+
+
+\DeclareMathOperator{\ext}{ext}
+
+
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+\newtheorem*{axiom4}{Axiom 4}
+
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+\numberwithin{equation}{subsection}
+
+
+%----------Title-------------
+\title{Sheet 5: CONTINUOUS FUNCTIONS }
+
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+
+\head{MATH 162, Winter 2026\\
+SCRIPT 9: Continuous Functions } 
+
+
+
+
+
+%%---  sheet number for theorem counter
+\setcounter{section}{9}   
+
+
+
+
+
+We recall from Script 1 that if $f \colon X \rightarrow Y$ is a function and $B \subset Y$, then the \emph{preimage of $B$ under $f$} is the set
+\[
+f^{-1}(B) = \{ a \in X \mid f(a) \in B \}.
+\]
+We now give some basic properties of preimages.
+\begin{lemma}
+Let $X\subset \bbR$ and $f\colon X\arr \bbR$.
+If $A, B \subset \bbR$,  then
+\begin{enumerate}
+    \item $f^{-1}(A\cup B) = f^{-1}(A) \cup f^{-1}(B)$
+    \begin{proof}
+        Let us show this by containment, showing that $x\in f^{-1}(A\cup B)$ if and only if $x\in f^{-1}(A) \cup f^{-1}(B)$. We will do this with the following series of implications, based on the definition of a pre-image and the union.\begin{align}
+            &x\in f^{-1}(A\cup B)\\\iff&
+            f(x)\in A\cup B\\\iff&
+            f(x)\in A\text{ or }f(x)\in B\\\iff&
+            x\in f^{-1}(A)\text{ or }x\in f^{-1}(B)\\\iff&
+            x\in f^{-1}(A)\cup f^{-1}(B)
+        \end{align}
+        Therefore, both sides are subsets of eachother and therefore $f^{-1}(A\cup B) = f^{-1}(A) \cup f^{-1}(B)$.
+    \end{proof}
+    \item $f^{-1}(A\cap B) = f^{-1}(A) \cap f^{-1}(B)$
+    \begin{proof}
+        Let us show this by containment, showing that $x\in f^{-1}(A\cap B)$ if and only if $x\in f^{-1}(A) \cap f^{-1}(B)$. We will do this with the following series of implications, based on the definition of a pre-image and the intersection.\begin{align}
+            &x\in f^{-1}(A\cap B)\\\iff&
+            f(x)\in A\cap B\\\iff&
+            f(x)\in A\text{ and }f(x)\in B\\\iff&
+            x\in f^{-1}(A)\text{ and }x\in f^{-1}(B)\\\iff&
+            x\in f^{-1}(A)\cap f^{-1}(B)
+        \end{align}
+        Therefore, both sides are subsets of eachother and therefore $f^{-1}(A\cup B) = f^{-1}(A) \cup f^{-1}(B)$.
+    \end{proof}
+    \item $f^{-1}(A\sm B)  = f^{-1}(A)\sm f^{-1}(B)$
+    \begin{proof}
+        Let us show this by containment, showing that $x\in f^{-1}(A\setminus B)$ if and only if $x\in f^{-1}(A) \setminus f^{-1}(B)$. We will do this with the following series of implications, based on the definition of a pre-image and the set minus.\begin{align}
+            &x\in f^{-1}(A\setminus B)\\\iff&
+            f(x)\in A\setminus B\\\iff&
+            f(x)\in A\text{ and }f(x)\notin B\\\iff&
+            x\in f^{-1}(A)\text{ and }x\notin f^{-1}(B)\\\iff&
+            x\in f^{-1}(A)\setminus f^{-1}(B)
+        \end{align}
+        Therefore, both sides are subsets of eachother and therefore $f^{-1}(A\setminus B) = f^{-1}(A) \setminus f^{-1}(B)$.
+    \end{proof}
+    \item $f^{-1}(\bbR)=X$
+    \begin{proof}
+        We will do this by containment. First we will show $f^{-1}(\bbR)\subset X$, by showing if $x\in f^{-1}(\bbR)$, then $x\in X$. Assume towards contrapositive that $x\notin X$. Therefore $f(x)$ does not have a mapping, so $f(x)\notin\bbR$, and therefore $x\notin f^{-1}(\bbR)$. And trivially, if $x\in X$, then $f(x)\in \bbR$, so $x\in f^{-1}(\bbR)$.
+    \end{proof}
+\end{enumerate}
+
+
+\end{lemma}
+
+
+\begin{exercise} 
+
+Let $X\subset \bbR$ and  $f\colon X\arr \bbR$. Let $A\subset X$ and $B\subset \bbR$. Show that
+\[
+f(f^{-1}(B))\subset B\quad\text{and}\quad A\subset f^{-1}(f(A)).
+\]
+Give examples to show that the inclusions can be proper.
+\begin{proof}
+    Let $x\in f(f^{-1}(B))$. Then there exists a $y\in f^{-}(B)$ such that $f(y)=x$. By the definition of a pre-image, $f(y)\in B$, so $x\in B$. Thus $f(f^{-1}(B))\subset B$.
+
+    Now let $x\in A$. Then there exists a $y\in f(A)$ such that $f(x)=y$, which means that $x\in f^{-1}(f(A))$. Therefore $A\sub f^{-1}(f(A))$.
+    
+    To show these inclusions can be proper, let us take the function $f:\{-1,1\}\rightarrow \bbR$ defined as $f(x)=x^2$. If $B=\{1,2\}$, $f^{-1}(B)=\{-1,1\}$ and $f(f^{-1}(B))=\{1\}$, so the inclusion can be proper. Let $A=\{1\}$, so $f(A)=\{1\}$, and $f^{-1}(f(A))=\{-1,1\}$, so this inclusion can be proper.
+\end{proof}
+\end{exercise}
+
+\begin{exercise} Let $X\subset \bbR$ and $f:X\longrightarrow \bbR.$ Let $A\subset X$ and $B\subset \bbR.$ Then $f(A)\subset B$ if, and only if, $A \subset f^{-1}(B).$ 
+\begin{proof}
+    Let us prove the bi conditional by showing both directions. First assume $A\sub f^{-1}(B)$. We can say $f^{-1}(B)=A\cup f^{-1}(B)$. Therefore, $f(f^{-1}(B))=f(A)\cup f(f^{-1}(B))$, and $f(A)\sub f(f^{-1}(B))\sub B$.
+
+    Now let us assume $f(A)\subset B$ which means $f^{-1}(f(A))\sub f^{-1}(B)$. We have shown $A\sub f^{-1}(f(A))$, so $A\sub f^{-1}(B)$.
+\end{proof}
+\end{exercise} 
+
+\begin{definition} \label{continuity} Let $X\subset \bbR$. A function $f \colon X \arr \bbR$ is \emph{continuous} if for every open set $U \subset \bbR$, the preimage $f^{-1}(U)$ is open in $X$.
+\end{definition}
+
+\begin{proposition} Let $X\subset \bbR$. A function  $f\colon X\arr \bbR$ is continuous if, and only if, for every closed set $F\subset \bbR,$ the preimage $f^{-1}(F)$ is closed in $X$.
+\begin{proof}
+    First let us show that if the function is continuous, every closed subset of $\bbR$ has a preimage which is closed in $X$. Let $F$ be a closed subset of $\bbR$. Then $U=\bbR\setminus F$ is open, so $f^{-1}(U)$ is open in $X$. We have shown that $f^{-1}(\bbR\setminus U)=f^{-1}(\bbR)\setminus f(U)=X\setminus f(U)$ so this is the complement of a set open in $X$. Therefore $f^{-1}(F)$ is closed in $X$.
+
+    Now let us assume that every single closed set $F$ is such that $f^{-1}(F)$ is closed in $X$. Now let $U$ be an open set, so its complement $\bbR\setminus U$ is closed, so $f^{-1}(\bbR\setminus U)$ is closed in $X$. We know $f^{-1}(\bbR\setminus U)=f^{-1}(\bbR)\setminus f^{-1}(U)$, and therefore $f^{-1}(U)=f^{-1}(\bbR)\setminus f^{-1}(\bbR\setminus U)$ which means its the complement of a set closed in $X$, so it itself is open in $X$. As $U$ was abritrary, this means $f$ is continuous.  
+\end{proof}
+\end{proposition}
+
+\begin{definition}
+Let $X\subset Y\subset \bbR$ and let $f:Y\longrightarrow \bbR.$ Then the {\em restriction of $f$ to $X,$} written $f|_X,$ is the function
+$f|_X : X\longrightarrow \bbR$ defined by 
+$$f|_X (x)=f(x),\quad \text{for all }x\in X.$$
+\end{definition} 
+
+\begin{proposition}
+
+Let $X\subset Y\subset \bbR$. If $f\colon Y\to \bbR$ is continuous, then the restriction of $f$ to $X$ is continuous.
+\begin{proof}
+    Let $U$ be an open set in $\bbR$, therefore $f^{-1}(U)$ is open in $Y$. We want to show $f|_X^{-1}(U)$ is open in $X$. We know for some open set $U'\sub \bbR$, $f^{-1}(U)=U'\cap Y$. If we show $f|_X^{-1}(U)=U'\cap X$, then $f|_X^{-1}(U)$ would be open in $X$, and therefore the restricted function would be continuous. 
+
+    We can do this by showing containment. First let us show $f|_X^{-1}(U)\subset U'\cap X$. Let $x\in f|_X^{-1}(U)$. Since this restricted function has a domain of $X$, $x\in X$. So we want to show $x\in U'$. As $X\subset Y$, and the mapping of the restricted function is the same as the original function, $f|_X^{-1}(U)\sub f^{-1}(U)$, and the super set is equal to $U'\cap Y$. So if $x\in f|_X^{-1}(U)$, then $x\in U'\cap Y$, so $x\in U'$. This proves the first containment.
+
+    Now we will show $U'\cap X\subset f|_X^{-1}(U)$. Let $x\in U'\cap X$, then $x\in X$ and $x\in U'$. Let us assume towards contradiction that $x\notin f|_X^{-1}(U)$. As $f|_X^{-1}(U)\sub f^{-1}(U)$, then $x\notin U'\cap Y$. However, $U'\cap X\sub U'\cap Y$, which shows a contradiction as $x\in U'\cap Y$.
+
+    This means $f|_X^{-1}(U)= U'\cap X$, so the restricted function is continuous.
+\end{proof}
+\end{proposition}
+
+It is important that the definition of continuity of $f\colon X\arr \bbR$ states that the preimage of an open set is 
+{\em open in $X$} but not necessarily open in $\bbR$. 
+
+
+
+
+\begin{exercise}  
+ 
+
+Let $X\subset \bbR$ and $f:X\to \bbR.$ Let $U\subset \bbR$ be open.
+Show that 
+\begin{enumerate}
+\item[i)] if $X$ itself is open then $f^{-1}(U)$ is open in $X$ if, and only if, it is open (in $\bbR$);
+\begin{proof}
+    We will show the bi conditional by showing, assuming $X$ is open in $X$, if $f^{-1}(U)$ is open in $X$ then it is open in $\bbR$. There exists an open set $U'$ such that $f^{-1}(U)=U'\cap X$, and as $X$ and $U'$ are open, then their intersection is open so $f^{-1}(U)$ is open.
+
+    Now we will show if $f^{-1}(U)$ is open in $\bbR$, it is open in $X$. As this is the pre image of a function who's domain is $X$, $f^{-1}(U)\sub X$. This means that $f^{-1}(U)\cap X=f^{-1}(U)$, and since the original set is open in $\bbR$, its intersection with $X$ is open in $X$.
+\end{proof}
+\item[ii)] if $X$ is not open then there is an open subset $U$ for which $f^{-1}(U)$ is open in $X$ but not open in $\bbR.$
+\begin{proof}
+    We can show this by taking $U=\bbR$. We have shown $f^{-1}(U)=X$, and this set is closed in the reals by the hypothesis. However, it is also equal to the intersection of the open set $\bbR$ and $X$, so it is open in $X$. 
+\end{proof}
+\end{enumerate}
+
+\end{exercise}
+
+
+\begin{definition}
+Let $X\subset \bbR.$  The function $f\colon X\to \bbR$ is {\em continuous at $x\in X$} if, 
+for every region $R$  containing $f(x)$, there exists an open set $S$ containing $x$ such that $S\cap X\subset f^{-1}( R)$.
+\end{definition}
+
+\begin{theorem}\label{reformulation}
+Let $X\subset \bbR.$ The function $f\colon X\to \bbR$ is continuous if and only if it is continuous at every $x\in X$.
+\begin{proof}
+    We will show the bi conditional by first showing if $f\colon X\to \bbR$ is continuous then it is continuous at every $x\in X$. Let $R$ be a region containing $f(x)$ and since it is a region, it is an open set. Therefore $f^{-1}(R)$ is open in $X$ as $f$ is continuous, so there exists an open set $S$ in $\bbR$ such that $S\cap X=f^{-1}(R)$. Thus $S\cap X\subset f^{-1}(R)$. and since $R$ and $x$ were arbitrary, this is true for all points $x\in X$ and for all regions $R$ containing $f(x)$.
+
+    Now we will show if $f$ is continuous at all $x\in X$, then it is a continuous function. Let $U$ be a set open in $\bbR$. We want to show $f^{-1}(U)$ is open in $X$. If $f^{-1}(U)=\emptyset$, then this is open as it is the intersection of $X$ with the empty set which is open, so we will take the case of the pre-image being non-empty. Let $x\in f^{-1}(U)$, which means $f(x)\in U$. As $U$ is open, there is a region $R_x$ such that $f(x)\in R_x\sub U$ so there is an open set $S_x$ such that $S_x\cap X\subset f^{-1}(R_x)$ by the hypothesis.
+
+    We can write $U=\bigcup_{f(x)\in U}R_x$, as $R_x$ are all subsets of $U$ and every point in $U$ has an $R_x$, and from this and lemma 9.1, $f^{-1}(U)=\bigcup_{f(x)\in U}f^{-1}(R_x)$. Let us take the union $\bigcup_{x\in X}S_x$. This is an open set as it is the union of open sets, so $S_x\cap X$ is open in $X$. 
+    
+    We know $\bigcup_{x\in X}S_x\cap X\subset \bigcup_{f(x)\in U}f^{-1}(R_x)$ as $\bigcup_{f(x)\in U}(S_x\cap X)=(\bigcup_{x\in X}S_x)\cap X$, so we will show the reverse containment to show $f^{-1}(U)$ is open in $X$. Let $x\in f^{-1}(U)$. Therefore, $S_x$ contains $x$ by construction(definition 9.9), and since it is in the pre image of a function with the domain $X$, it is in $X$. This means 
+\end{proof}
+\end{theorem}
+
+Next, we discuss the relationship between continuity and connectedness. 
+
+
+\begin{theorem}
+Let $X\subset \bbR.$ Suppose that $f \colon X \arr \bbR$ is continuous.  If $X$ is connected, then $f(X)$ is connected.
+\begin{proof}
+    We will do this proof by contrapositive: Assume $f(X)$ is disconnected. There exists 2 non-empty sets $A, B\subset f(X)$ open in $f(X)$ such that $A\cup B=f(X)$ and $A\cap B=\emptyset$. As these are open in $f(X)$, there exists some sets $A'$ and $B'$ which are open in $\bbR$ such that $A'\cap f(X)=A$ and $B'\cap f(X)=B$. As $A\cap B=\emptyset$, $A'\cap f(X)\cap B'\cap f(X)=A'\cap B'\cap f(X)=\emptyset$. 
+    
+    Let us consider the pre-images $f^{-1}(A')$ and $f^{-1}(B')$, and since $f$ is continuous, these 2 are open in $X$. They are also trivially non empty if $X$ is non-empty as $f(X)= (A'\cup B')\cap f(X)$, which is a result you get from $A\cup B=f(X)$ and distributivity of the intersection over the union. 
+
+    We must show the preimages are disjoint, so let us assume towards contradiction $x\in f^{-1}(A')\cap f^{-1}(B')$. This means $f(x)\in A'\cap B'$, and since $f(x)\in f(X)$, this contradicts $A'\cap B'\cap f(X)=\emptyset$, so the sets are disjoint. 
+
+    Now we must show that $f^{-1}(A')\cup f^{-1}(B')=X$, for which one side of the containment, $f^{-1}(A')\cup f^{-1}(B')\sub X$ is already shown. Let $x\in X$, so $f(x)\in f(X)$. This means exactly one of $f(x)\in A$ or $f(x)\in B$. Without a loss of generality, we can assume that $f(x)\in A$. This means that $f(x)\in A'\cap f(X)$, so $f(x)\in A'$, and therefore $x\in f^{-1}(A')$. This proves that $X$ is disconnected, so by contrapositive if $f$ is continuous and $X$ is connected, then $f(X)$ is connected.
+\end{proof}
+\end{theorem}
+
+\begin{corollary}  
+Let $f\colon [a,b] \arr \bbR $ be continuous. Then for every point $p$ between $f(a)$ and $f(b)$ there exists $c$ such that $a<c<b$ and $f(c)=p$. 
+\begin{proof}
+    As $[a,b]$ is an interval it is connected, so $f([a,b])$ is connected. We want to show that every point between $f(a)$ and $f(b)$ has a mapping, and to do this we will use the fact that as $f([a,b])$ is connected, it is an interval. If $p$ is between $f(a)$ and $f(b)$, $p\in [f(a),f(b)]$, and as this is an interval, $[f(a),f(b)]\sub f([a,b])$, so $p\in f([a,b])$. This means it has a mapping, so let $c\in [a,b]$ be such that $f(c)=p$. We know $a\leq c\leq b$, so we need to just show that $a\neq c$ and $b\neq c$, which comes from the fact that $f(p)\neq f(a)$ and $f(p)\neq f(b)$ as it is in between them, and $f$ is well defined so $a$ or $b$ cannot map to both $f(a)$ or $f(b)$(respectively) and $p$.
+\end{proof}
+\end{corollary}
+
+
+Finally we consider the relationship between continuity and inverse functions.
+
+\begin{lemma}
+If $f:(a,b)\to\bbR$ is continuous and injective, then $f$ is either strictly increasing or strictly decreasing on $(a,b)$.
+\begin{proof}
+    Let $f:(a,b)\to\bbR$ be continuous and injective function. 
+    
+    First we will do the proof that the function is strictly increasing in the case that there exists some $x,y\in (a,b)$ such that $f(x)<f(y)$. To do this we will assume towards contradiction there exists some $x,y,z\in (a,b)$ such that $x<y<z$ but $f(x)<f(z)$ and $f(y)$ is not between $f(x)$ and $f(z)$. By trichotomy and injectivity of the function, there are 2 possible cases for this.\begin{enumerate}
+        \item $f(x)<f(z)<f(y)$\\
+        In this case, let us consider the restriction of $f$ to the closure $[x,y]$, and to make it simpler let us denote this restriction $g:[x,y]\rightarrow \bbR$, defined as $g(x)=f(x)$. This would be a continuous function, so the intermediate value theorem applies. Now in this case, $f(z)$ is a point between $g(x)$ and $g(y)$. By the IVT, there exists a $c$ such that $x<c<y$ and $g(c)=f(z)$, which implies $f(c)=f(z)$. However, since $z>y$, $c\neq z$ so this is a contradiction with the injectivity of $f$.
+        \item $f(y)<f(x)<f(z)$\\
+        In this case, let us consider the restriction of $f$ to the closure $[y,z]$, and to make it simpler let us denote this restriction $g:[y,z]\rightarrow \bbR$. This would be a continuous function, so the intermediate value theorem applies. Now in this case, $f(x)$ is a point between $g(y)$ and $g(z)$. By the IVT, there exists a $c$ such that $y<c<z$ and $g(c)=f(x)$, which implies $f(c)=f(x)$. However, since $x<y$, $c\neq x$ so this is a contradiction with the injectivity of $f$.
+    \end{enumerate}
+
+    So now we have shown all points between some arbitrary points(which are mapped while preserving the strictly increasing definition) are mapped to between the mappings of the arbitrary points. Now we must show that if there are 2 points which have this order preserving mapping, then any other pair of points would also have an order preserving mapping. 
+
+    To do this, let us choose an arbitrary $c,d\in (a,b)$ such that $c<d$. We have already assumed there is some $x,y\in (a,b)$ such that $f(x)<f(y)$, so let us consider the positions of $c$ and $d$ relative to $x$ and $y$.
+
+    The cases for these positions are the following. \begin{enumerate}
+        \item $c<d<x<y$\\
+        For this proof, let us first consider $d<x<y$. As $x$ is in between $d$ and $y$, $f(x)$ must be between $f(d)$ and $f(y)$. As we have assumed $f(x)<f(y)$, we know $f(d)<f(x)<f(y)$.
+
+        Now we will extend this to $c$. As $d$ is in between $c$ and $x$, $f(d)$ must be between $f(c)$ and $f(x)$. As we have shown $f(c)<f(x)$, we know $f(c)<f(d)<f(x)$.
+
+        Using this logic we can generalize this as a lemma: if $a<b<c$ and $f(b)<f(c)$, then $f(a)<f(b)<f(c)$,
+        \item $c<x<d<y$\\
+        Let us consider $c<x<y$. We know $f(x)<f(y)$, so $f(c)<f(x)<f(y)$. And according to what we have already proved, $f(d)$ is between $f(x)$ and $f(y)$, so $f(x)<f(d)<f(y)$.
+        \item $x<c<d<y$\\
+        In this case, the mapping of $f(d)$ must be between $f(x)$ and $f(y)$, so $f(x)<f(d)<f(y)$. Now we can again take this with $x<c<d$, and since $f(x)<f(d)$, we know $f(x)<f(c)<f(d)$.
+        \item $x<c<y<d$\\
+        Now again, we can take $x<c<y$ with the assumption $f(x)<f(y)$ and we know $f(x)<f(c)<f(y)$. 
+        
+        Now we will establish a new lemma for the case where we have an $a<b<c$ where we know $f(a)<f(b)$, and want to show $f(a)<f(b)<f(c)$. As $a<c$, $f(b)$ is between $f(a)$ and $f(c)$, so it must be that $f(a)<f(b)<f(c)$.
+
+        This lemma can be used with $c<y<d$ and $f(c)<f(y)$ to show $f(c)<f(y)<f(d)$.
+        \item $x<y<c<d$\\
+        We can use the newer lemma with $f(x)<f(y)$ and $x<y<c$ to know that $f(x)<f(y)<f(c)$, and then use this result with $y<c<d$ to get $f(y)<f(c)<f(d)$.
+    \end{enumerate}
+
+    This proves if a single case of $x,y\in (a,b)$ such that $x<y$ and $f(x)<f(y)$ exists, then this is true for any 2 points in $(a,b)$. 
+
+    Now we must show it is strictly increasing or strictly decreasing. Let $x,y\in (a,b)$ such that $x<y$. Let us look at the cases of $f(x)$ and $f(y)$ given by the trichotomy and the assumption that $f$ is injective.\begin{enumerate}
+        \item $f(x)<f(y)$\\
+        This means for any 2 points $c,d\in (a,b)$ such that $c<d$, their mappings will be such that $f(c)<f(d)$ by the proof until now, so the function is strictly increasing.
+        \item $f(x)>f(y)$\\
+        We want to show this is strictly decreasing. Assume towards contradiction that there exists a $c,d\in (a,b)$ such that $c<d$ and $f(c)<f(d)$. This contradicts the case assumption as it implies that as $x<y$, $f(x)<f(y)$.
+    \end{enumerate}
+\end{proof}
+\end{lemma}
+
+In Proposition 1.27 we saw that if $f:A\longrightarrow B$ is bijective then there is a bijection $g:B\longrightarrow A,$ called the {\em inverse function},  such that $(g\circ f)(a)=a, $ for all $a\in A$, and $(f\circ g)(b)=b,$ for all $b\in B.$ 
+We denote the inverse function $g$  by $f^{-1}$. 
+
+\begin{exercise} 
+Show that if $f\colon A\to \bbR$ is injective, then there is an injection $g:f(A)\to \bbR$  such that $(g\circ f)(a)=a,$ for all $a\in A,$ and $(f\circ g)(b)=b,$ for all $b\in f(A).$  
+This $g$ is called the inverse function for $f.$
+\begin{proof}
+    Let us define $g(x)=a$ where $a\in A$ such that $f(a)=x$. There are 2 items we must show to prove this is well-defined.\begin{enumerate}
+        \item Each element has a mapping.\\
+        Let $x\in f(A)$. There must exist an $a\in A$ such that $f(a)=x$ by the definition of an image, so $g(x)$ exists.
+        \item Each element is unique.\\
+        Let $x\in f(A)$. The $a\in A$ in that exists such that $f(a)=x$ must be unique, so $g(x)$ exists is unique.
+    \end{enumerate}
+    We want to show this is an injection, so let us assume towards contradiction that $x,y\in f(A)$ such that $x\neq y$ and, for some $a\in A$, $g(x)=g(y)=a$. Therefore $f(a)=x$ and $f(a)=y$, so the contradiction is $f$ is not well defined.
+    
+    Now we can show that $(g\circ f)(a)=a$. Let $a\in A$, and let us consider $g(f(a))$. By the definition of $g$, $g(f(a))$ maps to $a$.
+
+    And similarly, we can show $(f\circ g)(b)=b$. Let $b\in B$ and consider $f(g(b))$. There exists some $a\in A$ such that $f(a)=b$, so $g(b)=a$. And as $g(b)=a$, $f(g(b))=f(a)=b$.
+\end{proof}
+\end{exercise}
+
+\begin{theorem}\label{invfun}
+If $f\colon (a,b)\to\bbR$ is continuous and injective, then the inverse function $g\colon f((a,b))\to \bbR$ is continuous.
+\begin{proof}
+    Let $f:(a,b)\to\bbR$ be a continuous and injective function. Therefore it is strictly increasing or strictly decreasing. Without loss of generality, let us assume it is strictly increasing.
+    
+    Let $U$ be an open subset of $\bbR$. We want to show that $g^{-1}(U)$ is open in the domain of $g$, which is $f((a,b))$.
+    
+    By the definition of an inverse function, $g(y)=x$ if and only if $f(x)=y$. Therefore,
+    \[
+    g^{-1}(U) = \{ y \in f((a,b)) \mid g(y) \in U \} = \{ f(x) \in f((a,b)) \mid x \in U \} = f(U \cap (a,b)).
+    \]
+    Let $V = U \cap (a,b)$, and since $f(V)$ is equal to $g^{-1}(U)$ we want to show that $f(V)$ is open in $f((a,b))$. We also know $V$ is an open set as it is the intersection of 2 open sets.
+    
+    Let $y \in f(V)$. We want to find an open set $S$ such that $y \in S \sub f(V)$.
+    Since $y \in f(V)$, there exists an $x \in V$ such that $f(x)=y$. Since $V$ is open, there exists an open interval $(c,d)$ such that $x \in (c,d) \sub V$.  As $V \sub (a,b)$, we can take $c,d$ such that $a < c < x < d < b$ as in the case that $c=a$, we can just take a take a value $c\in (a,x)$, and symmetrically we can take $d\in (x,b)$. This means $[c,d]\sub (a,b)$.
+    
+    We will show that $f((c,d)) = (f(c), f(d))$.
+    First, let us show $f((c,d)) \sub (f(c), f(d))$. Let $z \in f((c,d))$. Then $z=f(t)$ for some $t \in (c,d)$. As $f$ is strictly increasing, $c < t < d$ implies $f(c) < f(t) < f(d)$, so $z \in (f(c), f(d))$.
+    
+    Now let us show $(f(c), f(d)) \sub f((c,d))$. Let $z \in (f(c), f(d))$. Since $f$ is continuous on $[c,d]$(continuous on a restriction), by IVT, there exists a $t$ between $c$ and $d$ such that $f(t)=z$. Since $c < t < d$, $t \in (c,d)$, so $z \in f((c,d))$.
+    
+    Therefore, $f((c,d)) = (f(c), f(d))$. This set is an open interval, and since $x \in (c,d)$, we know $y=f(x) \in (f(c), f(d))$. Furthermore, since $(c,d) \sub V$, we have:
+    \[
+    y \in (f(c), f(d)) = f((c,d)) \sub f(V).
+    \]
+    Thus, for every $y \in f(V)$, there is an open neighborhood of $y$ contained in $f(V)$. This means $f(V)$ is open, and since $f(V)\sub f((a,b))$, the intersection $f((a,b))\cap f(V)=f(V)$ so the set is also open in the domain of $g$ therefore $g^{-1}(U)$ is open. Thus $g$ is continuous.
+\end{proof}
+\end{theorem}
+
+
+
+\bigskip
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+\begin{enumerate}
+
+
+
+\item Suppose $f:X\to \bbR$. Show that $f$ 
+is continuous at  $x\in X$ if and only if for every open set $U$ containing $f(x),$ there is a set $V$ that is open in $X$ such that $x\in V$ and 
+$f(V)\subset U.$ 
+\begin{proof}
+    Let $f:X\to \bbR$ be a function. First let us prove that if $f$ is continuous at $x$, then for every open set $U$ containing $f(x)$, there is a set $V$ which is open in $X$ such that $x\in V$ and $f(V)\sub U$. By the definition of the function being continuous at $x$, for every region $R$ containing $f(x)$, there exists an open set(in $\bbR$) $S$ containing $x$ such that $S\cap X\sub f^{-1}(R)$. 
+    
+    Let $U$ be an open set containing $f(x)$. There exists a region $R$ such that $f(x)\in R\sub U$, and appropriately there exists some open set $S$ such that $x\in S\cap X\sub f^{-1}(R)\sub f^{-1}(U)$. Let $V=S\cap X$, so $V$ is open in $X$. By construction, $x\in V$, and since $V\sub f^{-1}(U)$, $f(V)\sub U$.
+
+    Now let us prove the other direction of the biconditional, that if for a point $x\in X$ such that for every open set $U$ containing $f(x)$, there exists a set $V$ that is open in $X$ such that $x\in V$ and $f(V)\sub U$, then $f$ is continuous at $x$.
+
+    When we say any open set $U$, this includes every region $R$ such that $f(x)\in R$. For this $f(x)\in R$, there exists an open set in $X$ $V$ such that $x\in V$ and $f(V)\subset R$. As $V$ is open in $X$, there exists an open set $S$ such that $S\cap X=V$, and trivially $x\in S$, so $x\in S\cap X$. As $f(V)\sub R$, $f^{-1}(f(V))\sub f^{-1}(R)$. However, we have shown that $f^{-1}(f(V))\subsetneq V$, so we must show $V\sub f^{-1}(R)$. Let $v\in V$ and we will show $v\in f^{-1}(R)$. We know $f(V)\sub R$, so $f(v)\in R$,  and therefore $v\in f^{-1}(R)$. Therefore $S\cap X\sub f^{-1}(R)$.
+\end{proof}
+
+
+\item
+Let $X\subset \bbR$ and let $f:X\longrightarrow \bbR. $ Let $A,B\subset \bbR.$ Either prove or give a counterexample to each of the following:
+\begin{enumerate}
+\item[a)] $f(A\cup B)=f(A)\cup f(B)$
+\begin{proof}
+    We will show this by containment. We can do both directions simultaneously with the following series of implications. Suppose $x\in f(A\cup B)$.\begin{align}
+        &x\in f(A\cup B)\\
+        \iff & \text{There is a } b\in A\cup B, f(b)=a\\\iff& b\in A\text{ or } b\in B
+        \\\iff&a\in f(A)\text{ or } a\in f(b)
+        \\\iff&a\in f(A)\cup f(b)
+    \end{align}
+\end{proof}
+\item[b)] $f(A\cap B)=f(A)\cap f(B)$
+\begin{proof}
+    This is not necessarily true in the case that $f$ is not injective. Let $X=\{1,2\}$ and $f$ be defined as $f(1)=1$ and $f(2)=1$. Let $A=\{1\}$ and $B=\{2\}$. Then $A\cap B=\emptyset$, so $f(A\cap B)=\emptyset$. However, $f(A)=\{1\}$ and $f(B)=\{1\}$, so $f(A)\cap f(B)=\{1\}$ and thus $f(A\cap B)\neq f(A)\cap f(B)$.
+\end{proof}
+\item[c)] $f(A\setminus B)=f(A)\setminus f(B)$
+\begin{proof}
+    This is again false in the case that the function is not injective. Take the same $f$ as the last question, that is let $X=\{1,2\}$ and $f$ be defined as $f(1)=1$ and $f(2)=1$. Let $A=\{1\}$ and $B=\{2\}$. Trivially $f(A\setminus B)=\{1\}$, however $f(A)\setminus f(B)=\emptyset$.
+\end{proof}
+\item[d)] $f(X)=\bbR.$
+\begin{proof}
+    This is false as the co-domain is not necessarily the same as the image of the function under the domain. Let $X=\{1\}$ and $f(x)=x$. Then $f(X)=\{1\}\neq \bbR$.
+\end{proof}
+\end{enumerate}
+
+
+\item
+Let $A \subset \bbR$ be an open set and define $\chi_A: \bbR \to \bbR$ by
+\[
+	\chi_A(x) =
+		\begin{cases}
+			1, \qquad &\text{if } x \in A,\\
+			0, &\text{if } x \notin A.
+		\end{cases}
+\]
+\begin{enumerate}
+	\item Show that $\chi_A$ is continuous at every point in $A$.
+    \begin{proof}
+        Let $x\in A$, and $R$ be a region such that $f(x)\in R$. We want to show there exists an open set $S$ such $x\in S$ and $S\cap \bbR\sub f^{-1}(R)$. There are 3 cases to be considered for $f^{-1}(R)$ to consider.\begin{enumerate}
+            \item $1\in R, 0\in R$\\
+            In this case, $f^{-1}(R)=\bbR$, and as $\bbR$ is an open set and $x\in \bbR$, we can take $S=\bbR$, and $\bbR\cap \bbR\subset \bbR$.
+            \item $1\in R, 0\notin R$\\
+            In this case, $f^{-1}(R)=A$, and $A$ is an open set with $x\in A$, and $A\cap \bbR=A\sub f^{-1}(R)$. 
+            \item $1\notin R$\\
+            We want to show this case does not exist, which we can do simply with the contradiction that $f(x)=1$ as $x\in A$, and $f(x)\in R$.
+        \end{enumerate}
+    \end{proof}
+	\item Where else is $\chi_A$ continuous?
+    \begin{proof}
+        We can prove that the function $\chi_A$ is continuous in the interior of $\bbR\setminus A$. Let us call this interior $B$, and we know it is an open set and $B\cap A=\emptyset$ from previous results. Now let us consider a point $x\in B$, and a region $R$ such that $f(x)\in \bbR$. We can again break this down into cases.\begin{enumerate}
+            \item $1\in R, 0\in R$\\
+            In this case, $f^{-1}(R)=\bbR$, and as $\bbR$ is an open set and $x\in \bbR$, we can take $S=\bbR$, and $\bbR\cap \bbR\subset \bbR$.
+            \item $1\notin R, 0\in R$\\
+            In this case, $B\subset f^{-1}(R)$, and $B$ is an open set with $x\in B$, and $B\cap \bbR=B\sub f^{-1}(R)$. 
+            \item $0\notin R$\\
+            This is not possible as $f(x)=0$ and $x\in B\sub \bbR\setminus A$, and $f(x)\in R$.
+        \end{enumerate}
+    \end{proof}
+\end{enumerate}
+
+
+
+
+\item
+Suppose that $f: (a,b) \longrightarrow \mathbb{R}$ is a continuous function. Prove that for any $x_1, x_2, \ldots x_n \in (a,b)$ there exists $t \in (a,b),$ such that
+$$
+f(t) = \frac{f(x_1)+f(x_2)+ \ldots +f(x_n)}{n}.
+$$ 
+
+\end{enumerate}
+\end{document}

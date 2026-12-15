@@ -1,0 +1,1261 @@
+\documentclass[11pt]{article}
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+%\usepackage{amsrefs}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage[all]{xy}
+\usepackage[mathcal]{eucal}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+%----------Commands----------
+
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+
+
+
+
+%% bold math capitals
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+
+%% blackboard bold math capitals
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+%% script math capitals
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+
+
+\renewcommand{\phi}{\varphi}
+
+\renewcommand{\emptyset}{\O}
+
+\providecommand{\abs}[1]{\lvert #1 \rvert}
+\providecommand{\norm}[1]{\lVert #1 \rVert}
+
+
+\providecommand{\x}{\times}
+
+
+
+
+\providecommand{\ar}{\rightarrow}
+\providecommand{\arr}{\longrightarrow}
+
+
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+
+
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+
+
+
+\numberwithin{equation}{subsection}
+
+
+%----------Title-------------
+\newcommand{\hide}[1]{{\color{red} #1}} 
+\newcommand{\com}[1]{{\color{blue} #1}} 
+\newcommand{\meta}[1]{{\color{green} #1}} 
+
+%----------QED symbol and macros used in my journal work----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\bigUn}[1]{\bigcup ^{#1}_{i=1}}
+
+\begin{document}
+
+\pagestyle{plain}
+
+
+%%---  sheet number for theorem counter
+\setcounter{section}{1}   
+
+\head{MATH 161, Autumn 2025\\ SCRIPT 1: Sets, Functions and Cardinality } 
+
+
+
+
+Sets and functions are among the most fundamental objects in mathematics.  A formal treatment
+of set theory was first undertaken at the end of the 19th Century and was finally codified
+in the form of the Zermelo-Fraenkel axioms.  While fascinating in its own right, pursuit of these
+formalisms at this point would distract us from our main purpose of studying Calculus.  Thus, we
+present a simplified version that will suffice for our immediate purposes.
+
+
+
+\subsection*{Sets}
+
+\begin{definition} (Working Definition)
+A {\em set} is an object $S$ with the property that, given any $x$, we have the dichotomy that precisely
+one of the two conditions $x\in S$ or $x\not\in S$ is true.  In the former case, we say that $x$ is an 
+{\em element} of $S$, and in the latter, we say that $x$ is not an element of $S$.
+\end{definition}
+
+
+A set is often presented in one of the following forms:
+\begin{itemize}
+\item
+A complete listing of its elements.
+
+Example:  the set $S=\{1,2,3,4,5\}$ contains precisely the 
+five smallest positive integers.
+
+
+\item
+A listing of some of its elements with ellipses to indicate unnamed elements.
+
+Example 1:  the set $S=\{3, 4, 5, \ldots, 100\}$ contains the positive integers from 3 to 100,
+including 6 through 99, even though these latter are not explicitly named.  
+
+
+Example 2:  the set $S=\{2, 4, 6, \ldots, 2n, \ldots \}$ is the set of all positive even integers.
+
+
+\item
+A two-part indication of the elements of the set by first identifying the source of all elements
+and then giving additional conditions for membership in the set.
+
+Example 1: 
+$S=\{x\in {\mathbb N}\mid \mbox{$x$ is prime}\}$ is the set of primes.  
+
+
+Example 2:
+$S=\{x\in {\mathbb Z}\mid \mbox{$x^2<3$}\}$ is the set of integers whose squares are less than 3.
+\end{itemize}
+
+\begin{definition}  
+Two sets $A$ and $B$ are {\em equal} if they contain precisely the same elements, that is, $x\in A$
+if and only if $x\in B$.  When $A$ and $B$ are equal, we denote this by $A=B$.
+\end{definition}
+
+\begin{definition}  
+A set $A$ is a {\em subset} of a set $B$ if every element of $A$ is also an element of $B$, that is,
+if $x\in A$, then $x\in B$.  When $A$ is a subset of $B$, we denote this by $A\subset B$.  If $A\subset B$ but $A\neq B$ 
+we say that $A$ is a {\em proper} subset of $B.$ 
+\end{definition}
+
+
+\begin{exercise}
+Let $A=\{1, \{2\}\}$.  Is $1\in A$?  Is $2\in A$?  Is $\{1\}\subset A$?  Is $\{2\}\subset A$?  
+Is $1\subset A$?  Is $\{1\}\in A$?  Is $\{2\}\in A$?  Is $\{\{2\}\}\subset A$?  
+Explain.
+\end{exercise}
+\begin{proof}
+$1\in A$? Yes \\
+    Is $2\in A$? No, as A contains a set which contains 2, not 2 itself\\ 
+    Is $\{1\}\subset A$? Yes \\
+    Is $\{2\}\subset A$? No, as $\{\{2\}\}\subset A$ and ${2} \in A$ \\
+    Is $1\subset A$? No, as 1 is not a set so it cannot be a subset. \\
+    Is $\{1\}\in A$? No \\
+    Is $\{2\}\in A$? Yes \\
+    Is $\{\{2\}\}\subset A$? Yes \\
+\end{proof}
+
+
+\begin{definition}  Let $A$ and $B$ be two sets. 
+The \emph{union} of $A$ and $B$ is the set
+\[
+A \cup B = \{x \mid \text{$x \in A$ or $x \in B$} \}.
+\]
+\end{definition}
+
+\begin{definition}  Let $A$ and $B$ be two sets. 
+The \emph{intersection} of $A$ and $B$ is the set
+\[
+A \cap B = \{ x \mid \text{$x \in A$ and $x \in B$} \}.
+\]
+\end{definition}
+
+\begin{theorem} \label{basicsets}
+Let $A$ and $B$ be two sets.  Then:
+
+\begin{enumerate}
+\item[a)]
+$A=B$ if and only if $A\subset B$ and $B\subset A$.
+\item[b)]
+$A\subset A\cup B$.
+
+\item[c)]
+$A\cap B\subset A$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+    \begin{enumerate}
+        \item[a)] 
+        $A=B$ if and only if $A\subset B$ and $B\subset A$.\\
+        By definition, A is a subset of B if all the elements in A are in B, and B is a subset of A if all the elements of B are in A. So for them to be subsets of each other $x\in A \iff x\in B$, which is the definition of $A=B$, so $A\subset B$ and $B \subset A \implies A = B$.\\
+        The definition of $A=B$ is $x\in A \iff x\in B$. This means that every element in A is in B, and every element in B is in A, which means that $A\subset B$ and $B \subset A$. So $A = B\implies A\subset B$ and $B \subset A$
+        \item[b)]
+        $A\subset A\cup B$.\\
+        The definition of a union is $A \cup B = \{x \mid \text{$x \in A$ or $x \in B$} \}$, so if $x\in A, x \in A \cup B$, which means A is a subset of A union B by definition of subset.
+        \item[c)]
+        $A\cap B\subset A$\\
+        By definition, the set created by A intersection B is $\{x \mid x\in A$ and $x \in B \}$, so all elements in this intersection must be in A, which is a subset of A by definition.
+    \end{enumerate}
+\end{proof}
+
+
+A special example of the intersection of two sets is when the two sets have no elements in common.
+This motivates the following definition.
+
+\begin{definition}  
+The \emph{empty set} is the set with no elements, and it is denoted $\emptyset$.  That is,
+no matter what $x$ is, we have $x\not\in \emptyset$.
+\end{definition}  
+
+\begin{definition}  
+Two sets $A$ and $B$ are \emph{disjoint} if $A\cap B=\emptyset$.
+\end{definition}  
+
+\begin{exercise}  
+Show that if $A$ is any set, then $\emptyset\subset A$.
+\end{exercise}
+\begin{proof}
+    Ff $A$ is any set, then $\emptyset\subset A$.\\
+    It is proven that $A\cap B\subset A$. If $A$ and $B$ are disjoint, $A\cap B = \emptyset$. Therefore, $\emptyset \subset A$
+\end{proof}
+
+
+
+\begin{definition}  
+Let $A$ and $B$ be two sets. 
+The \emph{difference} of $B$ from $A$ is the set
+\[
+A \setminus B = \{ x \in A \mid x \notin B \}.
+\]
+\end{definition}
+
+The set $A \setminus B$ is also called the \emph{complement} of $B$ relative to $A$.
+When the set $A$ is clear from the context, this set is sometimes denoted $B^{c}$, but we will 
+try to avoid this imprecise formulation and use it only with warning.
+
+\begin{exercise} 
+Let $A=\{x\in\bbN\mid x\text{ is even}\}; B=\{x\in\bbN\mid x\text{ is odd}\}; C=\{x\in\bbN\mid x\text{ is prime}\}; D=\{x\in\bbN\mid x\text{ is a perfect square}\}.$
+Find all possible set differences.
+\end{exercise}
+\begin{proof}
+List of differences:
+    $A\setminus B = \emptyset$\\
+    $A\setminus C = \{x\in\bbN\mid x \not =2, x\text{ is even}\}$\\
+    $A\setminus D = \{x\in\bbN\mid x\text{ is even and not a perfect square}\}$\\
+    $B\setminus A = B$\\
+    $B\setminus C = \{x\in\bbN\mid x\text{ is odd and composite}\}$\\
+    $B\setminus D = \{x\in\bbN\mid x\text{ is odd and not a perfect square}\}$\\
+    $C\setminus A = \{x\in\bbN\mid x\text{ is prime and odd}\}$\\
+    $C\setminus B = \{2\}$\\
+    $C\setminus D = \{x\in\bbN\mid x\text{ is prime}\}$\\
+    $D\setminus A = \{x\in\bbN\mid x\text{ is a perfect square which is odd}\}$\\
+    $D\setminus B = \{x\in\bbN\mid x\text{ is a perfect square which is even}\}$\\
+    $D\setminus C = \{x\in\bbN\mid x\text{ is a perfect square which is even}\}$
+\end{proof}
+ 
+
+\begin{theorem} 
+Let $A,B$ and $X$ be sets.  Then:
+\begin{enumerate}
+\item[a)]
+$X\setminus (A\cup B)=(X\setminus A)\cap (X\setminus B)$
+
+\item[b)]
+$X\setminus (A\cap B)=(X\setminus A)\cup (X\setminus B)$
+\end{enumerate}
+\end{theorem}
+
+Sometimes we will encounter families of sets. The definitions of intersection/union can be extended to infinitely many sets. 
+
+
+\begin{definition}
+
+ Let $\mathcal{A}=\{A_\lambda\mid \lambda\in I\}$ be a collection of sets indexed by a nonempty set $I.$ Then the intersection and union of $\mathcal{A}$ are the sets
+$$\bigcap_{\lambda\in I} A_\lambda =\{x\mid x\in A_\lambda, \text{ for all } \lambda\in I\},$$
+and
+$$\bigcup_{\lambda\in I}A_\lambda =\{x\mid x\in A_\lambda, \text{ for some }\lambda\in I\}.$$
+\end{definition}
+
+\begin{theorem}  
+Let $X$ be a set, and let  $\mathcal{A}=\{A_\lambda\mid \lambda\in I\}$ be a nonempty collection of sets. Then:
+\begin{enumerate}
+\item
+$X\setminus \left( \bigcup_{\lambda\in I}A_\lambda\right) =\bigcap_{\lambda\in I} (X\setminus A_\lambda)$
+
+\item
+$X\setminus \left( \bigcap_{\lambda\in I}A_\lambda\right)  =\bigcup_{\lambda\in I} (X\setminus A_\lambda).$
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+    Let $X$ be a set, and let  $\mathcal{A}=\{A_\lambda\mid \lambda\in I\}$ be a nonempty collection of sets. Then
+    \begin{equation}
+        X\setminus \left( \bigcup_{\lambda\in I}A_\lambda\right) =\bigcap_{\lambda\in I} (X\setminus A_\lambda).
+    \end{equation}
+    To prove this, suppose that $x \in X\setminus \left( \bigcup_{\lambda\in I}A_\lambda\right)$
+    \begin{align}
+        &\iff x \in X \text{ and } x\not \in \bigcup_{\lambda\in I}A_\lambda\\
+        &\iff x \in X \text{ and } \not \exists \lambda \in I, x \in A_\lambda\\
+        &\iff x \in X \text{ and } \forall \lambda \in I, x \not\in A_\lambda\\
+        &\iff \forall \lambda \in I( x \in X \text{ and } x \not\in A_\lambda)\\
+        &\iff \forall \lambda \in I(x \in X \setminus A_\lambda)\\
+        &\iff x \in \bigcap_{\lambda\in I} (X\setminus A_\lambda)
+    \end{align}
+    Exercise 1.13 part 1 is just a case of this where the collection of sets has only 2 sets.
+\end{proof}
+\begin{proof}
+    Let $X$ be a set, and let  $\mathcal{A}=\{A_\lambda\mid \lambda\in I\}$ be a nonempty collection of sets. Then
+    \begin{equation}
+    X\setminus \left( \bigcap_{\lambda\in I}A_\lambda\right)  =\bigcup_{\lambda\in I} (X\setminus A_\lambda).
+    \end{equation}
+    To prove this, suppose that $x \in X\setminus \left( \bigcap_{\lambda\in I}A_\lambda\right)$
+    \begin{align}
+        &\iff x \in X \text{ and } x\not \in \bigcap_{\lambda\in I}A_\lambda\\
+        &\iff x \in X \text{ and } \not \forall \lambda \in I, x \in A_\lambda\\
+        &\iff x \in X \text{ and } \exists \lambda \in I, x \not\in A_\lambda\\
+        &\iff \exists \lambda \in I( x \in X \text{ and } x \not\in A_\lambda)\\
+        &\iff \exists \lambda \in I(x \in X \setminus A_\lambda)\\
+        &\iff x \in \bigcup_{\lambda\in I} (X\setminus A_\lambda)
+    \end{align}
+    Exercise 1.13 part 2 is just a case of this where the collection of sets has only 2 sets.
+\end{proof}
+\medskip
+
+
+\begin{definition}  Let $A$ and $B$ be two nonempty sets. 
+The \emph{Cartesian product} of $A$ and $B$ is the set of ordered pairs
+\[
+A \times B = \{ (a, b) \mid \text{$a \in A$ and $b \in B$} \}.
+\]
+If $(a, b)$ and $(a', b') \in A \times B$, we say that $(a, b)$ and $(a', b')$ are
+\emph{equal} if and only if $a = a'$ and $b = b'$. In this case, we write $
+(a, b) = (a', b').$
+
+
+\end{definition}
+
+
+
+
+\subsection*{Functions}
+
+\begin{definition} Let $A$ and $B$ be two nonempty sets.  
+A \emph{function} $f$ from $A$ to $B$ is a subset $f \subset A \times B$ such that for all $a \in A$ there exists a unique $b \in B$ satisfying $(a, b) \in f$.  To express the idea that $(a, b) \in f$, we most
+often write $f(a) = b$.  To express that $f$ is a function from $A$ to $B$ in symbols we write $f \colon A \rightarrow B$.  
+\end{definition}
+
+
+\begin{exercise}  
+Let the function $f \colon \mathbb{Z} \rightarrow \mathbb{Z}$ be defined by
+$f(n)=2n$.  Write $f$ as a subset of $\mathbb{Z} \times \mathbb{Z}$.  
+\end{exercise}
+\begin{proof}
+$n\in \mathbb{Z} \implies 2n\in \mathbb{Z}$ and $(n,2n)\in f$ therefore $f \subset \mathbb{Z} \times \mathbb{Z}$
+\end{proof}
+
+
+\begin{definition}  Let $f \colon A \rightarrow B$ be a function.  The \emph{domain} of $f$ is $A$ and the \emph{codomain} of $f$ is $B.$\\
+If $X \subset A$, then the \emph{image of $X$ under $f$} is the set
+\[
+f(X) = \{ f(x) \in B \mid  x \in X \}.
+\]
+If $Y \subset B$, then the \emph{preimage of $Y$ under $f$} is the set
+\[
+f^{-1}(Y) = \{ a \in A \mid f(a) \in Y \}.
+\]
+\end{definition}
+
+\begin{exercise}
+Must $f(f^{-1}(Y))=Y$ and $f^{-1}(f(X))=X?$ For each, either prove that it always holds or give a counterexample.
+\end{exercise}
+\begin{proof}
+Counterexample for $f^{-1}(f(X))=X?$:\\
+    $f: \mathbb{Z} \rightarrow \mathbb{Z}$ is defined as $f(x) = x^2$, and $X = {1}$. $f(X) = {1}, f^{-1}(f(X)) = {1,-1}$\\
+
+    Counterexample for $f(f^{-1}(Y))=Y$:\\
+    Let $f:\mathbb{Z}\rightarrow\mathbb{Z}$ be defined as $f(x)=x^2$ and $Y=\{-1\}$. Then $f^{-1}(Y)=\emptyset$ and then $f(f^{-1}(Y))=\emptyset \not = Y$
+\end{proof}
+
+
+
+\begin{definition}  A function $f \colon A \rightarrow B$ is \emph{surjective} (also known as `onto') if, 
+for every $b\in B$, there is some $a\in A$ such that $f(a) = b$.  The function $f$ is \emph{injective} (also known as `one-to-one') if for all $a, a' \in A$, if $f(a) = f(a')$, then $a = a'$.  The function $f$ is \emph{bijective}, (also known as a bijection or a `one-to-one' correspondence) if it is surjective and injective.
+\end{definition}
+
+
+
+\begin{exercise}
+Let $f:{\mathbb N}\rightarrow {\mathbb N}$ be defined by $f(n)=n+2$.  Is $f$ injective?  Is $f$ surjective?
+\end{exercise}
+\begin{proof}
+It is injective and not surjective as for the natural numbers $1$ and $2$ there is no value in $\mathbb{N}$.
+\end{proof}
+
+
+\begin{exercise}
+Let $f:{\mathbb Z}\rightarrow {\mathbb Z}$ be defined by $f(x)=x+2$.  Is $f$ injective?  Is $f$ surjective?
+\end{exercise}
+\begin{proof}
+It is both injective and surjective, as for every integer in the codomain the value 2 less than it is in the domain, and it is unique.
+\end{proof}
+
+
+\begin{exercise}
+Let $f:{\mathbb N}\rightarrow {\mathbb N}$ be defined by $f(n)=n^2$.  Is $f$ injective?  Is $f$ surjective?
+\end{exercise}
+\begin{proof}
+It is injective and not surjective as every square number only has one root in the natural numbers, but not every number is a perfect square so some do not have a root in the natural numbers. 
+\end{proof}
+
+
+\begin{exercise}
+Let $f:{\mathbb Z}\rightarrow {\mathbb Z}$ be defined by $f(x)=x^2$.  Is $f$ injective?  Is $f$ surjective?
+\end{exercise}
+\begin{proof}
+It is neither as the negative integers and some positive integers do not have integer roots so $f$ is not surjective, and the negative integers have the same squares as their positive counterparts so it is not injective either.
+\end{proof}
+
+
+
+
+
+\begin{definition}
+Let $f:A\longrightarrow B$ and $g:B\longrightarrow C. $ Then the \emph{composition} $g\circ f: A\longrightarrow C$ is defined by $(g\circ f)(x)=g(f(x)),$ for all $x\in A.$ 
+\end{definition}
+
+\begin{proposition}  Let $A$, $B$, and $C$ be sets and suppose that $f:A\longrightarrow B$  and  $g:B\longrightarrow C.$  Then $g\circ f:A\longrightarrow C$ and
+\begin{enumerate}
+\item[a)] if $f$ and $g$ are both injections, so is $g\circ f.$
+\item[b)] if $f$ and $g$ are both surjections, so is $g\circ f.$
+\item[c)] if $f$ and $g$ are both bijections, so is $g\circ f.$
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+        \item [a)] Suppose that $(g \circ f)(a_0) = (g \circ f)(a_1) =  g(f(a_0)) = g(f(a_1))$ where $a_0, a_1 \in A$. Based on the injectivity of $g$, $f(a_0)=f(a_1)$, and based on the injectivity of $f$, $a_0=a_1$. Therefore, if $(g \circ f)(a_0) = (g \circ f)(a_1)$ then $a_0=a_1$ and $g \circ f$ is injective
+        \item [b)] $\forall c \in C, \exists b\in B$ such that $g(b)=c$ based on the surjectivity of g. For this $b$, $\exists a \in A$ such that $f(a) = b$ based on the surjectivity of $f$. Therefore, $\forall c \in C, \exists a\in A$ such that $c=g(f(a)) = (g \circ f)(a)$, so $g \circ f$ is surjective.
+        \item  [c)] If $f$ and $g$ are surjective and injective, $g \circ f$ is injective and surjective (based on parts a and b) and therefore bijective
+    \end{enumerate}
+\end{proof}
+ 
+
+\begin{proposition} 
+Suppose that $f \colon A \rightarrow B$ is bijective.  
+Then there exists a bijection $g \colon B \rightarrow A$ that satisfies $(g\circ f)(a)=a, \forall a\in A$, and $(f\circ g)(b)=b,$ for all $b\in B.$ 
+The function $g$ is often called the \emph{inverse} of $f$ and  denoted $f^{-1}$. It should not be confused with the preimage. 
+\end{proposition}
+\begin{proof}
+Proof that the bijection $g: B \rightarrow A$ exists:\\
+    The function is $f: A \rightarrow B$ exists if $\forall a \in A, \exists! b\in B$ such that $f(a) = b$(definition 1.17). 
+    \\A bijective function means $\forall b \in B, \exists a \in A$ such that $f(a) = b$, and that only one $a$ maps to $b$. This can be written as $\forall b \in B \exists! a\in A$, showing $g: B \rightarrow A$ is a function, and it is bijective by the converse statement that the existence of $f$ means the bijection of $g$. 
+    
+    Proof that $(g\circ f)(a) = a, \forall a \in A$ and $(f\circ g)(b) = b, \forall b \in B$:\\
+    $\forall a\in A, \exists b \in B$ such that $f(a)=b,g(b)=a$ due to the definition of $f$ and $g$, so $g(f(a)) = a$.
+    \\$\forall b\in B, \exists a \in A$ such that $g(b)=a, f(a)=b$ due to the definition of $f$ and $g$, so $f(g(b)) = b$
+        
+\end{proof}
+
+
+
+
+\begin{definition}
+We say that two sets $A$ and $B$ are in \emph{bijective correspondence} when there exists a bijection from $A$ to $B$ or, equivalently, from $B$ to $A$.
+\end{definition}
+
+
+
+
+\subsection*{Cardinality}
+
+\begin{definition}  
+Let $n \in \mathbb{N}$ be a natural number.  We define $[n]$ to be the set $\{1, 2, \dotsc, n \}$.  
+Additionally, we define $[0]=\emptyset$.
+\end{definition}
+
+\begin{definition}  
+A set $A$ is \emph{finite} if $A=\emptyset$ or if there exists a natural number $n$ and a bijective correspondence between $A$ and the set $[n].$   If $A$ is not finite, we say that $A$ is \emph{infinite}.
+\end{definition}
+
+
+
+
+\begin{theorem}
+
+Let $n, m\in {\mathbb N}$ with $n<m$.  \\ Then there does not exist an injective function
+$f:[m]\rightarrow [n]$.
+\end{theorem}
+{\it Hint: Fix $k\in\mathbb N.$ Prove, by induction on $n$, that for all $n\in\mathbb{N},$ there is no injective function $f:[n+k]\longrightarrow [n].$}
+\begin{proof}
+    For $n$ in $\bbN$, let $P(n)$ be the following statement.\\
+    For a fixed $k$ in $\bbN$, there is no injective function $f:[n+k]\rightarrow[n]$.\\The proof will be done through induction. \\
+    
+    The base case would be $P(1)$, so the function is $f:[1+k]\rightarrow[1]$. The set $[1+k]$ is equal to $\{1, 2,...,1+k\}$ and $[1]$ is equal to $\{1\}$. Each value in the codomain must map to a value in the domain, so $f(1) = 1, f(2)=1,...,f(1+k)=1$, so the function $f:[1+k]\rightarrow[1]$ cannot be injective.\\
+
+    We will assume that the function $f:[n+k]\rightarrow[n]$ is not injective. To prove the inductive step, we will do a proof by contradiction.\\We will assume towards contradiction that if the function $g[n+k+1]\rightarrow[n+1]$ is injective. We will prove that if this assumption towards contradiction is true, the function $f:[n+k]\rightarrow[n]$ is also injective.\\ To prove this statement, We can split it into 3 cases:
+    \begin{enumerate}
+        \item [Case 1] The value of $g(n+k+1)$ is $n+1$\\ If this is the case, no value in $[n+k+1]$ can map to $n+1$, as this would void the injectivity of $g$. We can restrict the domain and codomain to exclude the elements $n+k+1$ and $n+1$ respectively to create a function $f:[n+k] \rightarrow [n]$. This removal does not create any new mappings $f$. Unless the mappings which void the injectivity were already present in $g$, $f$ will be injective. Therefore, the assumption contradicts with the inductive hypothesis for this case as if $g$ is not injective then $f$ is not injective, so if $f$ is injective $g$ must be injective.
+        \item  [Case 2] No value of $[n+k+1]$ maps to $n+1$\\ This means that $n+k+1$ maps to an element within $[n]$. Similar to before, we can restrict the domain and codomain to exclude $n+k+1$ and $n+1$ to create without creating any new mappings, creating the contradicition between the assumption and the inductive hypothesis, showing the inductive step is true in this case aswell.
+        \item  [Case 3] A value from the subset of the domain $[n+k]$ maps to $n+1$.\\This means $g(n+k+1)$ is maps to a value within the subset of the codomain $[n]$, as if it mapped to $n+1$ $g$ would not be injective. To prove this is a contradiction, we will create a piecewise function $h:[n+k+1] \rightarrow [n+1]$ and is defined as \begin{equation}
+            h(x) = 
+            \begin{cases} 
+              g(x) & x\in [n+k], g(x) \not = n+1\\
+              g(n+k+1) & g(x) = n+1\\
+              n+1 & x=n+k+1
+           \end{cases}.
+        \end{equation}
+        This function behaves the same as case 1, so we can say that if $h$ is injective, $f$ is injective. To prove that $h$ is injective if and only if $g$ is injective, we can divide this into cases. The cases will be different values for 2 elements $a, a'$ in $[n+k+1]$. Let the conditions 1, 2, and 3 be $x\in [n+k], g(x) \not = n+1;g(x) = n+1;$ and $x=n+k+1$ respectively. $a$ and $a'$ can each meet one of 3 conditions of the piecewise function, and since $a$ meeting condition 2 and $a'$ meeting condition 1 is the same as if $a'$ met condition 2 and $a$ met condition. Based on this, there are 6 cases:\begin{enumerate}
+            \item $a$ and $a'$ meet condition 1\\
+            In this case, if $h(a)=h(a')$ then $g(a)=g(a')$, so unless $g$ is not injective, $a=a'$
+            \item $a$ and $a'$ meet condition 2\\
+            Only one value in the domain meets the condition $g(x)=n+1$ if $g$ is injective and therefore $h(a)=h(a')$ implies $a'=a$.
+            \item $a$ and $a'$ meet condition 3\\
+            Both $a'$ and $a$ must be equal to $n+k+1$, and $h(a)=h(a')=n+1$.
+            \item $a$ meets condition 1 and $a'$ meets condition 2\\
+            $h(a)=h(a')$ means that there exists a value other than $n+k+1$ which maps to $n+k+1$, so unless $g$ is not injective, $h(a)=h(a')$ cannot exist in this case and therefore does not create an injectivity in $h$.
+            \item $a$ meets condition 1 and $a'$ meets condition 3\\
+            There cannot exist a value within the first condition that maps to $n+1$ by the definition of the condition itself, so $h(a)\not = h(a')$ as $h(a') = n+1$.
+            \item  $a$ meets condition 2 and $a'$ meets condition 3\\
+            If $h(a)=h(a')$ then $g(n+k+1)=n+1$. However, we have established as a part of the overall case that $g(n+k+1) \not = n+1$ as that voids the injectivity of $g$, so in this case aswell, $h$ is only injective if and only if $g$ is injective.
+        \end{enumerate}
+        These 6 cases shows that no matter the values within the codomain, $h$ is injective if and only if $g$ is injective, and if the injectivity of $h$ contradicts with the inductive hypothesis, $g$ must not be injective.
+    \end{enumerate}
+    Therefore, the inductive step is proven true and by the power of induction, $P(n)$ is true for all natural numbers $n$
+\end{proof}
+ 
+
+
+\begin{theorem}  \label{bij}
+Let $A$ be a finite set. Suppose that $A$ is in bijective correspondence both with $[m]$ and with $[n]$.  Then $m = n$.
+\end{theorem}
+
+The preceding result allows us to make the following important definition.
+
+\begin{definition}[Cardinality of a finite set]
+ If $A$ is a finite set that is in bijective correspondence with $[n]$, then we say that the \emph{cardinality} of $A$ is $n$, and we write $\abs{A} = n$.  (By   Theorem~\ref{bij}, there is exactly one such natural number $n$.) We define the cardinality of the empty set to be $0.$
+\end{definition}
+
+
+
+
+
+\begin{exercise}
+Let $A$ and $B$ be finite sets. 
+\begin{enumerate}
+\item[a)]
+ If $A\subset B$, then $|A|\leq |B|$.
+\begin{proof}
+     Let $f:A\rightarrow B$ be defined as $f(x)=x$. $f$ is injective as only $a\in A$ will map to $a\in B$. Let $n,m \in \bbN$ such that $A$ and $B$ are bijective with $[n]$ and $[m]$ respectively. Based on these, we can declare 2 new function $g:[n]\rightarrow A$ and $h:B\rightarrow [m]$, which are both injections. Based on the injectivity of these functions, we know that the composite function $(g\circ f\circ h):[n]\rightarrow [m]$ is injective. Using excercise 1.32, we know that $n$ cannot be greater than $m$ if the composite function is injective, so $m\ge n$, and therefore $|A| \leq |B|$.
+ \end{proof}
+
+\item[b)]
+Let  $A\cap B=\emptyset.$ Then $|A\cup B|=|A|+|B|.$
+\begin{proof}
+    Let $n,m \in \bbN$ such that $f:A\rightarrow [n]$ and $g:B\rightarrow [m]$ be bijections. Based on these 2 functions, we can create the following piecewise function $h: A\cup B \rightarrow [n+m]$ which is defined by
+    \begin{equation}
+        h(x)=\begin{cases}
+            f(x)&x\in A\\n+g(x)&x\in B
+        \end{cases}.
+    \end{equation}\\
+    To prove it is bijective, we will prove it is injective and surjective:\\
+    
+    1. Let $x,x'\in [n+m]$ such that $h(x)=h(x')$. \\If $x\in A$ then $f(x)=h(x')$, and since $n+g(x)$ cannot produce values less than $n$ which is the max $f(x)$ it must fall in the other condition so $x'\in A$ aswell. Therefore, if $x\in A$, then $x=x'$. \\ If $x\in B$, then $n+g(x)=h(x')$. Since $f(x)$ is not producing values above $n$, $x'\in B$ as it must fall under the other condition in the piecewise. Therefore, $n+g(x)=n+g(x')$ which implies $g(x)=g(x')$ so $x=x'$.\\Therefore, the function is injective.\\
+    
+    2. The set $[n+m]$ is a union of the function $[n]$ and $\{n+1, n+2,...,n+m\}$. The values in the set $[n]$ are produced by the first condition, $x\in A$, and the second set is produced by the second condition, $x\in B$, as $g(x)$ produces the set $\{1,2,3,...,m\}$, so when added to $n$, it will produce the second set in the union. Therefore for all elements in $[n+m]$, there exists a value $x$ such that $h(x)$ maps to each element, and the function is surjective.\\
+
+    This shows that the cardinality of $A\cup B$ is $n+m$, so $|A\cup B| = n+m=|A|+|B|$
+\end{proof}
+ 
+\item[c)] 
+$|A\cup B|+|A\cap B|=|A|+|B|$
+\begin{proof}
+    To show $|A\cup B| +|A\cap B|=|A|+|B|$, we will say that $n=|A\cap B|$ where $n\in (\bbN \cup \{0\})$ and induct on $n$. The statement $P(n)$ is $|A\cup B| +n=|A|+|B|$.\\
+    The base case, $n=0$, is the previous proof, as the cardinality of the empty set is 0.\\
+    We can assume that $|A\cup B| +n=|A|+|B|$ is true, and based of this assumption we will try and prove that $|A\cup B| +|A\cap B|=|A|+|B|$, where $|A\cap B|=n+1$. \\
+    To show this, let us take an element $x$ from both $A$ and $B$, that is $x\in A$ and $x\in B$. Let us declare $A'=A/\{x\}$ and $B'=B/\{x\}$. Then $|A'|=|A|-1$ and $|B'|=|B|-1$. We also know that $|A'\cup B'|=|A\cup B|-1$ since one common element is removed from both of them, and $|A'\cap B'|=|A\cap B|-1$ for the same reason. Then we can compute $|A'\cap B'|=(n+1)-1=n$.\\
+    Based on our assumption, we therefore know that $|A'\cup B'| + |A'\cap B'|=|A'|+|B'|$. This implies $|A\cup B|-1 + |A\cap B|-1=|A|-1+|B|-1$, which means $|A\cup B| + |A\cap B|=|A|+|B|$, and since $|A\cap B|=n+1$, the inductive step is proven true. \\
+    And by the variant of mathematical induction we have proved in additional excercis 1 of script 0, we can say that $P(n)$ is true for all $n\in (\bbN \cup \{0\})$
+\end{proof}
+
+\item[d)]  
+ $|A\times B|=|A|\cdot |B|$.
+\begin{proof}
+ By defintion, $|A\times B|=\{(a,b)\mid a\in A, b\in B\}$. Let the cardinality of $A$ and $B$ be $n$ and $m$ respectively. Let us declare 2 variables $i\in [n]$ and $j \in [m]$. Since $A$ and $B$ are bijective with $[n]$ and $[m]$ respectively we can declare the following 2 statements:
+ \begin{align}
+     &a_i \in A \text{ such that } A = \{a_1,a_2,a_3,...,a_n\} \text{ and}\\
+     &b_j \in B \text{ such that } B = \{b_1,b_2,b_3,...,b_n\}.
+ \end{align}
+ Therefore, we can also rewrite the definition of $A\times B$ as\begin{equation}
+     A\times B = \{(a_i, b_j)\mid i\in [n], j\in [m]\}.
+ \end{equation}
+ We can also declare the following set for all $i\in [n]$, which is \begin{equation}
+     C_i= \{(a_i, b_j)\mid j\in [m]\}.
+ \end{equation}
+ We know the cardinality of this set is $m$ by construction. We can also rewrite the definition of $A\times B$ interms of this set:\begin{equation}
+     A\times B = \bigUn{n}C_i = C_1\cup C_2\cup C_3\cup ...\cup C_n.
+ \end{equation}
+ To progress further in the proof, we must establish a lemma to show that all sets $C_i$ are disjoint. 
+ \begin{lemma}
+     We want to show for any $k,k'\in[n]$ and $k\not=k'$ that $C_{k'}\cap C_k=\emptyset$.\\ Let us show that no $x$ exists such that $x\in C_k$ and $x\in C_{k'}$, as that shows the intersection is empty as there are no common elements.\\
+     We can let $j, j'$ be elements of $[m]$, then $x=(a_k, b_j)$ and $x=(a_{k'}, b_{j'})$. As $k\not = k'$, $a_k \not = a_{k'}$, so $(a_k, b_j)\not =(a_{k'}, b_{j'})$, which means $x$ cannot exist as it cannot equal to 2 unequal elements. 
+ \end{lemma}
+ The statement, which we can declare for $n\in \bbN$, $P(n)$ is \begin{equation}
+      |\bigUn{n}C_i| = m\cdot n.
+ \end{equation}
+ The base case, $P(1)$ is $|\bigUn{1}C_i|$, which is equal to $|C_1|$, which is $m$ by construction.\\
+ We can assume $P(n)$, which is $|\bigUn{n}C_i| = m\cdot n$, and using this we want to show $|\bigUn{n+1}C_i|=m\cdot (n+1)$. To do this, we can perform the following computations:
+ \begin{align}
+     |\bigUn{n+1}C_i|&=|(\bigUn{n}C_i)\cup C_{n+1}|\\
+     &=|\bigUn{n}C_i|+|C_{n+1}|\\
+     &=m\cdot n +m\\
+     &= m\cdot(n+1).
+ \end{align}
+ In the second step, we used 1.35 (b), as we have proved that these 2 sets are disjoint. We then use the inductive hypothesis and the cardinality of the set that its construction gives it and substitute it into the equation to prove the inductive step.\\
+ Based on this, we can say by mathematical induction that $P(n)$ is true for all $n\in \bbN$, and since $|A\times B| = |\bigUn{n}C_i|$, $|A\times B| = m\cdot n$
+\end{proof}
+
+ \end{enumerate}
+\end{exercise}
+
+
+
+
+{\bf Important Note:  In future scripts you may assume basic properties of finite sets and methods of counting elements without having to refer back to the notions presented in this script.When $|A|=n,$ we say that $A$ contains $n$ elements.}
+
+\begin{definition}
+An set $A$ is said to be {\em countable} either if it is finite if or if it is in bijective correspondence with $\bbN.$ An infinite set that is not countable is called {\em uncountable}.
+\end{definition}
+
+\begin{exercise}
+Prove that $\bbZ$ is a countable set.
+\end{exercise}
+\begin{proof}
+ We want to show there is a bijection $f:\bbZ\rightarrow \bbN$. To do this, we can define the function as \begin{equation}
+     f(x)=\begin{cases}
+         2x&x>0\\-2x+1&x\leq 0
+     \end{cases}.
+ \end{equation}
+ To prove this is a bijection, we must prove this is injective and surjective. The proof that it is injective must be split into three cases for different possible values of the elements $x, x'\in \bbZ$.
+ \begin{enumerate}
+     \item [Case 1] $x$ and $x'$ are greater than $0$.\\ This means that $f(x)=f(x')$ implies that $2x=2x'$ so $x=x'$ and therefore it is injective for this case.
+     \item [Case 2] $x$ and $x'$ are less than or equal to $0$.\\ In this case, $f(x)=f(x')$ implies $-2x+1=-2x'+1$ so again, $x=x'$ and this is injective. 
+     \item [Case 3] $x$ is greater than $0$ and $x'$ is less than or equal to $0$.\\ In this case, $f(x)=f(x')$ means $2x=-2x'+1$, so $x+x'=0.5$ and either $x$ or $x'$ are not elements of $\bbZ$, which means that the injectivity is still maintained.
+ \end{enumerate}
+ The proof for surjectivty stems from the fact that either every natural number is either even or odd, and since we map to every odd or even number through the piecewise function, we map every natural number. 
+
+ Since $\bbZ$ is bijective with $\bbN$, this means it is countable.
+\end{proof}
+
+
+
+\begin{theorem} \label{subsetbbN}
+  Every subset of $\bbN$ is countable.
+  
+Hint: when $A$ is an infinite subset of $\bbN$,
+    construct a bijection $f\colon\bbN\to A$ inductively/recursively. This looks similar to a proof by induction: define an initial term (or terms)
+explicitly and then present a rule that defines $f(n+1)$ assuming that
+$f(1),\ldots, f(n) $ have already been defined. For example, the factorial of $n$ is defined
+inductively by letting $0! = 1$ and
+\begin{align*}
+  (n+1)! & = (n+1)\cdot n!
+\end{align*}
+for $n\geq 0$. After constructing your function you must verify that it is indeed a bijection.
+
+\end{theorem}
+
+\begin{theorem}\label{injbbN}
+  If there exists an injection $f:A\longrightarrow B$ where $B$ is countable, then $A$ is
+  countable. {\it Hint: Use Theorem~\ref{subsetbbN}.}
+\end{theorem}
+\begin{proof}
+    We can split this proof into 2 cases to prove that $A$ is countable. \begin{enumerate}
+        \item [Case 1] $B$ is finite.\\
+        This means there exists, for $k\in \bbN$, a bijection $g:B\rightarrow [k]$. We now know that there must be an injection $(f\circ g):A\rightarrow [k]$. For this injection to exists, the cardinality of $A$ must be less than $k$ based on theorem 1.32. That means there must exists a bijection for $j\in \bbN, j\leq k$ $g:A\rightarrow [j]$. This proves $A$ is countable if $B$ is finite.
+        \item [Case 2] $B$ is infinite.\\
+        This means that the function $g:B\rightarrow \bbN$ is a bijection. We then know there exists a bijection $(f\circ g):A \rightarrow \bbN$. We can then take $X$ as a subset of $\bbN$ such that it is the image of $(f\circ g)$ under $A$ and create a new function $m:A\rightarrow X$ We know this function is a surjection as the definition of the subset $X$ is \begin{equation}
+            X = \{f(g(x)) \in \bbN \mid x\in A\}.
+        \end{equation}
+        For all values in $X$, there exists a value in $A$ that maps to it, and we know that its an injection since $g$ is an injection. Based on theorem 1.38, we know that $X$ is countable. If it is finite or infite, then either there exists a function for $n\in\bbN$ such that $h:X\rightarrow [n]$ or $h:X\rightarrow \bbN$ where in both cases it is a bijection, so $(m\circ h):X\rightarrow [n]$ or $(m\circ h):X\rightarrow \bbN$ is would also be bijections and $m$ is countable.
+    \end{enumerate}
+\end{proof}
+
+
+\begin{corollary}
+  Every subset of a countable set is also countable.
+\end{corollary}
+\begin{proof}
+    Let 2 non empty sets be $X$ and $A$ such that $X\subset A$. We can then define a function $f:X\rightarrow A$ which is defined as $f(x)=x$. If we can prove this is an injection, theorem 1.39 shows $X$ is countable since $A$ is countable. Let $x, x'$ be 2 elements in $X$. If $f(x)=f(x')$, then $x=x'$ by how $f$ is defined. This means that $f$ is injective, so any subset of a countable set is countable.
+\end{proof}
+
+
+\begin{corollary}
+  If there exists a surjection $g\colon B\to A$ where $B$ is countable, then $A$ is countable. {\it
+    Hint: Use Theorem~\ref{injbbN}.}
+\end{corollary}
+\begin{proof}
+    Let $f:A\rightarrow B$ be defined as $f(x)=g^{-1}(x)$. We need to prove the injectivity of this function. If $f(x)=f(x')$ then $g^{-1}(x)=g^{-1}(x')$ which means $x=x'$. This shows that $f$ is injective, and since $B$ is countable we know that $A$ is countable by theorem 1.39.
+\end{proof}
+
+
+\begin{exercise}
+Prove that $\bbN\times \bbN$ is countable by considering the function $f:\bbN\times\bbN\longrightarrow \bbN$ given by $f(n,m)=(10^n-1)10^m$.
+
+{\em (Alternatively you could use either one of the functions $  g(n,m) = 2^n\cdot 3^m$ and 
+  $h(n,m)  = \binom{n+m}{2} + n.$)}
+\end{exercise}
+\begin{proof}
+    Let the function $f: \N \times \N\rightarrow \N$ be defined by $f(n,m)=2^n\cdot3^m$. We want to show this function is injective, as a set which is injective with a countable function such as $\N$ is also countable. To do this, we must show \begin{equation}
+        \text{For any } n,m,n',m' \in \N, \text{if }f(n,m)=f(n',m') \text{ then } (n,m)=(n',m').
+    \end{equation}
+    If $f(n,m)=f(n',m')$, then $2^n\cdot 3^m=2^{n'}\cdot 3^{m'}$. To prove that this is true, we will assume towards contradiction the following cases: $n'\not =n$, $m'\not = m$, or both. 
+    \begin{enumerate}
+        \item [Case 1 is ] $n' \not = n$ and $m'=m$\\
+        We can say for a fixed $k\in \N, n' =n+k$ without a loss of generality. This means that if  $f(n,m)=f(n',m')$, then $2^n\cdot 3^m=2^{n+k}\cdot 3^{m}$. This simplifies to $2^k= 1$, which is a contradiction and therefore this case is not possible.
+        \item [Case 2 is ] $m' \not = m$ and $n'=n$\\
+        We can say for a fixed $k\in \N, m' =m+k$ without a loss of generality. This means that if  $f(n,m)=f(n',m')$, then $2^n\cdot 3^m=2^{n}\cdot 3^{m+k}$. This simplifies to $3^k= 1$, which is a contradiction and therefore this case is not possible.
+        \item [Case 3 is ] $n' \not = n$ and $m'\not =m$\\
+        We can say for a fixed $k\in \N, n' =n+k$ without loss of generality and then split it into 2 further cases for $m>m'$ and $m'>m$.
+        \begin{enumerate}
+            \item [$m'>m$:] We can say for $k' \in \N, m'=m+k'$. Therefore, $f(n',m')= f(n,m)$ if and only if $2^{n}\cdot 3^{m}=2^{n'}\cdot 3^{m'}$, which can be substituted to make the equation $2^{n}\cdot 3^{m}=2^{n+k}\cdot 3^{m+k'}$. This is only true if $2^{k}\cdot 3^{k'}=1$, which is a contradiction so this case is disproven.
+            \item [$m'<m$:] We can say for $k' \in \N, m=m'+k'$. Therefore, $f(n',m')= f(n,m)$ if and only if $2^{n}\cdot 3^{m}=2^{n'}\cdot 3^{m'}$, which can be substituted to make the equation $2^{n}\cdot 3^{m'+k}=2^{n+k}\cdot 3^{k'}$. This is only true if $2^{k}=3^{k'}$, which is a contradiction as the left hand side of the equation is always even and the right side is always odd, so this case is disproven.
+        \end{enumerate}
+    \end{enumerate}
+\end{proof}
+
+\bigskip
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+{\em In all exercises you are expected to prove your answer, unless explicitly stated otherwise.}
+
+
+\begin{enumerate}
+
+
+\item In each of the following, write out the elements of the sets.
+
+\begin{enumerate}
+\item[a)] $(\left\{n \in \bbZ\mid \text{n is divisible by 2}\right\} \cap \bbN) \cup \{-5\}$ 
+\item[b)] $\left\{F,G,H\right\}\times\left\{5,8,9\right\}$ 
+\item[c)] $\left\{[n] \mid n \in \bbN, 1 \leq n \leq 3 \right\}$ 
+\item[d)]  $\left\{ (x,y) \in \bbN \times \bbN \mid y = 2x,\; x = 2y \right\}$ 
+\item[e)] $(\{1,2\} \times \{1,2\}) \times \{1,2\}$
+\item[f)] $(\{1,2\} \cup \{1,2\}) \cup \{1,2\}$
+\item[g)] $\{1,2\}\cup\emptyset$
+\item[h)] $\{1,2\}\cap\emptyset$
+\item[i)] $\{1,2\}\cup\{\emptyset\}$
+\item[j)] $\{1,2\}\cap\{\emptyset\}$
+\item[k)] $\{\{a\}\cup\{b\}\mid a \in \bbN, b \in \bbN, 1 \leq a \leq 4, 3 \leq b \leq 5\}$
+\item[l)] $\{\{12\} \} \cup \{12\}$
+\end{enumerate} 
+
+
+\item Let $A$ and $B$ be subsets of the set $X.$ 
+The symmetric sum $A\oplus B$ (sometimes also called symmetric difference) of sets $A$ and $B$ is defined by
+$$A\oplus B=(A\setminus B)\cup (B\setminus A).$$
+Prove that 
+$$A\oplus B=(A\cup B)\cap [X\setminus(A\cap B)].$$
+\begin{proof}
+    Let A and B be subsets of the set X. Prove the following statement.
+    \begin{equation}
+        (A\setminus B)\cup (B\setminus A)=(A\cup B)\cap [X\setminus(A\cap B)]
+    \end{equation}
+    Let $l \in [(A\setminus B)\cup (B\setminus A)]$\\
+    Let $l$ has 2 cases:
+    \begin{enumerate}
+        \item $l\in A, l \not \in B$\
+        \item $l\in B, l \not \in A$
+    \end{enumerate}
+    Using theorem 1.13, we can rewrite the right side of the equation.
+    \begin{equation}
+        (A\cup B)\cap [X\setminus(A\cap B)] = (A\cup B)\cap [(X\setminus B) \cup (X\setminus A)]
+    \end{equation}
+    This can be further rewritten.
+    \begin{equation}
+        (A\cup B)\cap [(X\setminus B) \cup (X\setminus A)]=[A \cap (X\setminus A)]\cup [A \cap (X\setminus B)]\cup [B \cap (X\setminus A)]\cup [B \cap (X\setminus B)]
+    \end{equation}
+    Let $r \in (A\cup B)\cap [(X\setminus B) \cup (X\setminus A)]$\\
+    Based on the rewritten right ride, $r$ has 4 cases, which can all be rewritten based on the premise that $A$ and $B$ are subsets of $X$:
+    \begin{enumerate}
+        \item $r \in A, r \in X, r \not \in A$ which is the same as $r \in A, r\not \in A$
+        \item $r \in A, r \in X, r \not \in B$ which is the same as $r \in A, r\not \in B$
+        \item $r \in B, r \in X, r \not \in A$ which is the same as $r \in B, r\not \in A$
+        \item $r \in B, r \in X, r \not \in B$ which is the same as $r \in B, r\not \in B$
+    \end{enumerate}
+    Case 1 in $l$ is the same as case 2 in $r$, so $l=r$ for those cases.\\
+    Case 2 in $l$ is the same as case 3 in $r$,, so $l=r$ for those cases.
+    Case 1 and 4 are contradictions in $l$, so no element can exist in those cases.
+\end{proof}
+
+
+
+
+\item
+\begin{definition}\label{powersetdef}
+	Let $A$ be a set.  The ``power set'' of $A$, denoted $\wp(A),$ is the set of all subsets of $A$; that is, $\wp(A) = \{B \mid B \subset A\}$.
+\end{definition}
+
+
+\begin{enumerate}
+	\item If $A$ is a set, show that $\wp(A) \neq \emptyset$.
+\begin{proof}
+    If $A$ is a set, $\wp(A)\not= \emptyset$.\\
+    2 cases:
+    \begin{enumerate}
+        \item $A = \emptyset$\\
+        For this case, $\emptyset \subset A$, so $\wp(A) = \{\emptyset\}= \{\{\}\}$
+        \item  $A \not= \emptyset$, proving the equation above.\\
+        As $A$ is not empty, $a\in A$, so $\{a\} \subset A$, so $\wp(A)$ contains at least one element and is not an empty set: $\wp(A) = \{\{a\},\cdots\}$
+    \end{enumerate}
+\end{proof}
+
+	\item Let $\emptyset$ be the empty set.  Write down the elements of $\wp(\wp(\emptyset)).$
+\begin{proof}
+\begin{align}
+    \wp(\wp(\emptyset)) = \wp(\{\emptyset\}) = \{\{\emptyset\}\}
+\end{align}
+\end{proof}
+
+\end{enumerate}
+
+
+
+
+
+
+\item 
+
+
+Let $A, B, C$ be subsets of $\bbN$.  Extend Theorem~\ref{basicsets} by showing that, for any $k \in \bbN$
+\[\begin{split}
+	&A\subset A \cup B \cup C,\\
+	&A \cap B \cap C \subset A.
+\end{split}
+\]
+Can this be extended to four sets $A,B,C,D$?  What about five?  Is there any limit?
+
+
+\item  
+\begin{enumerate}
+\item Set
+$A = \{1,2\}$, 
+$B = \{3,4\}$, and
+$f = \{(a,b) \mid a\in A, b \in B \}$.  \\
+Write out the elements of $f$.  Is $f$ a function $A \to B$?
+
+\item Let $C=\{(1,2),(2,2),(3,2)\}$. \\
+Can $C$ be a function?  (For starters, what would $A$ and $B$ be?)
+
+\item Write out the elements of the set $D= \{(b,a) \mid (a,b) \in C\}, $ where $C$ is as given in b). Can $D$ be a function?  
+\end{enumerate}
+
+
+\item Take the sets $A=\left\{1,2,3\right\}$ and $B=\left\{1,4,9\right\}$. Consider the following four statements:
+\begin{enumerate}
+\item For all $a\in A$, there is some $b\in B$ such that $a^2=b$.
+\item There is some $b\in B$ such that, for all $a\in A$, $a^2=b$.
+\item There is some $b\in B$ such that $a^2=b$ for all $a\in A$.
+\item For all $a\in A$, $a^2=b$ for some $b\in B$.
+\end{enumerate}
+Each statement is equivalent to exactly one other in the list. Which statements are true? Which pairs are equivalent to each other?
+
+
+\item
+Let $f:\bbN\rightarrow\bbN$ be given by $f(n)=n^3.$
+\begin{enumerate}
+\item Is $f$ surjective?  Is $f$ injective?
+\item Let $A\subset\bbN$ be the set $\{1,2,\ldots,30\}.$  What is $f^{-1}(f(A))?$  What is
+$f(f^{-1}(A))?$
+\end{enumerate}
+
+
+\item 
+
+Define $f:\bbZ\times\bbZ\rightarrow\bbZ$ by $f(m,n)=mn.$  Is $f$ injective?  Surjective?  If
+$A\subset \bbZ$ is the set of even integers, what is $f^{-1}(A)?$
+
+
+\item Let $f:A\to B$ and $g:B\to C$ be functions.
+\begin{enumerate}
+\item Suppose that $f$ and $g\circ f$ are injective. Is $g$ necessarily injective?
+\item Suppose that $g$ and $g\circ f$ are injective. Is $f$ necessarily injective?
+\item Suppose that $f$ and $g\circ f$ are surjective. Is $g$ necessarily surjective?
+\item Suppose that $g$ and $g\circ f$ are surjective. Is $f$ necessarily surjective?
+\end{enumerate}
+\begin{proof}
+\begin{enumerate}
+        \item [(a)] No, as\\
+        $f(a)$ could map to a subset of $B$, meaning $\exists b \in B$ such that $\not \exists a\in A$ such that $f(a) = b$, where $g(b)=g(b')$ where $b' \in B$ and $b' \not = b$. \\
+        For example, $A = \{0,1\}, B = \{-1,1,2\}, C={1,4}$ where the functions are defined as $f(x) = x+1, g(x)=x^2, (g \circ f)(x)=(x+1)^2$. Therefore it is true as
+        \begin{align}
+            &f(0)=1\\
+            &f(1)=2\\
+            &(g \circ f)(0)=1\\
+            &(g \circ f)(1)=4\\
+            &g(2)=4\\
+            &g(-1)=1=g(1)\text{ therefore voiding injectivity of g}
+        \end{align}
+        \item [(b)] Yes, as \\
+        $\forall a_0,a_1 \in A,$ if $g(f(a_0)) = g(f(a_1)), a_0=a_1$ and $\forall b_0,b_1 \in B,$ if $g(b_0) = g(b_1), b_0=b_1$ by definition of injectivity. \\
+        So if $f(a_0) = f(a_1)$ based on the injectivity of $g$, $g(f(a_0)) = g(f(a_1))$, and based on the injectivity of $g \circ f$, $a_1 = a_0$ so $f$ is injective.
+        \item [(c)] Yes, as\\
+        $c=g(f(a)) = g(b)$ where $c\in C, b\in B, a\in A$\\
+        $\forall c, \exists a$ such that $c=g(f(a))$ and, by the definition of a function, $\exists b$ such that $b=f(a)$, so $\forall c \in C, \exists b \in B$ such that $f(b) =c$.
+        \item [(d)] No, as\\
+        $A$ could map to a subset of $B$, so $\exists b \in B$ such that $\forall a \in A, f(a)\not = b$. 
+        For example, $A=\{1,2\},A=\{2,3,-2\},A=\{4,9\}$ where the functions are defined as $f(x) = x+1, g(x)=x^2, (g \circ f)(x)=(x+1)^2$.Therefore it is true as
+        \begin{align}
+            &f(1)=2\\
+            &f(2)=3\\
+            &(g \circ f)(1)=4\\
+            &(g \circ f)(2)=9\\
+            &g(2)=g(-2)=4\\
+            &g(3)=9\\
+        \end{align}
+        $\not \exists a \in A, f(a)=-2$, so $f$ is not surjective in this situation.
+    \end{enumerate}
+\end{proof}
+
+
+
+
+
+
+\item Let $f:A\longrightarrow B$ be a function. Let $X\subset A$ and $Y\subset B.$ 
+\begin{enumerate}
+\item Prove that if $f$ is surjective then $f(f^{-1} (Y)))=Y.$
+\begin{proof}
+\textit{Worked on with Gaston Lacayo}\\
+$\forall y \in Y, \exists a \in A,  f(a)=y \implies f^{-1}(y)=a \implies f(f^{-1}(y)) = y$, so $f(f^{-1}(Y)) = Y$. 
+\end{proof}
+
+ \item Prove that if $f$ is injective then $f^{-1}(f(X))=X.$
+\begin{proof}
+For any $x \in X, \exists ! f(x)$. Therefore, $f^{-1}(f(x))$ would only map to the $x$ which is the input, so $X = f^{-1}(f(X))$.
+\end{proof}
+
+ \item Are the converse statements also true? i.e. If $f(f^{-1} (Y)))=Y$ for all subsets $Y\subset B,$ must $f$ be surjective? If $f^{-1}(f(X))=X$ for all subsets $X\subset A,$ must $f$ be injective?
+\begin{proof}
+Yes. The proof for each statement is the following:
+        \begin{enumerate}
+            \item [Statement 1:]
+            If $f$ was not surjective, $\exists Y$ where $\exists y \in Y$ such that $\not \exists a\in A$ where $f(a) = y$, so $f^{-1}(y)$ does not exist, and neither does $f(f^{-1}(y))$, so $f(f^{-1}(Y)) \not = Y$
+            \item [Statement 2:]
+             If $f$ was not injective, $\exists X$ where $\exists x \in X, a\in A$ such that $f(x)=f(a)$ and $x\not = a$, so $f^{-1}(f(x))$ would map to $a$ aswell, so then the set $f^{-1}(f(X))$ would include $a$, therefore $f^{-1}(f(X))\not = X$
+        \end{enumerate}
+\end{proof}
+
+ \end{enumerate}
+
+
+\item Let $f:A\longrightarrow B$ be a bijection. Let $g$ be the inverse function to $f,$ given by Proposition 1.27.  Let $Y\subset B.$ Show that 
+$g(Y)=f^{-1}(Y).$ 
+
+Note: $g(Y)$ denotes the image of $Y$ under the map $g$ and $f^{-1}(Y)$ denotes the preimage of $Y$ under $f.$ Thus when $g=f^{-1}$ exists as a function, the two possible interpretations of $f^{-1}(Y)$ coincide.
+\begin{proof}
+\textit{Worked on with Gaston Lacayo}\\
+    To prove $g(Y) = f^{-1}(Y)$, we need to prove $g(Y) \subset f^{-1}(Y)$ and $f^{-1}(Y) \subset g(Y)$.\\
+    Let $a\in g(Y). \exists b \in B$ such that $a = g(b)$, based on the fact that $g$ is a bijection. This also tells us $b\in Y$\\ 
+    This implies that $f(a) = f(g(b))$, and due to the definition of an inverse in 1.28 $f(a) = b\implies a = f^{-1}(b)$.\\
+    As $f^{-1}(b) \in f^{-1}(Y), a\in f^{-1}(Y)$ so $g(Y) \subset f^{-1}(Y)$
+
+    Let $a \in f^{-1}(Y)$. Then $f(a)\in Y \implies g(f(a)) \in g(Y)$.\\
+    Based on the definition of an inverse, this tells us $a \in g(Y),$ so $f^{-1}(Y)\subset g(Y)$. 
+    This proves $g(Y) = f^{-1}(Y)$
+\end{proof}
+
+
+
+
+
+
+
+
+
+\item Recall the definition of power set, Definition~\ref{powersetdef}.
+\begin{enumerate}
+\item Let $A$ be any set.  Show that there is no bijection between $A$ and its power set $\wp(A).$
+(Hint:  If $f:A\rightarrow \wp(A)$ is any function, think about the set
+$B=\{a\in A\mid a\not\in f(a)\}\subset A.)$
+\begin{proof}
+     Let the set $B$ be a subset of $A$ such that $B=\{a\in A\mid a\not\in f(a)\}$. If $B\subset A$, then $B\in \wp(A)$. We now assume towards contradiction that $f:A\rightarrow \wp(A)$ is bijective, so there exists a $b\in A$ such that $f(b)= B$. We can now split this into 2 cases.
+     \begin{enumerate}
+         \item [Case 1] $b\in f(b)$:\\ If $b\in B$, it is a contradiction as then $b \in f(b)$ which disputes the definition of $B$.
+         \item [Case 2] $b\not \in f(b)$:\\ If $b\not \in f(b)$, it must be a part of $B$ as a part of the definition of $B$. 
+     \end{enumerate}
+     Therefore there does not exist an element in $A$ that maps to $B$, showing that the function is not surjective, and therefore not bijective.
+\end{proof}
+
+
+ 
+\item
+Show that there is no injective map from $\wp(\bbN)$ to $\bbN.$
+\begin{proof}
+    In part 1, we proved that the power set of a function cannot be bijective with that function. If $f:\wp(\bbN)\rightarrow \bbN$ is injective, and since $\bbN$ is countable, $\wp(\bbN)$ is countable based on theorem 1.39. However, this would mean that $\bbN$ is in bijection with $\wp(\bbN)$, which creates a contradiction.
+\end{proof}
+
+\end{enumerate}
+
+\item Let $A$ be a set with cardinality $n.$ Let $f\colon [n]\longrightarrow A$ be a bijection. Show that $A=\{f(1),f(2),\cdots,f(n)\}$ and deduce that we can write $A=\{a_1,a_2,\cdots, a_n\}.$ 
+
+\item Let $f: A \to B$ be a function. 
+\begin{enumerate}
+\item Let $X$ and $Y$ be subsets of $A$. Is it true that $f(X \cup Y) = f(X) \cup f(Y)$? Is it true that  
+$f(X\cap Y)= f(X)\cap f(Y)?$ Either prove or give a counterexample in each case.
+\begin{proof}$f(X \cup Y) = f(X) \cup f(Y)$\\
+    Suppose that $x$ is an element in $f(X\cup Y)$. This can be rewritten as its logical equivalents in this way. \begin{align}
+        &x\in f(X\cup Y)\\
+        &x\in f(a) \text{ such that } a\in X\cup Y\\
+        &x\in f(a) \text{ such that } a\in X \text{ or } a\in Y\\
+        &(x\in f(a) \text{ such that } a\in X) \text{ or } (x\in f(a) \text{ such that } a\in Y)\\
+        &(x\in f(X)) \text{ or } (x\in f(Y))\\
+        &x\in f(X) \cup f(Y).
+    \end{align}
+    This shows that the conditions of an element in $f(X)\cup f(Y)$ are the same as of an element in $f(X\cup Y)$, so an element is in $f(X\cup Y)$ if and only if $f(X)\cup f(Y)$, so $f(X\cup Y) = f(X)\cup f(Y)$
+\end{proof}
+\begin{proof}$f(X\cap Y)= f(X)\cap f(Y)$\\
+    This is not true as if $f$ is not injective, there exists a possible case where 2 elements which are not common to both subsets map to the same element, so neither element would not be present in the intersection of $X$ and $Y$ but the mapping is present in the intersection of $f(X)$ and $f(Y)$. A specific counter example is if $f:\{-1,1\}\rightarrow \{1\}$ and is defined as $f(x)=x^2$, where $X=\{-1\}$ and $X=\{1\}$. We know $X\cap Y = \emptyset$, so $f(X\cap Y) = \emptyset$. However, $f(X)=\{1\}$ and $f(Y) = \{1\}$, so $f(X)\cap f(Y) = 1$ which is not equal to $f(X\cap Y)$.
+\end{proof}
+
+
+
+\item  Now let $X$ and $Y$ be subsets of $B$. Is it true that $f^{-1}(X \cup Y) = f^{-1}(X) \cup f^{-1}(Y)$? Is it true that $f^{-1}(X\cap Y)=f^{-1}(X)\cap f^{-1} (Y)?$ Either prove or give a counterexample in each case.
+\begin{proof}
+    Suppose that $x$ is an element in $f^{-1}(X\cup Y)$. This can be rewritten as its logical equivalents in this way. \begin{align}
+        &x\in f^{-1}(X\cup Y)\\
+        &f(x)\in X \cup Y\\
+        &f(x)\in X \text{ or } f(x) \in Y\\
+        &x\in f^{-1}(X) \text{ or } x\in f^{-1}(Y)\\
+        &x\in f^{-1}(X) \cup f^{-1}(Y)
+    \end{align}
+    This shows that the conditions of an element in $f^{-1}(X)\cup f^{-1}(Y)$ are the same as of an element in $f^{-1}(X\cup Y)$, so an element is in $f^{-1}(X\cup Y)$ if and only if $f^{-1}(X)\cup f^{-1}(Y)$, so $f^{-1}(X\cup Y) = f^{-1}(X)\cup f^{-1}(Y)$.
+\end{proof}
+\begin{proof}
+    Suppose that $x$ is an element in $f^{-1}(X\cap Y)$. This can be rewritten as its logical equivalents in this way. \begin{align}
+        &x\in f^{-1}(X\cap Y)\\
+        &f(x)\in X \cap Y\\
+        &f(x)\in X \text{ and } f(x) \in Y\\
+        &x\in f^{-1}(X) \text{ and } x\in f^{-1}(Y)\\
+        &x\in f^{-1}(X) \cap f^{-1}(Y).
+    \end{align}
+    This shows that the conditions of an element in $f^{-1}(X)\cap f^{-1}(Y)$ are the same as of an element in $f^{-1}(X\cap Y)$, so an element is in $f^{-1}(X\cap Y)$ if and only if $f^{-1}(X)\cap f^{-1}(Y)$, so $f^{-1}(X\cap Y) = f^{-1}(X)\cap f^{-1}(Y)$.
+\end{proof}
+
+\end{enumerate}
+
+
+
+\item
+Suppose that $A,B\subset \mathbb{N}.$ Prove that if $A$ and $B$ are finite and there is a bijection $f:A\to B,$ then $|A|=|B|.$
+
+
+\item
+	Prove that there is no set $A$ with maximal cardinality.  In other words, show that there does not exist a set $A$ with the property that if $B$ is a set, then $B$ has smaller cardinality than $A$.
+
+
+
+
+
+\item
+
+\begin{enumerate}
+\item[a)]  
+Let $X$ be a countable set and $Y$ a finite set such that $X\cap Y=\emptyset$. Show that $X\cup Y$ is countable.
+\begin{proof}
+    \begin{enumerate}
+        \item [Case 1:] $X$ is finite.\\
+        We can use theorem 1.35(b) to know that if, where $n,m\in \bbN$, $[n]$ is bijective $X$ and $[m]$ is bijective with $Y$, then $X\cup Y$ is bijective with $[m+n]$ and is therefore finite and countable.
+        \item [Case 2:] $f:X\rightarrow \bbN$ and $g:Y\rightarrow [n]$ where $n\in \bbN$. Let $h:X\cup Y\rightarrow \bbN$ be defined as the piecewise function \begin{equation}
+            h(x)=\begin{cases}
+                g(x)&x\in Y\\
+                n+f(x)&x\in X 
+            \end{cases}.
+        \end{equation}
+        To prove $X\cup Y$, we must prove this is injective and use theorem 1.39. 
+        
+        The proof of injectivity means that we need to show if $x,x'\in X\cup Y$ such that $f(x)=f(x')$, then $x=x'$. To do this, we must split it into 3 cases based on the potential values of $x$ and $x'$.\begin{enumerate}
+            \item [Case 1 is ] $x, x' \in Y$:\\
+            If $h(x)=h(x')$, then $g(x)=g(x')$, and since $g$ is a bijection, $x=x'$.
+            \item [Case 2 is ] $x, x' \in X$:\\
+            If $h(x)=h(x')$, then $n+f(x)=n+f(x')$ and then $f(x)=f(x')$, and since $f$ is a bijection, $x=x'$.
+            \item [Case 3 is ] $x \in X$ and $x' \in Y$:\\
+            If $h(x)=h(x')$, then $n+f(x)=g(x')$, but since $g(x')\in [n]$, it must be less than $n$, $h(x)\not = h(x')$.
+        \end{enumerate} 
+        This proves this function is injective, so using theorem 1.39 and the fact that $\bbN$ is countable, we know that $X\cup Y$ is countable.
+    \end{enumerate}
+\end{proof}
+ 
+ \item[b)] Prove that a union of 2 disjoint countable sets is countable.
+\begin{proof}
+     Using part (a), we know that 2 cases, which are the union of a finite and infinite set as well as the union of 2 finite sets, are countable. The third case is 2 infinite sets. We can let $A$ and $B$ be these 2 infinite sets. Let us define $f:A\rightarrow \bbN$ and $g:B \rightarrow \bbN$, and we know these are bijections. Now let a function $h:A\cup B\rightarrow \bbN$ be defined by the piecewise \begin{equation}
+         h(x)=\begin{cases}
+             2f(x)&x\in A\\
+             2g(x)+1&x\in B
+         \end{cases}.
+     \end{equation}
+     We now need to prove this functions injectivity, which means for all $x, x' \in A\cup B$, if $h(x)=h(x')$ then $x=x'$. We can do this by splitting it into 3 cases based on the potential values of $x$ and $x'$:
+    \begin{enumerate}
+     \item [Case 1] $x,x'\in A$.\\ This means that $h(x)=h(x')$ implies that $2f(x)=2f(x')$ so $f(x)=f(x')$. Since $f$ is injective, it is injective for this case.
+     \item [Case 2] $x,x'\in A$.\\ In this case, $h(x)=h(x')$ implies $2g(x)+1=2g(x')+1$ and then $g(x)=g(x')$ and this is injective as $g$ is injective. 
+     \item [Case 3] $x\in A$ and $x'\in B$.\\ In this case, $f(x)=f(x')$ means $2f(x)=2g(x')+1$, so $f(x)-g(x')=0.5$ and either $f(x)$ or $g(x')$ are not elements of $\bbZ$ which is their codomain, which means that the injectivity is still maintained.
+ \end{enumerate}
+ Therefore we know that $A\cup B$ is countable if they are disjoint and both sets are countable.
+ \end{proof}
+
+  \item[c)] Use a) and b) to prove that $\bbZ$ is countable.
+\begin{proof}
+      Let $A=\bbN,B=\{-1,-2,-3\cdots\}, C=\{0\}$. $\bbZ$ is equivalent to the union of these 3 sets. We know $A$ is countable and $C$ is finite and therefore countable, so $A\cup C$ is countable. We can prove that $f:B \rightarrow \bbN$ defined by $f(x)=-x$ is a imjection, as for any $x,x'\in B$ if $f(x)=f(x')$ then $-x=-x'$ and therefore $x=x'$. Since it is an injection with $\bbN$, theorem 1.39 says it is countable, and therefore $A\cup C \cup B$ is countable, which is equal to $\bbZ$, so $\bbZ$ is countable.
+  \end{proof}
+
+ \item[d)] Suppose that $A_1, A_2, \dots$ are sets such that $A_i$ is countable for each $i \in\bbN$. Show that, for each $n$, \[\bigcup_{i=1}^n A_i\] is countable.
+\begin{proof}
+     Let the statement $P(n)$, for $n\in \bbN$, be that $\bigUn{n} A_i$ is countable.\\
+     The base case is $P(1)$, $\bigUn{1}A_i=A_1$, and $A_1$ is countable.\\
+     We can assume that $P(n)$ is true, and based on that show $\bigUn{n+1}A_i$ is countable. $\bigUn{n+1}A_i = (\bigUn{n}A_i)\cup A_{n+1}$, and since we know that sets individually are countable, we need to show that 2 countable sets unions are countable. To prove this, we can establish a the following lemma.
+     \begin{lemma}
+    For sets $A$ and $B$, $(A \setminus B) \cup B = A \cup B$. To prove this, we will show $(A \setminus B) \cup B  \subset A\cup B$ and $ A\cup B\subset(A \setminus B) \cup B$. 
+    
+    To prove the first part, let $x\in (A \setminus B) \cup B  \subset A\cup B$. This means $x\in (A\setminus B)$ or $x\in B$. If $x\in (A\setminus B)$, then $x\in A$ so $x\in A\cup B$ and if $x\in B$ then $x\in A \cup B$. 
+
+    To prove the second statement, let $x\in A\cup B$. There are 3 cases, $x\in A\setminus B, x \in B\setminus A, x \in A\cap B$. For the first case, $x\in A\setminus B$ so $x\in (A \setminus B) \cup B$. For the second and third cases, $x\in B$ so $x\in (A \setminus B) \cup B$. 
+
+    Therefore, the lemma is true.
+\end{lemma}
+Let $B =  (\bigUn{n}A_i)\setminus A_{n+1}$. $B$ is a subset of $\bigUn{n}A_i$, so it is countable. $B$ is disjoint with $A_{n+1}$ by definition. $B\cup A_{n+1} = (\bigUn{n}A_i)\cup A_{n+1} = \bigUn{n+1}A_i$ according to the lemma. Since $B$ and $A_{n+1}$ are both countable and disjoint, we know their union is also countable, so therefore $\bigUn{n+1}A_i$ is countable and the inductive step is true.
+
+Therefore, by mathematical induction, $P(n)$ is true for all $n\in \bbN$
+ \end{proof}
+
+     \item[e)] Prove that a countable union of countable sets is countable. That is, if $\{A_i\}_{i\in\bbN} $ is a countable  collection of countable sets, then 
+  $$\bigcup_{i\in\bbN} A_i$$ 
+  is countable.
+  \item[f)]  Prove that if $A$ and $B$ are countable then $A\times B$ is countable.
+\begin{proof}
+      If $A$ and $B$ are countable, there exists the injections $f:A\rightarrow \bbN$ and $g:B\rightarrow \bbN$. We can create a function $h:A\times B\rightarrow \bbN \times \bbN$ which is defined as $h(a,b)= (f(a),g(b))$. If this is an injection, as $\bbN \times \bbN$ is countable, $A\times B$ is countable. For this to be an injection, for all $a,a'\in A$ and $b,b'\in B$, if $h(a, b)=h(a',b')$ then $(a,b)=(a',b')$. This can be proved as if $h(a, b)=h(a',b')$, then $(f(a),g(b))=(f(a'),g(b'))$ and therefore $f(a')=f(a)$ and $g(b')=g(b)$. Since $f$ and $g$ are bijections, $a=a'$ and $b=b'$ so $(a,b)=(a',b')$. That means it is injective, and therefore $A\times B$ is countable.
+  \end{proof}
+
+  \item[g)] Prove that if $A_1,A_2,\cdots, A_n$ are countable, then so is $A_1\times A_2\times \cdots\times A_n.$
+\begin{proof}
+      Let, for $n\in \bbN$, the statement $P(n)$ be $A_1\times A_2\times \cdots\times A_n$ is countable.
+
+      The base case is $P(1)$, and $A_1$ is countable so $P(1)$ is true.
+
+      We can assume $P(n)$ which is that $A_1\times A_2\times \cdots\times A_n$ is countable. To prove the inductive step, we must show that $A_1\times A_2\times \cdots\times A_n \times A_{n+1}$ is countable. Let $B=A_1\times A_2\times \cdots\times A_n$. We know that $B$ is countable. $A_1\times A_2\times \cdots\times A_n \times A_{n+1} = B\times A_{n+1}$. Since both $B$ and $A_{n+1}$ are countable, $B\times A_{n+1}$ is countable according to the previous part, so $A_1\times A_2\times \cdots\times A_n \times A_{n+1}$ and the inductive step is true.
+
+      Therefore, by mathematical induction, $P(n)$ is true for all $n\in \bbN$
+  \end{proof}
+
+  \item[h)] Let $A_n=\{0,1\},$ for every $n.$ Show that $A_1\times A_2\times\cdots\times A_n\times\cdots$ is uncountable.
+
+ \end{enumerate}
+
+
+
+
+
+\end{enumerate}
+
+
+
+\end{document}

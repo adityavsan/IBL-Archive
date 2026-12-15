@@ -1,0 +1,682 @@
+\documentclass[11pt]{article}
+
+\usepackage{color}
+%\input{rgb}
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+\usepackage{dsfont}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage[mathcal]{eucal}
+\usepackage[all]{xy}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+%----------Commands----------
+
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+
+
+%% bold math capitals
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bO}{\mathbf{O}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+
+%% blackboard bold math capitals
+\newcommand{\bbA}{\mathbb{A}}
+\newcommand{\bbB}{\mathbb{B}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbD}{\mathbb{D}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbG}{\mathbb{G}}
+\newcommand{\bbH}{\mathbb{H}}
+\newcommand{\bbI}{\mathbb{I}}
+\newcommand{\bbJ}{\mathbb{J}}
+\newcommand{\bbK}{\mathbb{K}}
+\newcommand{\bbL}{\mathbb{L}}
+\newcommand{\bbM}{\mathbb{M}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbO}{\mathbb{O}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbS}{\mathbb{S}}
+\newcommand{\bbT}{\mathbb{T}}
+\newcommand{\bbU}{\mathbb{U}}
+\newcommand{\bbV}{\mathbb{V}}
+\newcommand{\bbW}{\mathbb{W}}
+\newcommand{\bbX}{\mathbb{X}}
+\newcommand{\bbY}{\mathbb{Y}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+%% script math capitals
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sO}{\mathscr{O}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\sW}{\mathscr{W}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sY}{\mathscr{Y}}
+\newcommand{\sZ}{\mathscr{Z}}
+
+
+\renewcommand{\phi}{\varphi}
+
+\renewcommand{\emptyset}{\O}
+
+\providecommand{\abs}[1]{\lvert #1 \rvert}
+\providecommand{\norm}[1]{\lVert #1 \rVert}
+
+
+\providecommand{\ar}{\rightarrow}
+\providecommand{\arr}{\longrightarrow}
+
+\renewcommand{\_}[1]{\underline{ #1 }}
+
+
+\DeclareMathOperator{\ext}{ext}
+
+
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+\newtheorem*{axiom4}{Axiom 4}
+
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newtheorem{exercise*}{Exercise 3.26}
+\newtheorem{manualtheoreminner}{Theorem}
+\newenvironment{manualtheorem}[1]{%
+  \renewcommand\themanualtheoreminner{#1}%
+  \manualtheoreminner
+}{\endmanualtheoreminner}
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip 
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+
+\numberwithin{equation}{subsection}
+
+
+%----------Title-------------
+
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+
+\head{MATH 162, Winter 2026\\
+ SCRIPT 10: Compactness} 
+
+
+
+
+
+
+\setcounter{section}{10}   
+
+
+\begin{definition}
+	We say that a function $f\colon A \to \bbR$ is \emph{bounded} if $f(A)$ is a bounded subset of $\bbR$. We say that $f$ is bounded above if $f(A)$ is bounded above and that $f$ is bounded below if $f(A)$ is bounded below. 
+	
+	If  $f\colon A \to \bbR$ is bounded above we say that $f$ {\em attains} its least upper bound if there is some $a\in A$ such that $f(a)=\sup f(A).$ Similarly, if $f\colon A \to \bbR$ is bounded below we say that $f$ {\em attains} its greatest lower bound if there is some $a\in A$ such that $f(a)=\inf f(A).$ 
+	
+\end{definition}
+
+\begin{exercise} If possible, find examples of each of the following; a picture suffices. 
+\begin{enumerate}
+\item[a)] A continuous function on $[1,\infty)$ that is not bounded above.
+    \begin{proof}
+Define $f(x)=x$. Let $U\subseteq\mathbb{R}$ be open. Then
+$$f^{-1}(U)=\{x\in[1,\infty)\mid x\in U\}=U\cap[1,\infty),$$
+which is open in the domain on $[1,\infty)$. Hence $f$ is continuous.
+
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    xmin=0, xmax=5,
+    ymin=0, ymax=5,
+    samples=100,
+    domain=1:5,
+    title={$f(x)=x$ on $[1,\infty)$}
+]
+\addplot[blue, thick] {x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{proof}
+\item[b)] A continuous function on $[1,\infty)$ that is bounded above but does not attain its least upper bound.
+\begin{proof}
+Define $f(x)=-\frac{1}{x}$. The map $x\mapsto \frac{1}{x}$ is continuous on $(0,\infty)$ and $y\mapsto -y$ is continuous on $\mathbb{R}$. Their composition is continuous, so $f$ is continuous on $[1,\infty)$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    xmin=0, xmax=5,
+    ymin=-1.5, ymax=0.5,
+    samples=200,
+    domain=1:5,
+    title={$f(x)=-1/x$ on $[1,\infty)$}
+]
+\addplot[red, thick] {-1/x};
+
+% Supremum line
+\addplot[dashed] {0};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\item[c)] A continuous function on $(0,1)$ that is not bounded below.
+\begin{proof}
+Let $f(x)=-\frac{1}{x}$. As above, it is continuous on $(0,\infty)$, hence on the subspace $(0,1)$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    xmin=0, xmax=1.2,
+    ymin=-6, ymax=1,
+    samples=200,
+    domain=0.05:1,
+    title={$f(x)=-1/x$ on $(0,1)$}
+]
+\addplot[purple, thick] {-1/x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{proof}
+\item[d)]  A continuous function on $(0,1)$ that is bounded below but does not attain its greatest lower bound. 
+\begin{proof}
+Let $f(x)=x$. For any open $U\subseteq\mathbb{R}$,
+\[
+f^{-1}(U)=U\cap(0,1),
+\]
+which is open in $(0,1)$. Hence $f$ is continuous.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    xmin=0, xmax=1.2,
+    ymin=0, ymax=1.2,
+    samples=100,
+    domain=0:1,
+    title={$f(x)=x$ on $(0,1)$}
+]
+\addplot[blue, thick] {x};
+
+% Infimum line
+\addplot[dashed] {0};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\end{proof}
+\end{enumerate}
+\end{exercise}
+
+
+We will see below that if the domain of a continuous function is {\em both} closed and bounded, then its image is bounded and attains its bounds. First, we introduce a new concept:
+ compactness. 
+
+
+    \begin{definition}  Let $X$ be a subset of $\bbR$ and let $\mathcal{G} = \{ G_{\lambda} \}_{\lambda \in \Lambda}$ be a collection of subsets of~$\bbR$.  We say that $\mathcal{G}$ is a \emph{cover} of $X$ if every point of $X$ is in some $G_{\lambda}$, or in other words:
+\[
+X \subset \bigcup_{\lambda \in \Lambda} G_{\lambda}.
+\]
+We say that the collection $\mathcal{G}$ is an \emph{open cover} if each $G_{\lambda}$ is open.
+\end{definition}
+
+\begin{definition}  Let $X$ be a subset of $\bbR$.  $X$ is \emph{compact} if for every open cover $\mathcal{G}$ of $X$, there exists a finite subset $\mathcal{G}' \subset \mathcal{G}$ that is also an open cover.
+\end{definition}
+
+\noindent  A good summary of the definition of compactness is ``every open cover contains a finite subcover''.
+
+\newcommand{\cover}{\mathcal{G}}
+\begin{exercise}
+Show that all finite subsets of $\bbR$ are compact.
+\begin{proof}
+    Let $X$ be a finite subset of $\bbR$ and $\cover$ be an open cover. For every $x_i\in X$ where $i\in |X|$, we can choose one $G_{x_i}\in \cover$ such that $x_i\in G_{x_i}$.
+
+    Now let us consider the set $\cover'=\{G_{x_1},G_{x_2},...,G_{x_n} \}$. This is a finite set and $\cover'\subset\cover$. This  $X\subset \bigcup_{i\in [n]} G_{x_i}$ as for every $x\in X, x\in \bigcup_{i\in [n]} G_{x_i}$.
+\end{proof}
+\end{exercise} 
+
+\begin{lemma}
+No finite collection of regions covers $\bbR$.
+\begin{proof}
+    Assume towards contradiction there is a finite collection of regions $\cover$ such that it covers the set. Let us consider an $R\in \cover$, and we know that for some $a,b\in \bbR$ that $R=(a,b)$.
+
+    Let us consider the finite set $A=\{a\in \bbZ\mid (a,b)\in \cover\}$. This is a finite subset of a continuum, so we can enumerate it with $a_n$ such that $a_1<a_2<...<a_n$. 
+
+    Now let us take $a_1$ and some value $a\in\bbR$ such that $a<a_1$, which exists as $\bbR$ does not have have a first point. Now we can see that $a\notin \bigcup_{R\in\cover}R$ as it is less than the start of all the regions that are members of $\cover$. This means that $\cover$ is not a cover which is a contradiction.
+\end{proof}
+\end{lemma}
+
+\begin{theorem}  
+$\bbR$ is not compact.
+\begin{proof}
+    Let us take the open cover $\cover = \{(a,a+2)\mid a\in \bbZ\}$. This is a set of regions, and since for every element $x\in\bbR$ there is an integer $m\in \bbZ$ such that $m<x\leq m+1$, so $m<x< m+2$ and therefore $x\in \bigcup_{R\in\cover}R$. Any finite sub cover would be a finite collection of regions, so it is impossible for it to be a cover of $\bbR$. This means there exists an open cover for which there is no finite subcover, and therefore it is not compact.
+\end{proof}
+\end{theorem}
+
+
+\begin{exercise}
+Show that regions are not compact. 
+\begin{proof}
+    Let a region $R\subset\bbR$ have a cover $\cover=\{(a,b)\subsetneq R\mid a,b\in R\}$. First we will show this is a cover, which is trivial as this is all possible regions which are subsets of the region, and every point in $R$ has a region which is a subset. So for $x\in R$, there is an $R_x$ such that $x\in R_x\in R$, so the union of all the sets in $\cover$ is a super set of the region. These are all regions so this is an open cover, and if regions are compact then it should have a finite sub cover.
+
+    Now we can show that there is no finite sub-cover. Assume towards contradiction that $\cover'\subset \cover$ is a finite cover. We can take the same construction from, 10.6 with the set $A=\{a\in \bbZ\mid (a,b)\in \cover'\}$. Again, this is a finite set and we can enumerate it and take the first element $a_1$. Now by construction of $\cover$, $a_1\in R$. There is a point $p\in R$ such that $p<a_1$ and this leads to the same contradiction, where $p\notin \bigcup_{r\in\cover'}r$, so this is not a cover and therefore a region is not compact.
+\end{proof}
+\end{exercise} 
+
+\begin{theorem}  \label{compactimpliesbounded} If $X$ is compact, then $X$ is bounded. Moreover, if $X$ is also nonempty, then $\sup X$ and $\inf X$ exist and are contained in $X.$
+\begin{proof}
+     Let $X\subset \bbR$ be a compact set. We know that we have a cover for $\bbR$ which is $\cover = \{(a,a+2)\mid a\in \bbZ\}$ from 10.7. As $X$ is a subset of $\bbR$, this is also a cover for $X$ as $X\subset\bbR\subset\bigcup_{G\in\cover}G$. Now as $X$ is compact, this will have a finite sub-cover $\cover'$ for $X$. Let us take the same construction of the finite set $A=\{a\in \bbZ\mid (a,b)\in \cover'\}$ and the new one which is $B=\{b\in \bbZ\mid (a,b)\in \cover'\}$, and take the minimum element of this. We can enumerate both these sets with $a_n$ and $b_n$ such that $a_i<a_{i+1}$ and $b_i<b_{i+1}$, and take $a_1$ and $b_n$. Now we want to show that these are lower and upper bounds respectively.
+
+     Let $x\in X$, so $x\in R\in \cover'$. This means that for some $a_i\in A$ and $b_j\in B$, $a_i<x<b_j$ and we know based on how we constructed them, $a_1\leq a_i<x<b_j\leq b_n$, so these are upper and lower bounds for the set. 
+
+     Now, we know $\sup X$ exists as this is an above bounded set and it is a result of the continuum being connected. There is a small proof to show that an $\inf X$ exists, for which we will take the set $L=\{x\in\bbR\mid x\text{ is a lower bound of }X\}$, which is above bounded by any element in $X$ and is non-empty, so $\sup L$ exists. We want to show $\sup L$ is a lower bound, as if it is, then it is an upper bound of $L$ and also the $\inf X$. Now assume towards contradiction there is an $x\in X$ such that $x<\sup L$. By definition, if $l\in L$, $l<x$, so $x$ is an upper bound for $L$ which is less than the supremum, so this is a contradiction.
+
+     Now that we have shown the $i=\inf X$ and $s=\sup X$ exist, we want to show they are contained within the set. First we will assume towards contradiction that $i\notin X$, and from this we can take a cover $$\cover=\{(a,b)\subset\bbR\mid a,b\in\bbR, i<a<b\}.$$ This cover contains every single point in the $X$ as it contains every point greater than the infimum: let $x\in X$, then there exists a $p\in\bbR$ such that $i<p<x$, and there exists some $x'\in\bbR$ such that $x<x'$, so $x\in (p,x')\in \cover$. Since $X$ is compact and this is an open cover, there must be a finite sub cover $\cover'$. We can again take the set $A=\{a\in \bbZ\mid (a,b)\in \cover'\}$ and take $a_1$ as we did above.
+
+     Now consider the point $p\in (i,a_1)$ as no regions are non empty. This $p<a_1<a_2<...<a_n$, which means that this is not in the set $X$, and is also a lower bound. However, $p>i$, so that would make $p$ the infimum. That is a contradiction, so this finite cover $\cover'$ cannot exist, which means that the open cover $\cover$ should not exist and $i\in X$.
+
+     Now we must take a similar construction based on an assumption towards contradiction that $s\notin X$. this we can take a cover $$\cover=\{(a,b)\subset\bbR\mid a,b\in\bbR, a<b<s\}.$$ This cover contains every single point in the $X$ as it contains every point greater than the supremum: let $x\in X$, then there exists a $p\in\bbR$ such that $x<p<s$, and there exists some $x'\in\bbR$ such that $x'<x$, so $x\in (x',p)\in \cover$. Since $X$ is compact and this is an open cover, there must be a finite sub cover $\cover'$. We can again take the set $B=\{b\in \bbZ\mid (a,b)\in \cover'\}$ and take $b_n$ as we did above.
+
+     Now consider the point $p\in (b_n,s)$ as no regions are non empty. This $b_1<b_2<...<b_n<p$, which means that this is not in the set $X$, and is also an upper bound. However, $p<s$, so that would make $p$ the supremum. That is a contradiction, so this finite cover $\cover'$ cannot exist, which means that the open cover $\cover$ should not exist and $s\in X$.
+\end{proof}
+\end{theorem} 
+
+We can now discuss the relationship between continuity and compactness. We will then turn to showing how compact sets are related to closed, bounded sets.
+
+\begin{theorem}  Suppose that $f\colon X\to \bbR$ is continuous. If $X$ is compact, then $f(X)$ is compact.
+\begin{proof}
+    Let $X$ be a compact set and $f:X\to \bbR$ be a continuous function. We want to show if $X$ is compact, then $f(X)$ is compact. Let $\cover$ be an open cover of $f(X)$, and we will construct a finite sub-cover. Consider the collection of sets $A'=\{f^{-1}(A)\subset X\mid A\in \cover\}$. Now as $f(X)\subset \bigcup_{S\in\cover}S$, that means $X\subset f^{-1}(\bigcup_{S\in\cover}S)$, and this is pre-image is equivalent to $\bigcup_{S\in\cover}f^{-1}(S)=\bigcup_{S\in A'}S$. 
+    
+    As all sets in $\cover$ were all open sets, every set in this collection $A'$ is open in $X$ as the function is continuous. That means for every $A\in A'$, we have a set open in $\bbR$ $B$ such that $B\cap X=A$. We can now consider the collection of all such sets $B$ which we will denote $B'$. This is a collection of open sets, and acts as a cover for $X$ as $X\subset\bigcup_{A\in A'}A\subset\bigcup_{B\in B'}B$. This is an open cover, so there exists a finite sub cover as $X$ is compact, and we will denote this finite sub-cover $B''$, and $B''\subset B'$. 
+    
+    We can now consider the set $A''=\{B\cap X\mid B\in B''\}$. This is a finite subset of $A'$: if $B\in B''\subset B'$, then $B\cap X\in A'$ and $B''$ is finite, so $A''$ is finite. This is also a cover(not open) for the set $X$:$X\subset\bigcup_{B\in B''}B$, so $X\subset(\bigcup_{B\in B''}B)\cap X$, which is equal to $\bigcup_{B\in B''}(B\cap X)=\bigcup_{A\in A''}A$. Now let us construct the collection of sets $D=\{f(A)\mid A\in A''\}$. This is again a finite collection, as there is exactly one set in the collection for every element in the collection $A''$ which is finite. 
+
+    We first want to show that $D$ is a finite cover(not necessarily an open cover) for $f(X)$, and then will use it to construct the finite sub-cover of $\cover$. Let $f(x)\in f(X)$, we want to show there is a $D'\in D$ such that $f(x)\in d$. Now $x\in X$, so there exists some $A\in A''$ such that $x\in A$, and $f(A)\in D$, so $f(x)\in f(A)\in D$ and therefore this is a cover of the image of $X$. 
+
+    We want to show there is a $G\in\cover$ such that for every $D'\in D$ $D'\subset G$. Consider the construction of $A'$, for every $A\in A'$ there is a $G'\in\cover$ such that $f^{-1}(G')=A$, and since $A''\subset A'$, this applies to all sets in $A''$. So for $D'\in D$, there is a $G'\in \cover$ such that $D=f(f^{-1}(G'))\subset G'$ according to the results in exercise 9.2, so $D\subset G'$.
+
+    Finally, we will construct a finite open cover $\cover'$ by for each $D'\in D$, choosing a single $G\in \cover$ such that $D'\subset G$, and therefore $\cover'\subset\cover$. As all sets $G$ are open, $D'$ is a cover, and $\bigcup_{D'\in D}D'\subset\bigcup_{G\in \cover}G$, this is a finite open cover for $f(X)$. As this was an arbitrary open cover $\cover$, every single open cover of $f(X)$ has a finite open sub cover.
+\end{proof}
+\end{theorem}
+
+\begin{corollary} \label{EVT} If $X \subset \bbR$ is non-empty, compact
+and $f\colon X \arr \bbR$ is continuous, then 
+$f(X)$ has a first and last point.
+\begin{proof}
+    From the previous proof, if $X$ is a non-empty compact set and $f:X\to \bbR$ is continuous, then $f(X)$ is compact and non-empty. From 10.9, both $\sup f(X)$ and $\inf f(X)$ exist and are contained within this set. These are the first and last points(respectively) of $f(X)$ as for all $x\in f(X)$, $x\geq\inf f(X)$ and $x\leq \sup f(X)$ by definition of an upper and lower bound. 
+\end{proof}
+\end{corollary}
+
+
+  We now give a characterization of compact sets. We have already seen (in Theorem~\ref{compactimpliesbounded}) that they are bounded. We will now prove that boundedness together with closedness are defining characteristics. This is in Theorem~\ref{HB}; first we need some preliminary results. 
+
+\begin{lemma}   Let $X\subset \bbR$ and $p\in \bbR\setminus X.$ Then
+\[
+\mathcal{G} = \{ \ext(\_{ab}) \mid p\in \_{ab} \}
+\]
+is an open cover of $X.$ 
+\begin{proof}
+    Let $X\subsetneq \bbR$, $p\in \bbR\setminus X$, and $\cover=\{\ext(a,b)\mid p\in (a,b)\}$. We want to show this is an open cover of $X$, and as every exterior of a region is open, we just need to show this is open. 
+
+    Let $p\in \bbR\setminus X$. If $x\in X$, there are 2 cases by trichotomy.\begin{enumerate}
+        \item $x<p$\\
+        There exists an $x'\in\bbR$ such that $x<x'<p$, and since there is no last point of a continuum, there exists an $l\in\bbR$ such that $x<x'<p<l$. Therefore $p\in (x',l)$, and therefore $x\in \ext(x',l)\in \cover$.
+        \item $x>p$\\
+        There exists an $x'\in\bbR$ such that $x>x'>p$, and since there is no first point of a continuum, there exists an $f\in\bbR$ such that $x>x'>p>f$. Therefore $p\in (f,x')$, and therefore $x\in \ext(f,x')\in \cover$.
+    \end{enumerate}
+\end{proof}
+\end{lemma}
+
+
+
+\begin{theorem} \label{compactimpliesclosed} If $X$ is compact, then $X$ is closed.
+\begin{proof}
+    We want to show if $X$ is compact, then $X$ is closed. Let us assume the contrapositive that $X$ is not closed and $LP(X)\not\subset X$, so there exists a $p\in LP(X)$ such that $p\notin X$. Let us consider the open cover $\cover = \{(a,b)\mid p<a<b\}\cup \{(a,b)\mid a<b<p\}$. This is trivially an open cover as it is a collection of regions, and if $x\in X$ then $x>p$ or $x<p$. If $x<p$, there exists an $a\in\bbR$ and $b\in\bbR$ such that $a<x<b<p$, so $x\in (a,b)\in \cover$. If $x>p$, there exists an $a\in\bbR$ and $b\in\bbR$ such that $p<a<x<b$, so $x\in (a,b)\in \cover$.
+
+    Now assume towards contradiction that $X$ is compact-we are trying to show that $X$ is not compact as this is a contrapositive. Then there must exist a finite open cover $\cover'\subset\cover$, which is a set of regions. We can split this finite cover into 2 sets based on whether they belong on the first half of the union or not. We can construct these as the following: $A=\{(a,b)\in \cover'\mid b<p \}$ and $B=\{(a,b)\in \cover'\mid a>p \}$. 
+    
+    We can take the sets $A'=\{a\in\bbR\mid (a,b)\in A\}$ and $B'=\{b\in\bbR\mid (a,b)\in B\}$, and as we have above, enumerate them in an order as they are finite sets, and take $a_1$ and $b_n$, where $n=|B'|$. Now by construction, $b_n<p<a_1$, so $p\in (b_n,a_1)$, and since this is a limit point of the set $X$, there exists an $x\in (b_n,a_1)$. 
+
+    We want to show this $x$ would not be in the union of $\cover'$, as then this would be a contradiction and $X$ would not be compact. Let us assume towards contradiction there is a region $R\in \cover'$ such that $x\in R$. This $R=(a,b)$ has one of 2 possible positions relative to $p$, which we will take as cases.\begin{enumerate}
+        \item $p<a<b$\\
+        This $a$ would be a member of the enumeration above, so we can rewrite the region as $R=(a_i,b)$, so $x<a_1\leq a_i<b$, and therefore $x\notin R$.
+        \item $a<b<p$\\
+        This $b$ would be a member of the enumeration above, so we can rewrite the region as $R=(a,b_i)$, so $a<b_i\leq b_n<x$, and therefore $x\notin R$.
+    \end{enumerate}
+
+    This means a finite $\cover'\subset\cover$ cannot exist, so $X$ is not compact, and therefore the contrapositive is proven. Therefore if $X$ is compact, then $X$ is closed.
+\end{proof}
+\end{theorem}
+
+\newcommand\cG{\mathcal G}
+
+For the next three results, fix points $a,b\in \bbR$ and suppose $\cG$ is an open cover of $[a,b]$.
+
+\begin{lemma}
+\label{lem2}
+For all $s\in[a,b]$, there exist $G\in\cG$ and $p,q\in \bbR$ such that $p<s<q$ and $[p,q]\subset G$.
+\begin{proof}
+    Let $x\in [a,b]$, which means $x\in \bigcup_{G\in \cG}G$. This means there exists one $G\in \cG$ such that $x\in G$. Since this is an open cover, $G$ is open, and therefore there exists a region $(a,b)$ such that $x\in (a,b)\subset G$. We can take $p\in (a,x)$ and $q\in (x,b)$, so $a<p<x<q<b$, and therefore $[p.q]\subset(a,b)\subset G$.
+\end{proof}
+\end{lemma}
+
+\begin{lemma}
+Let $X$ be the set of all $x\in \bbR$ that are \emph{reachable from $a$}, by which we mean the following: there exist $n\in\bbN\cup\{0\}$, $x_0,\ldots,x_n\in \bbR$ and $G_1,\ldots,G_n\in\cG$ such that $a=x_0<x_1<\ldots<x_{n-1}<x_n=x$ and $[x_{i-1},x_i]\subset G_i$ for $i=1,\ldots,n$.
+
+(Note in particular that $a\in X$, by choosing $n=0$.)
+
+Then the point $b$ is not an upper bound for $X$.
+
+(Hint: suppose $b$ is an upper bound, and apply Lemmas~\ref{lem2} and 5.10 to $s=\sup X$.)
+\begin{proof}
+    Assume towards contradiction $b$ is an upper bound of the set, and therefore the supremum(which exists as this is bounded) $s=\sup X$ must be such that $s\leq b$. Now $a\in X$ as $x_0$, so $a\leq s\leq b$, so $s\in [a,b]$. Based on the previous lemma, we can take $p,q\in\bbR$ such that $p<s<q$, and for some $G\in \cG$, $s\in[p,q]\subset G$. Based on lemma 5.10, there exists some $x_n\in X$ such that $p<x_n<s$. Based on this, $q$ is reachable and we can enumerate it as $x_{n+1}$, as $[x_n,q]\subset G$. This means that the supremum cannot be contained within $[a,b]$, so it must be greater than $b$ and therefore $b$ is not an upper bound.
+\end{proof}
+\end{lemma}
+
+
+\begin{theorem}\label{closedintervalsarecompact}
+The set $[a, b]$ is compact.
+\begin{proof}
+    Let $\cG$ be an open cover for the set $[a,b]$. Let $X$ be the set of reachable points with this $\cG$, and from the previous lemma we know $b$ is not an upper bound of this set. Therefore there must be a number $x_n\in X$ such that $x_n>b$. Now consider the finite collection (which is a subset of $\cG$) $\cG=\{G_i\in \cG\mid i\in[n]\}$. We want to show this collection is a cover, so let $x\in [a,b]$, and we will show there exists a $G_i\in\cG$ such that $x\in G_i$.
+
+    If $y\in [a,b]$, then $a\leq y\leq b$, and we know that in the case that $y=a$, it is reachable. Now we can consider the set $X_l=\{x_i\in X\mid x_i<y, i\in [n]\}$. This set is finite as there are only $n$ possible values of $i$ and now we can consider the last point of which we will call $x_l$. Now consider $x_{l+1}$. It must be such that $x_{l+1}\geq y$, so $y\in [x_l,x_{l+1}]\subset G_{l+1}$ by the definition of $X$.
+\end{proof}
+\end{theorem}
+
+
+\begin{corollary} If $f \colon [a,b] \arr \bbR$ is continuous, then there exists a point $c \in [a, b]$ such that $f(c) \geq f(x)$ for all $x \in [a, b]$.  Similarly, there exists a point $d \in [a, b]$ such that $f(d) \leq f(x)$ for all $x \in [a, b]$.
+\begin{proof}
+    Let $f:[a,b]\to \bbR$ be a continuous function. $[a,b]$ is a compact and non empty set, so by 10.11 $f(X)$ has a first and last point, so we will call these $f(c)$ and $f(d)$ respectively, for some $c,d\in X$ which exist as $f(c),f(d)\in f(X)$. Let $x\in X$, and by definition, $f(c)\leq f(x)\leq f(d)$ as these are the first and last points of the set.
+\end{proof}
+\end{corollary}
+
+Theorem~\ref{closedintervalsarecompact} is a key ingredient for the proof of the Heine-Borel theorem. We need just one more theorem first.
+
+\begin{theorem}
+A closed subset $Y$ of a compact set $X \subset \bbR$ is compact.
+\begin{proof}
+    This is given in my proof for additional exercise 3(a). It does matter that $Y$ is closed, as otherwise we may not be able to construct an open cover for $X$ from the open cover of $Y$, which we use to construct the finite cover of $Y$.
+\end{proof}
+{\em (Question: Does it matter whether $Y$ is closed in $X$ or in $\bbR$?)}
+\end{theorem}
+
+\begin{theorem}\label{HB} Let $X \subset \bbR$.  $X$ is compact if and only if $X$ is closed and bounded.
+\begin{proof}
+    We have shown that if $X$ is compact then it is closed and bounded already. Now we must show the other direction of the bi-conditional: if $X$ is closed and bounded, then it is compact.
+
+    Now as this set $X$ is bounded, there exists both a supremum $s$ and an infimum $i$(supremum due to the continuum being connected, infimum from the proof in the 3rd paragraph of theorem 10.9. Therefore, if $x\in X$, then $i\leq x\leq s$, so $x\in [i,s]$. This mean $X\subset [i,s]$, and therefore it is a closed subset of a compact set, so that means it is a compact set by theorem 10.18.
+\end{proof}
+\end{theorem}
+
+As a consequence we obtain a version of a theorem dating back to Bolzano in 1817 (though our proof is very different).  First, though, a lemma which can be proved straight from the definition of compactness.
+
+\begin{lemma}
+A compact set $X \subset \bbR$ with no limit points must be finite.
+\begin{proof}
+    Let us assume towards contradiction that $X$ has no limit points, but is infinite. Therefore for any point in the set $p\in X$, there exists an $R_p$ such that $p\in R_p$ and $X\cap R_p\setminus\{p\}=\emptyset$. Then we can consider the collection of all $R_p$ which we will call $\cG$, and this would be an open cover. As this set is compact, there must be a finite sub-cover $\cover'$. However, by construction each set in the cover can only contain 1 point, so if it is finite, then there can only be a finite number of points of $X$ which are contained in the union.
+\end{proof}
+\end{lemma}
+
+\begin{theorem} Every bounded infinite subset of $\bbR$ has at least one limit point.
+\begin{proof}
+    Let $X\subset\bbR$ be bounded and infinite. Then we can take 2 cases for $X$. If $X$ is closed, then $X$ must have some limit point as it is compact by the previous lemma. If $X$ is not closed, there exists some limit point $p\in LP(X)$ such that $p\notin X$, otherwise it would be closed.
+\end{proof}
+\end{theorem}
+
+
+
+\bigskip
+
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+
+
+\begin{enumerate}
+
+
+
+\newcommand{\cR}{\mathcal R}
+\item
+Prove that a set $X\subset \bbR$ is compact if, and only if, every open cover made up only of regions has a finite subcover.
+\begin{proof}
+    We will prove the bi directional by showing both directions. First we will show that if $X\subset\bbR$ is compact, then every open cover made up only of regions has a finite sub cover.
+
+    This proof is trivial: any open cover will have a finite sub-cover by the definition of compactness.
+
+    Now assume that every open cover of $X$ which is only regions has a finite sub cover. We want to show that that $X$ is compact. To do this, let us take an arbitrary open over $\cover$, and prove it has a finite sub cover. Let us construct the cover $\cR=\{(a,b)\subset G\mid G\in \cG\}$. This is every region in $G$, and we will quickly show it is a cover. Let $x\in X$, therefore there exists an open set $G\in\cG$ such that $x\in G$, and since $G$ is open there exists a region $R$ such that $x\in R\subset G$, so $R\in \cR$. As there is a set in the collection $\cR$ which contains every $x$, the union of all the sets will be a super set of $X$. 
+
+    Now as $\cR$ is an open cover(all regions are open) consisting only of regions, it must have a finite sub cover which we will denote $\cR'$. Now for this finite sub cover, every $R\in\cR'$ has some $G\in\cG$ such that $R\subset G$, so we can select one $G$ from $\cG$ and construct the finite sub-cover $\cG'$ as the collection of all $G$.
+
+    This is trivially a cover for $X$ as any set in $\cR'$ is a subset of a set in $\cG'$, so $X\subset\bigcup_{R\in\cR'}R\subset\bigcup_{G\in\cG'}G$. As $\cG$ was arbitrary, this is shows for any open cover there is a finite open sub-cover, so $X$ is compact.
+\end{proof}
+
+\item
+
+
+
+For each of the following sets  give an open cover that has no finite subcover. Justify your answers.
+
+\begin{enumerate}
+\item $X=\{\frac{1}{n}\mid n\in\bbN\}$
+\begin{proof}
+    The open cover is $\cover = \{(\frac{1}{n},2)\mid n\in\bbN\}$. First we will show this is a cover, so let us take an $x\in X$, so for some $n\in \bbN$, $x=\frac{1}{n}$, but there exists an $m\in\bbN$ such that $m=n+1$, so $(\frac{1}{n+1},2)\in \cG$, and $\frac{1}{n}\in (\frac{1}{n+1},2)$.
+
+    Now assume towards contradiction there is a finite cover for this set $\cG'$. We can take the set $A=\{n\in\bbN\mid (\frac{1}{n},2)\in \cG'\}$, and since is a finite subset of the continuum (I am using $i(\bbN)$ and $\bbN$ interchangeably), which we will denote $m$. Now, $\frac{1}{m}\in X$, and we can enumerate it as we have done before with $a_n$ where $n\in |A|$ such that $a_i<a_{i+1}$, and take, where $m=|A|$, $a_m$. it is a natural number so $\frac{1}{a_m}\in X$, but it is the last point for $A$, so there does not exist, for some $k\in \bbN $ such that $k>a_m$, a $(\frac{1}{k},2)\in\cG'$, so this is not a cover for the set and therefore $X$ is not compact.
+\end{proof}
+\item $X=\{x\in\bbQ\mid x\leq 2\}.$
+\begin{proof}
+    Let the open cover $\cover$ be the set of all regions. For any $x\in X$, there exists points $a,b\in\bbQ$ such that $a<x<b$, so $x\in(a,b)\in \cG$. Assume towards contradiction a finite cover $\cG'$. Again, we can take $A=\{(a\in\bbR\mid (a,b)\in \cG'\}$, and this is a finite set to enumerate it as we did above and take $a_1$, and this element is not in the cover as there is no region around it in the finite cover. 
+
+    We want to show that $a_1\in X$, which we can show with our assumption towards contradiction and the construction of $a_1$. Let $x\in X$, then $x\in (a_i, b)\in \cG'$, so therefore $a_1\leq a_i<x$, which means $a_1^2<x^2<2$, and by transistivity, $a_1\in X$.
+\end{proof}
+\end{enumerate}
+
+
+
+
+\newcommand{\cH}{\mathcal H}
+
+\item 
+\begin{enumerate}
+\item
+	 Suppose that $X$ and $Y$ are compact subsets of $\bbR$.  Show that $X\cup Y$ is compact and $X\cap Y$ are compact. 
+\begin{proof}
+    Let us first show $X\cup Y$ is compact, and to do this let us take the open cover $\cG$ for $X\cup Y$. As $X\subset X\cup Y$ and $Y\subset X\cup Y$, this would also be an open cover for both $X$ and $Y$. Therefore, there would exist finite sub covers $\cG_X$ and $\cG_Y$ respectively. Let $\cover'=\cG_X\cup \cG_Y$, so this is a finite subset of $\cG$, and since $X\subset\bigcup_{x\in\cG_x}x$ and $Y\subset\bigcup_{y\in\cG_y}y$ as well as $\bigcup_{G\in\cG}G=\bigcup_{x\in\cG_x}x\cup \bigcup_{y\in\cG_y}y$, $X\cup Y\subset\bigcup_{G\in\cG}G$, and this is a finite sub cover. 
+
+    Let us consider the intersection $X\cap Y$. As both $X, Y$ are compact, they are both closed, so their intersection is closed. Let us consider a more general theorem(10.18) where $Z$ is a closed subset of $X$ which is an arbitrary compact set. Now let $\cG$ be an open cover of $Z$. Let us expand this collection of sets to $\cH=\cG\cup \{\bbR\setminus Z\}$. This is again an open cover of only regions, and we will show that is is an open cover for $X$. We can write $X=Z\cup (X\setminus Z)$. If $x\in Z$, then there exists a region $R$ in the collection $\cG$, so that region also exists in $\cG'$. If $x\in X\setminus Z$, then $x\in \bbR\setminus Z$, so it is in the union of the collection $\cH$.
+
+    As this is an open cover for the compact set $X$, we know there exists a finite sub cover $\cH'$. Let us now construct a finite sub cover of $Z$ from $\cH$ to show that $Z$ is compact. Let $\cG'=\cH'\setminus \{\bbR\setminus Z\}$. This is a finite collection of sets, and we can quickly show it is a cover. In the original finite cover $\cH'$, we know $Z\subset X\subset (\bigcup_{H\in \cH'}H)\cup (\bbR\setminus Z)$. So if $x\in Z$, it is trivial that $x\in \bigcup_{H\in \cH'}H$, and this super set is equal the union of $\cG'$ ,$\bigcup_{G\in \cG'}G$, and $\cG'$ is a sub cover of $\cG$.
+\end{proof}
+\newcommand{\cX}{\mathcal X}
+\item
+	 If $X_1$, $X_2$, $\dots$ are compact sets, are the following compact:
+	\[ \bigcap_{n=1}^\infty X_n\quad  \text{and/or}\quad 	 \bigcup_{n=1}^\infty X_n?\]
+    \begin{proof}
+        For the counterexample for the infinite union, I will use the singleton an example of a closed and compact set. As it is finite, we know it is compact. Now consider the collection of sets, for some $a,b\in\bbR$ such that $a<b$, $\cX=\{\{n\}\subset(a,b)|n\in (a,b)\}$. The union of these sets is the region $(a,b)$ which we have shown to be non compact.
+
+        For the infinite intersection, the proof above still works. The intersection of an infinite number of closed sets is closed and is still a subset of any one of the compact sets, so the general theorem still applies. If the intersection is the empty set, this is still trivially compact as it is the subset of any set.
+    \end{proof}
+
+\end{enumerate}
+
+
+\item
+\begin{enumerate}
+\item Let $X_1,X_2, X_3\cdots,$ be nonempty compact subsets of $\bbR$ such that 
+$X_1\supset X_2\supset X_3\supset\cdots .$
+Prove that $$\bigcap_{i=1}^\infty X_i\neq \emptyset.$$ 
+
+{\it Hint: Proof by contradiction.}
+\begin{proof}
+    Let us assume towards contradiction $\bigcap_{i=1}^\infty X_i = \emptyset.$ We can consider $V_i=\bbR\setminus X_i$, and take the collection $\cG=\{V_i\mid i\in\bbN\}$. Now the union of all $V_i$ can be rewritten using D'morgans laws to equal to the real numbers:$$\bigcup_{i\in\bbN}\bbR\setminus X_i=\bbR\setminus\bigcap_{i\in\bbN} X_i=\bbR.$$
+    Therefore, this an open cover of $X_1$ as it is a collection of open(complement of closed) sets, and $X_1\subset\bbR$. As $X_1$ is compact, there exists a finite sub cover which we will denote $\cG'$, which is a collection of $V_i$, where $i\in N\subset \bbN$ and $N$ is a finite subset of the natural numbers. 
+
+    Now as $N$ is finite, we can consider the last point, which we will call $n$. Based on how $X_i$ exists, $X_n$ would be a subset of every set in this cover. Therefore, the intersection $\bigcap_{i\in N}X_i=X_n$. We can look at the union of the finite cover and show that it is equal to $\bbR\setminus X_n$:$$\bigcup_{i\in N}\bbR\setminus X_i=\bbR\setminus\bigcap_{i\in N} X_i=\bbR\setminus X_n.$$ This union is a super set of $X_1$, however there is a contradiction as $X_n\subset X_1$, so if $X_n\subset \bbR\setminus X_1$, it must be that $X_n$ is empty, which is a contradiction with the hypothesis.
+\end{proof}
+\item Consider a sequence of nonempty closed intervals $I_k \subset \mathbb{R}, k\in \mathbb{N}$ such that 
+$I_{k+1} \subset I_k$ and $|I_k| <\frac{1}{k},$ for all $k.$ (Here $|I_k|$ denotes the length of the interval.) Prove that 
+the intersection $$\bigcap_{k=1}^\infty I_k$$ consists of exactly one point. 
+\begin{proof}
+    This sequence of nonempty closed intervals must be of the form $[a,b]$ for some $a,b\in\bbR$ such that $a<b$. This is because it has a finite length $1/k$, and as we identified in exercise 8.1, the only closed interval with finite length is $[a,b]$. From 10.16, we know this set is compact, so by the previous additional exercise this intersection is non-empty.
+
+    Now, let us assume towards contradiction there exists 2 $x,y\in \bigcap_{k=1}^\infty I_k$ such that $x\neq y$. Without a loss of generality, assume that $x<y$. For these to be a member of the intersection, they must be a part of every interval. The distance between them is $y-x$, which is a rational number. However, we know there exists an $n\in\bbN$ such that $\frac{1}{n}<y-x$, so there is an interval $I_n$ which would have too small a length to contain both points.
+
+    As the intersection is non-empty, and cannot contain 2 unequal points, it must contain exactly one point.
+\end{proof}
+
+\end{enumerate}
+
+
+\item
+Prove that $\bbR$ is uncountable. 
+\newcommand{\len}{length }
+{\it Hint: Suppose that $f:\bbN\longrightarrow \bbR$ is a bijection. You need to find a point in $\bbR$ that is not in $f(\bbN).$ To do this, start by recursively defining closed intervals $X_i$ such that $X_i\subset X_{i-1}$ and $f(i)\not\in X_i$ and use Problem 4.}
+\begin{proof}
+    Suppose that $f:\bbN\to\bbR$ is a bijection. Let us define $X_1$ such that, for some $a,b\in\bbR$ such that $a<b<f(1)$ and $b-a<1$, $X_1=[a,b]$. We know $a,b$ exist as $\bbR$ has no first point and there are no non empty regions so there exists a point between $a$ and $a+1$. Now we can recursively define $X_i$ for $i\in\bbN$ such that $i\geq2$ the following 2 cases.\begin{enumerate}
+        \item $f(i)\in X_{i-1}$\\
+        Based on our definition recursive definition, $X_{i-1}=[c,d]$ for some $c,d\in\bbR$ such that $c<d$. This needs to be divided into 2 further cases.\begin{enumerate}
+            \item $f(i)\neq c$\\
+            Consider the intersection of the following 2 sets: $[f(i)-\frac{1}{i},f(i)]$ and $[c,d]$. As $f(i)$ is in both sets, this intersection is, for $e=\max(f(i)-\frac{1}{i}, c)$, equal to $[e,f(i)]$. We can take an $f\in [e,f(i)]$ such that $f\neq f(i)$, and let $X_i=[e,f]$. Note that the length of $X_i$ is less than $\frac{1}{i}$, $X_i\subset X_{i-1}$, and $f(i)\notin X_i$.
+            \item $f(i)=c$\\
+            Consider the intersection of the following 2 sets: $[f(i),f(i)+\frac{1}{i}]$ and $[c,d]$. As $f(i)=c$, this intersection is, for $f=\min(f(i)+\frac{1}{i}, d)$, equal to $[f(i),f]$. We can take an $e\in [f(i),f]$ such that $e\neq f(i)$, and let $X_i=[e,f]$. Note that the \len of $X_i$ is less than $\frac{1}{i}$, $X_i\subset X_{i-1}$, and $f(i)\notin X_i$.
+        \end{enumerate}\
+        \item $f(i)\notin X_{i-1}$
+         Based on our definition recursive definition, $X_{i-1}=[c,d]$ for some $c,d\in\bbR$ such that $c<d$. We can take the min $e=\min(c+\frac{1}{i},d)$, and define $X_i=[c,e]$. Note that the \len of $X_i$ is less than $\frac{1}{i}$, $X_i\subset X_{i-1}$, and $f(i)\notin X_i$.
+    \end{enumerate}
+    Now that we have defined each interval according to additional exercise 4(b), the infinite intersection is a singleton. Let us call this $k$. If there exists an $n\in\bbN$ such that $f(n)\in k$, then $k\notin X_n$ so $k$ is not in the infinte intersection. Therefore $k$ has no mapping.
+\end{proof}
+
+
+
+\item 
+
+
+\begin{definition}
+	Define the set $\bbR_{\rm ext}$ to be the set of {\em extended Dedekind cuts}.  These are those sets which satisfy 6.1(b) and 6.1(c).  In other words $\bbR_{\rm ext} = \bbR \cup \{\emptyset, \bbQ\}$.  We give $\bbR_{\rm ext}$ the same order as $\bbR$.  Namely, if $A, B \in \bbR_{\rm ext}$ then $A < B$ if and only if $A \subsetneq B$.
+\end{definition}
+
+\begin{enumerate}
+\item
+	Which of Axioms 1-4 does $\bbR_{\rm ext}$ satisfy?
+
+
+\begin{definition}
+	Any subset $\mathcal{R}%% This would usually be \mathcal{R}; See Line 116
+		 \subset \bbR_{\rm ext}$ is a region if:
+	\begin{enumerate}
+		\item $\mathcal{R} = \underline{AB}$, or
+		\item $\mathcal{R} = \{E \in \bbR_{\rm ext}| E < A\}$, or
+		\item $\mathcal{R} = \{E \in \bbR_{\rm ext}| E > A\}$,
+	\end{enumerate}
+	for some $A, B \in \bbR$.
+\end{definition}
+
+\item
+	Show that a set $\mathcal{V} \subset \bbR_{\rm ext}$ is open if and only if for every $A \in \mathcal{V}$, there exists a region $\mathcal{R} \subset \mathcal{V}$ such that $A \in \mathcal{R}$.
+
+
+\item
+	Suppose that $\mathcal{E} \subset \bbR_{\rm ext}$ is bounded away from $\emptyset$ and $\bbQ$ in the sense that, there exists $A, B \in \bbR$ such that $A \leq E \leq B$ for all $E \in \mathcal{E}$.
+	\begin{enumerate}
+		\item Show that $\emptyset, \bbQ\notin \mathcal{E}$.
+		\item Show that if $\mathcal{V} \subset \bbR_{\rm ext}$ is open, then there exists a an open set $\mathcal{W} \subset \bbR$ such that $\mathcal{E} \cap \mathcal{V} =\mathcal{E} \cap \mathcal{W}$.
+	\end{enumerate}
+
+
+\item
+Show that $\bbR_{\rm ext}$ is compact.
+What do $\emptyset$ and $\bbQ$ represent in terms of concepts you have seen before?
+\end{enumerate}
+
+
+\end{enumerate}
+
+
+\end{document}

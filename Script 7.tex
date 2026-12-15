@@ -1,0 +1,1024 @@
+\documentclass[11pt]{article}
+\usepackage{color}
+%\input{rgb}
+
+%----------Packages----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsrefs}
+%\usepackage{dsfont}
+\usepackage{mathrsfs}
+%\usepackage{stmaryrd}
+%\usepackage[all]{xy}
+\usepackage[mathcal]{eucal} % changes meaning of \mathcal
+\usepackage{enumerate}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim}  %%includes comment environment
+\usepackage{fullpage}  %%smaller margins
+
+%----------Commands----------
+%%penalizes orphans
+\clubpenalty=9999
+\widowpenalty=9999
+
+%% blackboard bold math capitals
+\newcommand{\bbF}{\mathbb{F}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\O}
+
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+
+\newcommand{\sarr}{\rightarrow}
+\newcommand{\arr}{\longrightarrow}
+
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\ho}{hole}
+
+%----------Theorems----------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{examples}[theorem]{Examples}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem{nondefinition}[theorem]{Non-Definition}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+
+\newcommand{\head}[1]{
+	\begin{center}
+		{\large #1}
+		\vspace{.2 in}
+	\end{center}
+	
+	\bigskip
+}
+\newcommand{\hint}[2][Hint]{
+	
+	(#1: #2)
+}
+
+\numberwithin{equation}{subsection}
+
+%----------Editting----------
+
+%\newcommand{\hide}[1]{} % for student version
+%\newcommand{\com}[1]{} % for student version
+%\newcommand{\meta}[1]{} % for removing meta comments in the script
+
+\newcommand{\hide}[1]{{\color{red} #1}} % for instructor version
+\newcommand{\com}[1]{{\color{blue} #1}} % for instructor version
+\newcommand{\meta}[1]{{\color{green} #1}} % for making notes about the script that are not intended to end up in the script
+
+%----------QED symbol----------
+\usepackage{emoji}
+\renewcommand{\qedsymbol}{\emoji{chipmunk}}
+
+\begin{document}
+
+\head{MATH 162, Winter 2026\\
+SCRIPT 7: The Field Axioms} 
+
+
+
+%%---  sheet number for theorem counter
+\setcounter{section}{7}   
+
+We will formalize the notions of addition and multiplication in structures called fields.  A field with a compatible order is called an ordered field. We will see that $\bbQ$ and $\bbR$ are both examples of ordered fields.
+
+\begin{definition} 
+	A \emph{binary operation} on a nonempty set $X$ is a function 
+	\begin{align*}
+		f \colon X \times X \arr X.
+	\end{align*}
+	We say that $f$ is \emph{associative} if
+	\begin{align*}
+		f(f(x, y), z) = f(x, f(y, z)) \quad \text{for all $x, y, z \in X$.}
+	\end{align*}
+	We say that $f$ is \emph{commutative} if
+	\begin{align*}
+		f(x, y) = f(y, x) \quad \text{for all $x, y \in X$.}
+	\end{align*}
+	An \emph{identity element} of a binary operation $f$ is an element $e \in X$ such that
+	\begin{align*}
+		f(x, e) = f(e, x) = x \quad \text{for all $x \in X$.}
+	\end{align*}
+\end{definition}
+
+\begin{remark}
+	Frequently, we denote a binary operation differently. If $*\colon X\times X\arr X$ is the binary operation, we often write $a*b$ in place of $*(a,b)$. We sometimes indicate this same operation by writing $(a,b)\mapsto a*b$.
+\end{remark}
+
+\begin{exercise}
+	Rewrite Definition 7.1 using the notation of Remark 7.2.
+    \begin{proof}
+        A \emph{binary operation} on a nonempty set $X$ is a function 
+	\begin{align*}
+		* \colon X \times X \arr X.
+	\end{align*}
+	We say that $f$ is \emph{associative} if
+	\begin{align*}
+		(x*y)*z = x*(y*z) \quad \text{for all $x, y, z \in X$.}
+	\end{align*}
+	We say that $f$ is \emph{commutative} if
+	\begin{align*}
+		x*y = y*z \quad \text{for all $x, y \in X$.}
+	\end{align*}
+	An \emph{identity element} of a binary operation $f$ is an element $e \in X$ such that
+	\begin{align*}
+	   x*e = e*x = x \quad \text{for all $x \in X$.}
+	\end{align*}
+    \end{proof}
+\end{exercise}
+
+\begin{examples}  \hspace{1in}
+	\begin{enumerate}
+		\item  The function $+ \colon \bbZ \times \bbZ \arr \bbZ$ which sends a pair of integers $(m, n)$ to $+(m, n) = m + n$ is a binary operation on the integers, called addition.  Addition is associative, commutative and has identity element $0$.
+		
+		\item  The maximum of $m$ and $n$, denoted $\max(m, n)$, is an associative and commutative binary operation on $\bbZ$.  Is there an identity element for $\max$?
+		
+		\item  Let $\wp(Y)$ be the power set of a set $Y$.  Recall that the power set consists of all subsets of $Y$.  Then the intersection of sets, $(A, B) \mapsto A \cap B$, defines an associative and commutative binary operation on $\wp(Y)$.  Is there an identity element for $\cap$?
+	\end{enumerate}
+\end{examples}
+
+\begin{exercise}  
+	Find a binary operation on a set that is not commutative.  
+	Find a binary operation on a set that is not associative.
+    \begin{proof}
+        Let $X=\{0,1\}$, and $f:X\times X\rightarrow X$ be defined by $f(0,1)=1$, $f(1,0)=0$, $f(1,1)=1$ and $f(0,0)=1$. This is not commutative as $f(0,1)\neq f(1,0)$. As $f(f(0,1),0)=0$ and $f(0,f(1,0))=1$ it is not associative.
+    \end{proof}
+\end{exercise}
+
+\begin{exercise}
+	Let $X$ be a nonempty finite set, and let $Y=\{f\colon X \arr X \mid \mbox{$f$ is bijective}\}$.  Consider the
+	binary operation of composition of functions, denoted $\circ\colon Y \times Y \arr Y$ and defined by
+	$(f \circ g)(x) = f(g(x))$, as seen in Definition~1.27.  Decide whether or not composition is commutative and/or associative and whether or not it has an identity.
+    \begin{proof}
+        This function has an identity, $f:X\rightarrow X$ defined as $f(x)=x$. This is trivially a bijection. Let $g(x)\in Y$. $(f\circ g)(x)=f(g(x))=g(x)=g(f(x))=(g\circ f)(x)$ by the definition of $f$.
+
+        This function is associative: Let $f,g,h\in Y$. We can compute that $((f\circ g)\circ h)(x)=(f(g)\circ h)(x)=f(g(h(x)))$, and also $(f\circ (g\circ h))(x)=(f\circ (g(h)))(x)=f(g(h(x)))$, which shows it is associative. 
+
+        This function is not commutative. Let $X= \{0,1,2\}$. Let $f:X\rightarrow X$ be defined as $f(0)=1,f(1)=2, f(2)=0$ and $g:X\rightarrow X$ be defined as $g(0)=0,g(1)=1, g(2)=0$. These are trivially bijections. $g(f(1))=0$, and $f(g(1))=2$.
+    \end{proof}
+\end{exercise}
+
+\begin{theorem}
+	Identity elements are unique.  That is, suppose that $f$ is a binary operation on a set $X$ that has two identity elements $e$ and $e'$.  Then $e = e'$.
+    \begin{proof}
+        Let $f$ be a binary operation on $X$ and $e,e'$ be identity elements. Then $f(e,e')=e$ and $f(e,e')=e'$ by the definition of identity elements, so $e=e'$ as $f$ is well defined.
+    \end{proof}
+\end{theorem}
+
+
+
+\begin{definition}
+	A \emph{field} is a set $F$ with two binary operations  on $F$ called addition, denoted $+$, and multiplication, denoted $\cdot$\;, satisfying the following \emph{field axioms}:
+	\begin{enumerate}[{FA}1]
+		\item  (Commutativity of Addition)  For all $x,y\in F$, $x + y = y + x$.
+		\item  (Associativity of Addition)  For all $x,y,z\in F$, $(x + y) + z = x + (y + z)$.
+		\item  (Additive Identity)  There exists an element $0 \in F$ such that $x + 0 = 0 + x = x$ for all $x \in F$.
+		\item  (Additive Inverses)  For any $x \in F$, there exists $y \in F$ such that $x + y = y + x = 0$,  called an additive inverse of $x$.
+		\item  (Commutativity of Multiplication)  For all $x,y\in F$, $x \cdot y = y \cdot x$.
+		\item  (Associativity of Multiplication)  For all $x, y, z \in F$, $(x \cdot y) \cdot z = x \cdot (y \cdot z)$.
+		\item  (Multiplicative Identity)  There exists an element $1 \in F$ such that $x \cdot 1 = 1 \cdot x = x$ for all $x \in F$.
+		\item  (Multiplicative Inverses)  For any $x \in F$ such that $x \neq 0$, there exists $y \in F$ such that $x \cdot y = y \cdot x = 1$,  called a multiplicative inverse of $x$.
+		\item  (Distributivity of Multiplication over Addition)  For all $x, y, z \in F$,
+		$x \cdot(y + z) = x \cdot y + x \cdot z$. 
+		\item  (Distinct Additive and Multiplicative Identities)  $1 \neq 0$.
+\end{enumerate}
+
+\end{definition}
+
+\begin{exercise}
+	Consider the set $\bbF_{2} = \{0, 1\}$, and define binary operations $+$ and $\cdot$ on $\bbF_{2}$ by:
+	\begin{center}
+	$
+	\begin{array}{ccccccc}
+		0 + 0 = 0 & \phantom{MM} & 0 + 1 = 1 & \phantom{MM} & 1 + 0 = 1 & \phantom{MM} &1 + 1 = 0 \\
+		0 \cdot 0 = 0 & \phantom{MM} & 0 \cdot 1 = 0 & \phantom{MM}  & 1\cdot 0 =0 & \phantom{MM} &1 \cdot 1 = 1 
+	\end{array}
+	$
+	\end{center}
+	
+	Show that $\bbF_{2}$ is a field.  
+    \begin{proof}
+        For each axiom, I will list the definitions of the operations appropriate to the axiom.\begin{enumerate}[{FA}1]
+\item (Commutativity of Addition)\\
+\begin{align}
+0+1 &= 1 = 1+0.
+\end{align}
+$\prod_n X_i\setminus \prod_n U_i=\prod_n X_i \setminus U_i$\\
+
+$(X'\times\prod_n X_i)\setminus (X'\times\prod_n U_i)=(X'\times\prod_n X_i \setminus U_i)$\\
+
+
+\item (Associativity of Addition)\\ 
+\begin{align}
+(0+0)+0 &= 0 = 0+(0+0),\\
+(0+1)+1 &= 0 = 0+(1+1),\\
+(1+1)+1 &= 1 = 1+(1+1).
+\end{align}
+
+\item (Additive Identity)\\
+\begin{align}
+0+0 &= 0,\\
+1+0 &= 1.
+\end{align}
+
+\item (Additive Inverses)\\
+\begin{align}
+0+0 &= 0,\\
+1+1 &= 0.
+\end{align}
+
+\item (Commutativity of Multiplication)\\
+\begin{align}
+0\cdot 1 &= 0 = 1\cdot 0,\\
+1\cdot 1 &= 1 = 1\cdot 1.
+\end{align}
+
+\item (Associativity of Multiplication)\\
+\begin{align}
+(0\cdot 1)\cdot 1 &= 0 = 0\cdot(1\cdot 1),\\
+(1\cdot 1)\cdot 1 &= 1 = 1\cdot(1\cdot 1).
+\end{align}
+
+\item (Multiplicative Identity)\\
+\begin{align}
+0\cdot 1 &= 0,\\
+1\cdot 1 &= 1.
+\end{align}
+
+\item (Multiplicative Inverses)\\
+\begin{align}
+1\cdot 1 &= 1.
+\end{align}
+
+\item (Distributivity of Multiplication over Addition)\\
+\begin{align}
+1\cdot(1+1) &= 1\cdot 0 = 0 = 1+1 = 1\cdot 1 + 1\cdot 1.
+\end{align}
+
+\item (Distinct Additive and Multiplicative Identities)\\
+\begin{align}
+1 \neq 0.
+\end{align}
+\end{enumerate}
+\end{proof}
+\end{exercise}
+
+
+
+\begin{theorem}
+	Suppose that $F$ is a field.  Then additive inverses are unique.  This means:
+
+ Let $x \in F$.  If $y, y' \in F$ satisfy $x + y = 0$ and $x + y' = 0$, then $y = y'$.
+		
+\begin{proof}
+        Let $x\in F$ and $y,y'\in F$ such that $x+y=0$ and $x+y'=0$. Let us compute \begin{align}
+            y&=0+y\\
+            &=x+y'+y\\
+            &=x+y+y'\\
+            &=0+y'\\
+            &=y'
+        \end{align}
+    \end{proof}
+\end{theorem}
+
+
+We usually write $-x$ for the additive inverse of $x$.
+
+\begin{corollary}
+	If $x\in F$, then $-(-x)=x$.
+    \begin{proof}
+        Let $x\in F$ and $-x+x=0$. The additive inverse of $-x$ is written $-(-x)$. By the uniqueness of the additive inverse and given $x$ satisfied the axiom, $-(-x)=x$.
+    \end{proof}
+\end{corollary}
+
+
+
+\begin{theorem}
+	Let $F$ be a field, and let $a,b,c\in F$. If $a + b = a + c$, then $b = c$.
+    \begin{proof}
+        Let $a,b,c\in F$ such that $a+b=a+c$. We can compute\begin{align}
+            b=& 0+b\\
+            =&-a+a+b\\
+            =&-a+a+c\\
+            =&0+c\\
+            =&c.
+        \end{align}
+        Therefore, $b=c$
+    \end{proof}
+\end{theorem}
+
+
+
+\begin{theorem}
+	Let $F$ be a field. If $a\in F$, then $a \cdot 0 = 0$.
+    \begin{proof}
+        Let $a\in F$, and let us compute \begin{align}
+            a\cdot 0 &=a\cdot 0 +0\\&=
+            a\cdot 0+a-a\\&=
+            a\cdot 0+a\cdot 1-a\\&=
+            a\cdot (1+0)-a\\&=
+            a\cdot 1-a\\&=
+            a-a\\&=
+            0
+        \end{align}
+    \end{proof}
+\end{theorem}
+
+\begin{theorem}
+	Suppose that $F$ is a field.  Then multiplicative inverses are unique.  This means: 
+	
+	Let $x \in F$.  If $y, y' \in F$ satisfy $x \cdot y = 1$ and $x \cdot y' = 1$, then $y = y'$.
+    \begin{proof}
+        Let $x,y,y'\in F$ such that $x\cdot y=x\cdot y'=1$. Let us compute:\begin{align}
+            y&=y\cdot 1\\&=x
+            y\cdot x\cdot y'\\&=
+            1\cdot y'\\&=
+            y'.
+        \end{align}
+        Therefore, $y=y'$
+    \end{proof}
+\end{theorem}
+
+We usually write $x^{-1}$ or $\frac{1}{x}$ for the multiplicative inverse of $x$.
+
+\begin{corollary}\com{ Note that you need 7.13 to justify the existence of $(x^{-1})^{-1}.$}
+
+	If $x\in F$ and $x\neq 0$, then $(x^{-1})^{-1}=x$.
+    \begin{proof}
+        Let $x\in F$ and $x\neq 0$. We can say that there exists $x^{-1}\in F$ such that $x\cdot x^{-1}=1$ because we are assuming $x\neq 0$ and by the multiplicative inverse axiom, $x$ has an inverse. We also know that $x^{-1}\neq 0$ as otherwise $x\cdot x^{-1}=0$, so $x^{-1}$ will also have an inverse. And since the multiplicative inverse is unique, and $x$ satisfies the property for $x^{-1}$, $(x^{-1})^{-1}=x$
+    \end{proof}
+\end{corollary}
+
+
+\begin{theorem}
+	Let $F$ be a field, and let $a, b, c \in F$. If $a \cdot b = a \cdot c$ and $a \neq 0$, then $b = c$.
+\end{theorem}
+\begin{proof}
+    Let $a, b,c\in F$ such that $a\cdot b=a\cdot c$, $a\neq 0$. We can therefore do the following operations:\begin{align}
+        b&=b\cdot 1\\&=
+        b\cdot a\cdot a^{-1}\\&=
+        c\cdot a\cdot a^{-1}\\&=
+        c\cdot 1\\&=
+        c.
+    \end{align}
+    Thus $b=c$
+\end{proof}
+\begin{theorem}
+	Let $F$ be a field, and let $a, b\in F$.  If $a \cdot b = 0$, then $a = 0$ or $b = 0$.
+    \begin{proof}
+        Let us assume, without loss of generality, $a\neq 0$. Therefore $a^{-1}$ exists. $a\cdot b=0$, so $a\cdot b\cdot a^{-1}=0\cdot a^{-1}$. Therefore, $1\cdot b=0$, so $b=0$.  
+    \end{proof}
+\end{theorem}
+
+\begin{lemma}
+	Let $F$ be a field. If $a\in F,$ then $-a=(-1)a.$
+    \begin{proof}
+        Let $a\in F$. We know that $1+(-1)=0$, and that $(1+(-1))\cdot a=0\cdot a=0$, and therefore $a+(-1)a=0$. That means that $(-1)a$ is the additive inverse of $a$, and since this is unique, $(-1)a=-a$.
+    \end{proof}
+\end{lemma}
+
+\begin{lemma}
+	Let $F$ be a field. If $a, b\in F$, then $a \cdot (-b )= -(a \cdot b) = (-a) \cdot b$.
+    \begin{proof}
+        We know that $a\cdot(-b)=a\cdot(-1)\cdot b$, and with commutativity of multiplication, $a\cdot(-1)\cdot b=(-1)\cdot a\cdot b=(-a)\cdot b$. We also know that there is some $c\in F$ such that $a\cdot b=c$, so $(-1)\cdot a\cdot b=(-1)\cdot c=-c=-(a\cdot b)$.
+    \end{proof}
+\end{lemma}
+
+\begin{lemma}
+	Let $F$ be a field. If $a, b\in F$, then $a\cdot b=(-a)\cdot (-b)$.
+\end{lemma}
+\begin{proof}
+    Let $a,b\in F$. We know $a\cdot b+(-1)(a\cdot b)=0$ as this would be the additive inverse. We also know that additive inverse of any element is it multiplied by $-1$, and this must be unique, so $(-1)\cdot (-1)\cdot a\cdot b=a\cdot b$. By commutativity of multiplication, this becomes $a\cdot b=(-1)a\cdot (-1)b=(-a)\cdot (-b)$.
+\end{proof}
+
+Next, we discuss the notion of an ordered field.
+
+\begin{definition}
+	An \emph{ordered field} is a field $F$ equipped with an ordering $<$ (satisfying Definition 3.1) such that also:
+	\begin{itemize}
+		\item  Addition respects the ordering: if $x < y$, then $x + z < y + z$ for all $z \in F$.
+		\item  Multiplication respects the ordering: if $0 < x$ and $0 < y$, then $0 < x \cdot y$.
+	\end{itemize}
+\end{definition}
+
+\begin{definition}
+	Suppose $F$ is an ordered field and $x\in F$.  If $0 < x$, we say that $x$ is \emph{positive}. If $x < 0$, we say that $x$ is \emph{negative}.
+\end{definition}
+
+For the remaining theorems, let $F$ be an ordered field.
+
+\begin{lemma}
+	If $0 < x$, then $-x < 0$.  Similarly, if $x < 0$, then $0 < -x$.
+    \begin{proof}
+        Let $x\in X$ such that $x<0$. As addition respects the ordering, $x+(-x)<-x$, so $0<-x$. Now let $x\in X$ such that $x>0$. As addition respects the ordering, $x+(-x)>-x$, so $0>-x$.
+    \end{proof}
+\end{lemma}
+
+
+\begin{lemma}
+	Let $x,y,z \in F$. 
+	\begin{enumerate}
+		\item If $x > 0$ and $y < z$, then $x \cdot y < x \cdot z$.
+        \begin{proof}
+            Let $x,y,z\in F$ such that $x>0$ and $y<z$. Then $y-y<z-y$, so $z-y>0$. As multiplication respects the ordering, $(z-y)\cdot x>0$, from which we know by the distributivity of multiplication over addition that $z\cdot x-y\cdot x>0$, so $z\cdot x>y\cdot x$.
+        \end{proof}
+		\item If $x < 0$ and $y < z$, then $x \cdot z < x \cdot y$.
+        \begin{proof}
+            From the previous results, we know that $-x>0$, and therefore $-x\cdot z>-x\cdot y$. We can add the additive inverses of both sides to the inequality as addition respects the ordering to get $-x\cdot z+x\cdot z+x\cdot y>-x\cdot y+x\cdot z+x\cdot y$, which simplifies to $x\cdot z<x\cdot y$.
+        \end{proof}
+	\end{enumerate}
+\end{lemma}
+
+\begin{remark} An immediate consequence of this lemma is the fact that if $x$ and $y$ are both positive or both negative, their product is positive.
+\end{remark}
+
+
+\begin{lemma}
+	If $x \in F$, then $0 \leq x^2$.  Moreover, if $x \neq 0$, then $0 < x^2$.
+    \begin{proof}
+        Let $x\in F$. If $x>0$ or $x<0$, then $x\cdot x>0$ by the previous remark, therefore if $x\neq 0$, $x^2>0$. If $x=0$, $0\cdot 0=0$, so if $x$ is any element in $F$, $x^2\geq 0$.
+    \end{proof}
+\end{lemma}
+
+\begin{corollary}
+	$0 < 1$.
+\end{corollary}
+\begin{proof}
+    Assume towards contradiction that $1<0$. Let $x\in F$ such that $x>0$. By lemma 7.24b, this means that $0\cdot 1>x\cdot 1$, so $x<0$ which is a contradiction. 
+\end{proof}
+
+\begin{theorem}
+	If $F$ is an ordered field, then $F$ has no first or last point.
+    \begin{proof}
+        Assume towards contradiction $x\in F$ is a last point. We have $1>0$ and since addition respects the ordering, $x+1>x$. Similarly, we have $-1<0$, so if we assume $x\in F$ is a first point, $x-1<x$.
+    \end{proof}
+\end{theorem}
+
+\begin{theorem}
+	
+	The rational numbers $\bbQ$ form an ordered field.
+\end{theorem}
+\begin{proof}
+    In theorem 2.9 we have proved that $\bbQ$ follows Field axioms 1 through 9, and the 10th follows from trichotomy. To prove it is an ordered field, let $x,y,z\in \bbQ$. We can take an $a,a',b,b',c,c'\in\bbZ$ such that $x=\frac{a}{a'},y=\frac{b}{b'},z=\frac{c}{c'}$, and we can also assume that $a',b',c'$ are all positive.
+
+    To prove that addition respects the ordering, let us assume $x>y$. This means $ab'>a'b$. We can compute $x+z=\frac{ac'+ca'}{a'c'}$ and $y+z=\frac{bc'+b'c}{b'c'}$. To prove $x+z>y+z$, we need to show $(ac'+ca')(b'c')>(bc'+cb')(a'c')$. To this we can make the following series of computations. \begin{align}
+        &(ac'+ca')(b'c')>(bc'+cb')(a'c')\\
+        \iff &ab'c'c'+a'b'cc'>a'bc'c'+a'b'cc'\\
+        \iff &ab'c'+a'b'c>a'bc'+a'b'c\\
+        \iff &ab'c'>a'bc'\\
+        \iff &ab'>a'b.
+    \end{align}
+    This shows that addition respects the ordering in the rationals. 
+
+    To prove that multiplication respects the ordering, let us assume $x>0$ and $y>0$. We can write $0=\frac{0}{1}$, so from this assumption $a>0$ and $b>0$. We can compute $x\cdot y=\frac{ab}{a'b'}$, and we must show $ab>0$, which follows from our assumption.
+\end{proof}
+
+
+There is an important sense in which every ordered field contains a ``copy" of the rational numbers. Let $F$ be an ordered field with additive identity $0_F$ and multiplicative identity $1_F$. To prevent ambiguity, denote the additive identity in the rational numbers by $0_\bbQ$ and the multiplicative identity in the rational numbers by $1_\bbQ$.\medskip
+
+
+
+\begin{theorem}
+	Any ordered field $F$ contains  a copy of the rational numbers $\bbQ$ in the following sense.  There exists an injective map $i\colon \bbQ \arr F$ that respects all of the axioms for an ordered field. In particular:
+	\begin{itemize}
+		\item $i(0_\bbQ) = 0_F$.
+		\item $i(1_\bbQ) = 1_F$.
+		\item If $a, b\in \bbQ$, then $i(a+b) = i(a) + i(b)$.
+		\item If $a, b\in \bbQ$, then $i(a\cdot b)=i(a)\cdot i(b)$.
+		\item If $a, b\in \bbQ$ and $a < b$, then $i(a)< i(b)$.
+	\end{itemize}
+	
+	    Hint: start by defining a function $j\colon\bbZ\arr F$ satisfying the properties above, then use
+    $j$ to define $i$.
+    
+\end{theorem}
+\begin{proof}
+    Let us define a $j:\bbZ\rightarrow F$ recursively as $$j(n)=\begin{cases}
+        j(n-1)+1_F &n>0_\bbZ\\
+        0_F&n=0_\bbZ\\
+        -j(-n) &n<0_\bbZ
+    \end{cases}$$
+
+    We can do a simple induction starting from $n=0$ to prove $j(n)$ is well defined. The base case $j(0)$ is mapped to $0_F$ so it is well defined. The hypothesis states that $j(n)$ is well defined, so there is a unique mapping in $F$, call this $n'\in F$, for this. By the definition, $j(n+1)=n'+1_F$, so this is well defined and $j$ is well defined for all $\bbN_0$. This means that it is also well defined for any integer $n\in \bbZ$, as for all negative integers there exists a positive integer which is well defined.
+    
+    Now let $a,b\in \bbZ$. We want to show $j(a+b)=j(a)+j(b)$. We can break this down into 3 cases:\begin{enumerate} [Case 1]
+        \item $a>0, b>0$\\
+        We can prove this by induction: let us fix $a\in \bbN$, and induct on $b$. The base case can be proven with the following computation:$$j(a+0)=j(a)=j(a)+0_F=j(a)+j(0)$$. We can assume the hypothesis, that $j(a+b)=j(a)+j(b)$. By the definition of the function $$j(a+b+1)=j(a+b)+1_F,$$ and using the inductive hypothesis $$j(a+b+1)=j(a)+j(b)+1_F=j(a)+j(b+1).$$ This proves the inductive step, and that $j(a+b)=j(a)+j(b)$ for all $a,b\in \bbN$.
+        \item $a<0, b<0$\\
+        We know $a+b<0$. We can show this using the previous result:$$j(a+b)=-j(-a-b)=-(j(-a)+j(-b))=-j(-a)-j(-b)=j(a)+j(b).$$
+        \item $a>0, b<0$\\
+        This applies without a loss of generality to $a<0,b>0$.
+        We can split this into the following subcases:\begin{enumerate}
+            \item [3a] $a+b>0$\\
+            Let us fix $a\in\bbN$, and induct on $b'\in\bbN$ that $j(a+(-b'))=j(a)+j(-b')$. We must induct on positive $b'$ as we have not shown that induction works on the negative integers. However, this proof applies to negative integers as for any negative integer $x\in \bbZ$, we can take $b'=-x$, and therefore $-b'=-(-x)=x$, so we would be proving $j(a+x)=j(a)+j(x)$.
+            
+            For any $n\in \bbN$, we can say that $j(n-1)=j(n)-1_F$ from the recursive definition. The base case is proven through the following computation: $$j(a+(-1))=j(a)-1_F=j(a)-j(1)=j(a)+j(-1).$$ The assumed inductive hypothesis is $j(a+(-b))=j(a)+j(-b)$. We can now compute that $$j(a+(-b-1))=j(a-b-1)=j(a-b)-1_F=j(a)+j(-b)+j(-1).$$ By the previous result, we can simplify this to $$j(a+(-b-1))=j(a)+j(-b-1)$$, for $a,b\in\bbN$. Therefore $j(a+b)=j(a)+j(b)$ for $a>0$, $b<0$
+            \item [3b] $a+b<0$\\
+            In this case, we are assuming that $b<0$ and $a>0$. Therefore $-b>0$ and $-a<0$, and $(-b)+(-a)>0$, so we can apply the previous result to this and get the result that $j(-a-b)=j(-a)+j(-b)$. We can multiply both sides by $-1_F$ and using the distributive property of multiplication get the result $$-j(-a-b)=-j(-a)-j(-b).$$ By the definition of $j$, as $b<0$, $j(b)=-j(-b)$ and as $-a<0$, $j(-a)=-j(a)$, and since $a+b<0$, $j(a+b)=-j(-a-b)$, so $-j(-a-b)=-j(-a)-j(-b)$ implies $$j(a+b)=j(a)+j(b).$$
+        \end{enumerate}
+    \end{enumerate}
+
+    Now let us prove for $a,b\in\bbZ$, $i(a\cdot b)=i(a)\cdot i(b)$. To do this, we can split it into cases.\begin{enumerate}
+        \item $a>0, b>0$\\
+        Let us fix $a\in \bbN$ and induct on $b$. The base case $b=1$ is proven by computing $j(a\cdot 1)=j(a)=j(a)\cdot 1_F=j(a)\cdot j(1)$. We can now assume the hypothesis, so $j(a\cdot b)= j(a)\cdot j(b)$. We must show $j(a\cdot (b+1))=j(a)\cdot j(b+1)$. We can compute $j(a\cdot (b+1))=j(a\cdot b+a)=j(a\cdot b)+j(a)$ by the previous result of $j$. By the hypothesis $j(a\cdot (b+1))=j(a)\cdot j(b)+j(a)$, and by the distributive property of multiplication, this is equal to $j(a)\cdot (j(b)+1_F)$, and by the definition of $j(1)$ and the previous result about $j(a+b)$, this implies $j(a\cdot (b+1))=j(a)\cdot j(b+1)$.
+        \item $a<0, b<0$\\
+        We can use the previous case for this. We know $-a>0,-b>0$, so $j(-a\cdot -b)=j(-a)\cdot j(-b)$. It is from the properties of the integers $-a\cdot -b=ab$, and from the definition of $j$, $j(a)=-j(-a)$ and $j(b)=-j(-b)$. We can compute $j(-a)\cdot j(-b)=(-1)^2\cdot j(-a)\cdot j(-b)= -j(-a)\cdot -j(-b)$, so $j(-a)\cdot j(-b)=j(a)\cdot j(b)$. Therefore, $j(a\cdot b)=j(a)\cdot j(b)$.
+        \item $a>0, b<0$\\
+        Without loss of generality this applies to $a<0, b>0$. 
+        
+        As $b<0$, $-b>0$, so \begin{equation}
+            j(a\cdot (-b))=j(a)\cdot j(-b)
+        \end{equation} from the previous result. $j(b)=-j(-b)$, and as $a\cdot b<0$, $j(a\cdot b)=-j(-a\cdot b)$. This means the left hand side of the equation computes to $-j(a\cdot b)$, and the right hand side becomes $j(a)\cdot -j(b)$. We can multiply both sides by $-1_F$ and this leads to the result $j(a\cdot b)=j(a)\cdot j(b)$.
+    \end{enumerate}
+    
+    To prove the final property, let $a,b\in\bbZ$ such that $a>b$. Therefore there exists some $k\in\bbZ$ where $k>0$ such that $a=b+k$, so $j(a)=j(b)+j(k)$. As $k$ is a positive integer, $j(k)>0_F$ as ordering is transitive, so $0_F<j(1)<j(2)<...<j(k-1)<j(k)$, as at each stage we are adding $1_F$. And since $j(k)>0$, we know $j(k)+j(b)>j(b)$ as addition respects the ordering in a field. Therefore $j(a)>j(b)$. This is an injection as it is an isomorphism.
+
+    Now let u define $i:\bbQ \rightarrow F$. Let $x\in \bbQ$ and we can take $a,b\in \bbZ$ such that $x=\frac{a}{b}$. We can take $a,b$ such that the $\gcd(a,b)=1$, and that $b$ is non negative. Let us map $i(a,b)=j(a)\cdot (j(b))^{-1}$. This $j(b)^{-1}$ exists by the field axioms. Now we must show this mapping follows the properties above. 
+
+    To make writing the proofs easier, let the prime of any integer equal the multiplicative inverse of its mapping under $j$, which exists as it is a field. So $a'=(j(a))^{-1}$.
+
+    We can write $0_\bbQ$ as, for any $a\in \bbZ$, $0_\bbQ = \frac{0}{a}$. This means $i(0_\bbQ)=j(0_\bbZ )\cdot a'=0_F\cdot a'=0_F$. We can similarly write $1_\bbQ =\frac{1_\bbZ}{1_\bbZ}$, so $i(1_\bbQ)=1_F\cdot 1_F^{-1}=1_F$.
+
+    Let $x,y\in \bbQ$, and these can be written as, for $a,b,c,d\in\bbZ$, $x=\frac{a}{b}$ and $y=\frac{c}{d}$. $x+y=\frac{ad+bc}{bd}$, and $x\cdot y=\frac{ac}{bd}$. 
+    
+    The mapping of $i(x+y)=j(ac+bd)\cdot (bd)'$. We can say that $(bd)'=b'\cdot d'$, as $1=j(b)\cdot b'\cdot j(d)\cdot d'=(j(b)\cdot j(d))\cdot (b'\cdot d')=j(b\cdot d)\cdot (b'\cdot d')$ and multiplicative inverses are unique. Therefore, $i(x+y)=(j(ac)+j(bc))\cdot b'c'$. Based on this distributivity and properties of $j$, we can simplify this to $i(x+y)=j(a)\cdot j(c)\cdot b'c'+j(b)\cdot j(d)\cdot b'c'=j(a)\cdot b'+j(c)\cdot d'$, which is equal to $i(x)+i(y)$.
+
+    Now let us show $i(xy)=i(x)\cdot i(y)$. We have shown that $i(xy)=j(ac)\cdot b'd'$, and this becomes $i(xy)=j(a)\cdot b'\cdot j(c)\cdot d'=i(x)\cdot i(y)$.
+
+    Finally, let us show the order is preserved. Let us assume $x>y$, so $ad>bc$. This means that $j(ad)>j(bc)$, and therefore $j(a)\cdot j(d)>j(b)\cdot j(c)$. Multiply both sides by $b'd'$, which is greater than $0_F$ by our original assumption during definition of $i$ which is $b,d$ are greater than $0_Z$, so $j(b), j(d)$ are also greater and therefore the inverses are greater than $0_F$(follows from lemma 7.24a). Therefore the order is respected by the multiplication and $j(a)\cdot j(d)\cdot b'd'>j(b)\cdot j(c)\cdot b'd'$, which simplifies to $j(a)\cdot b'>j(c)\cdot d'$, so $i(x)>i(y)$. This proves an isomorphism, which implies the injection.
+
+    Therefore, any ordered field contains a copy of the rational numbers.
+\end{proof}
+
+Since we know that $\bbQ$ is an ordered field, this result says that $\bbQ$ is the ``minimal'' ordered field.\bigskip
+
+
+\begin{center}
+{\em Appendix: The Real Numbers are an Ordered Field}
+\end{center} 
+This appendix is concerned with proving that the continuum $\bbR$ is an ordered field.  Addition and multiplication on $\bbR$ are defined in terms of addition and multiplication on $\bbQ$, so we will use $\oplus$ and $\otimes$ for addition and multiplication of real numbers, to make sure that there is no confusion with $+$ and $\cdot$ on $\bbQ$.
+
+
+
+\begin{definition}
+	We define $\oplus $ on $\bbR$ as follows. Let $A,B\in\bbR$ be Dedekind cuts. Define
+	\begin{align*}
+		A \oplus B = \{a + b \mid a \in A\text{ and }b \in B\}.
+	\end{align*}
+\end{definition}
+
+\begin{exercise}
+	\begin{enumerate}[(a)]
+		\item Prove that $A \oplus B$ is a Dedekind cut.
+        Let $A,B\in \bbR$. Let $C=A\oplus B$. We want to show this is a Dedekind cut. \begin{enumerate}
+            \item \textbf{Non-Trivial}\\
+            This is non empty as atleast one $a\in A$ and $b\in B$ exists, so $a+b\in C$. It is not the rational numbers as there exist upperbounds for $A$ and $B$ which are $a'$ and $b'$ respectively. Let $c=a'+b'$. As all $a\in A$ is less than $a'$ and all $b\in B$ is than $b'$, $c$ is greater than all possible values of $C$.
+            \item \textbf{No last point}\\
+            Assume towards contradiction that $c\in C$ is a last point. $c=a+b$ for some $a\in A$ and $b\in B$. There exists $a'\in A$ such that $a'>a$, so $c'=a'+b$ and therefore $c'\in C$ and $c'>c$.
+            \item \textbf{Downward Closure}\\
+            Let $r,s\in \bbQ$ be such that $r<s$, and $s\in C$. There exists some $a\in A$ and $b\in B$ such that $s=a+b$. Let $c=s-r$, and $a'=a-c$. As $s>r$, $c$ is positive and therefore $a'<a$. That means $a'\in A$ by downward closure of $A$. Let us compute $a'+b=a-(s-r)+b=a-(a+b-r)+b=r$, so $r\in C$.
+        \end{enumerate}
+		\item Prove that $\oplus$ is commutative and associative.
+        \begin{proof}
+            Let $C=A\oplus B=\{a+b\mid a\in A\text{ and} b\in B\}$ and $C'=A\oplus B\{a+b\mid a\in B\text{ and} b\in A\}$. This is the same construction, so $C=C'$ and addition is commutative.
+
+            By definition of the operation, $(A\oplus B)\oplus C=\{a+b\mid a\in A, b\in B\}\oplus C=\{a+b+c\mid a\in A,b\in B, c\in C\}$. Similarly $A\oplus (B\oplus C)=A\oplus\{b+c\mid b\in B, c\in c\}=\{a+b+c\mid a\in A,b\in B, c\in C\}$. Therefore, addition is associative. 
+        \end{proof}
+        
+		\item Prove that if $A \in \bbR$ then $A = \mathbf{0} \oplus A$. 
+        \begin{proof}
+            Let, $A\in \bbR$ and $C=A\oplus \mathbf{0}$. We will show $A=C$ by containment.
+            
+            Let $a\in A$ and $b\in \mathbf{0}$. We know $b<0$ by construction, so if $c\in C$ and $c=a+b$, we know that $c<a$. Therefore, $c\in A$, so $C\subset A$. 
+
+            Let $a,a'\in A$ such that $a<a'$ and $a$ is arbitrary as $A$ has no last point. Let $b=a-a'$, and this is a negative rational number, so $b\in\mathbf{0}$ by construction of the set. Let $c=a'+b$, and $c\in C$ since it is the sum of 2 elements from $A$ and $\mathbf{0}$. Let us compute $c=a'+a-a'=a$, so therefore $a\in C$ and $A\subset C$.
+
+            Thus $A=C$ and $\mathbf{0}$ is the unique(Theorem 7.7) identity element of the binary operation $\oplus$.
+        \end{proof}
+	\end{enumerate}
+\end{exercise}
+
+\begin{lemma}
+	\label{lem:in A close to not in A}
+	If $A\in\bbR$, $r\in\bbQ$, and $r>0$, then there exists $s\in A$ such that $s+r\not\in A$.
+    \begin{proof}
+        Let $A\in \bbR$ and $r\in\bbQ$ such that $r>0$. Let us take $R=i(r)=D_r$ in the reals, and we know this is not an identity element as $\mathbf{0}$ is. Therefore, there is a $C\in \bbR$ such that $C=A\oplus R$ and $C\neq A$. We want to show $C>A$, and it is trivially proven that $A\subset C$ by the fact that $0\in R$ as $r>0$, so for all $a\in A$, $a+0=a\in C$. Since $C\neq R$, $A\subsetneq C$ and therefore $C>A$.
+
+        Therefore, there exists an $x\in C\setminus A$. There exists an $a\in A$ and $b\in R$ such that $x=a+b$ by the definition of $C$. As $b\in R$, $b<r$, so $x'=a+r$ is such that $x'>x$. As $x\notin A$, it is an upperbound for $A$, and since $x'>x$, $x'$ is an upper bound for $A$ and therefore $x'\notin A$.  
+    \end{proof}
+\end{lemma}
+
+\begin{lemma}
+	Let $A\in\bbR$. Let
+	\begin{align*}
+	B= \{r \in \bbQ \mid -r \notin A\text{ but } {-r} \text{ is not a first point of }\bbQ \setminus A\}.
+	\end{align*}
+	Then,
+	\begin{enumerate}[(a)]
+		\item $B \in \bbR$.
+        \begin{proof}
+            We will do this by showing $B$ has the properties of a Dedekind cut.\begin{enumerate} 
+                \item \textbf{Non-Trivial}\\
+                As there exists some $x\in A$, $-x\notin B$ so $B\neq \bbQ$. 
+                
+                As there is some $x\notin A$ which is also an upper bound of $A$, there is some $x'\in \bbQ $ such that $x'>x$, and as $x'\notin A$ and $x\in\bbQ\setminus A$, $x'$ is not the first point of $\bbQ\setminus A$. Therefore $-x'\in B$ and it is non-empty.
+                \item \textbf{No last point}\\
+                Let $-x\in B$. We know $x\in\bbQ\setminus A$, and it is not the first point of this set. Therefore, there exists an $x'\in\bbQ\setminus A$ such that $x'<x$, and we can assume that $x'$ is not a first point as we could take any point from the region between the first point and $x$. Therefore, $-x'\in B$, and $-x'>-x$ as $x'<x$.
+                \item \textbf{Downward closure}\\
+                Let $-a\in\bbQ$ and $-b\in B$ such that $-a<-b$. Therefore $b\in\bbQ\setminus A$, and is an upperbound of $A$. $a>b$ so it is also an upperbound for $A$, so $a\notin A$ and it is not the first point of $\bbQ\setminus A$ as $b<a$. That means $-a\in \bbQ$.
+            \end{enumerate}
+        \end{proof}
+		\item $A \oplus B = \mathbf{0}$.
+        \begin{proof}
+            Let $C=A\oplus B$. We want to show if $c\in C$, $c<0$ as then $C\subset \mathbf{0}$. Let $a\in A$ and $b\in B$ be such that $c=a+b$. We know $-b>a$ by definition of $b$. Therefore, $a+b<0$ and $c<0$, so $c\in \mathbf{0}$ and $C\subset \mathbf{0}$.
+
+            Now we want to show if $c\in\mathbf{0}$, $c\in C$. $c<0$, so $-c>0$. We know there exists some $a\in A$ such that $a+(-c)\notin A$. We can assume this is not a first point of $\bbQ\setminus A$, as if it is we can take some $a'\in A$ such that $a'>a$ and therefore $a'+(-c)>a+(-c)$. Therefore, $c-a\in B$, and $a+(c-a)=c\in C$. 
+
+            Thus $C=\mathbf{0}$
+        \end{proof}
+	\end{enumerate}
+\end{lemma}
+\begin{theorem}
+	Every $A \in \bbR$ has an additive inverse $-A$ such that $A \oplus (-A) = \mathbf{0}$. 
+    \begin{proof}
+        For $A\in\bbR$, let $$-A= \{r \in \bbQ \mid -r \notin A\text{ but } {-r} \text{ is not a first point of }\bbQ \setminus A\}.$$ We have shown that $A\oplus -A=\mathbf{0}$, and by the commutativity of addition which we have proved, $-A\oplus A=\mathbf{0}$. Therefore this is an additive inverse for any real number.
+    \end{proof}
+\end{theorem}
+
+\begin{exercise}
+	Show that $A < \mathbf{0} \Longleftrightarrow \mathbf{0} < -A$.
+    \begin{proof}
+        We will prove the biconditional by showing both directions.
+
+        First let us assume $A<\mathbf{0}$. Therefore, there exists an $x\in \mathbf{0}\setminus A$, which can assume to not be a first point of this set as there exists points greater than the first point as $\mathbf{0}$ has no last point, so we can choose one of them. Therefore, $-x\in -A$ and $-x>0$. By downward closure, if $a\in \bbQ$ such that $x<0$, $x\in -A$. And since $-x\in -A\setminus\mathbf{0}$, $\mathbf{0}\subsetneq -A$ and thus $\mathbf{0}<-A$.
+
+        Now we will assume $-A>\mathbf{0}$. Let $x\in -A\setminus\mathbf{0}$, so $x>0$ and $-x<0$, and $-x\notin A$. Therefore, $A\neq \mathbf{0}$. As $-x\notin A$, $-x$ is an upper bound of $A$, so for all $a\in A$, $a<-x$. As $-x<0$, by downward closure for all $a\in A$, $a\in \mathbf{0}$. Therefore, $A\subsetneq \mathbf{0}$ and $A<\mathbf{0}$.
+    \end{proof}
+\end{exercise}
+
+\begin{exercise}
+	Show that if $p\in\bbQ$ and $A=\{x\in\bbQ\mid x<p\}$, then $-A=\{x\in\bbQ\mid x<-p\}$.
+    \begin{proof}
+        Let us show containment for $-A=\{x\in\bbQ\mid x<-p\}$. 
+        
+        Let us first show the first point of $\bbQ\setminus A$ is $p$. Assume towards contradiction there exists an $x\in \bbQ\setminus A$ such that $x<p$. Therefore $x\in A$, which is a contradiction.
+
+        Let $-x\in -A$. Therefore, $x\notin A$($x\not <p)$ and $x\neq p$(cannot be the first point). This means that $x>p$ by trichotomy, and $-x<-p$, so $-x\in D_{-p}$.
+
+        Let $-x\in D_{-p}$. Therefore $-x<-p$, and $x>p$ and $x\neq p$, so $-x\in -A$.
+    \end{proof}
+\end{exercise}
+
+
+
+\begin{exercise}
+	Show that $<$ satisfies additivity; i.e., if  $A,B,C\in\bbR$ with $A<B$ then $A\oplus C<B\oplus C$. 
+    \begin{proof}
+        We first want to show that $A\oplus C\subset B\oplus C$. Let $b\in B\setminus A$, and $x\in A\oplus C$. Thus there is some $a\in A$ and $c\in C$ such that $x=a+c$. As $a<b$, $a+c<b+c$, and as $b+c\in B\oplus C$ by downward closure $a+c\in A\oplus C$. 
+
+        Now we want to show that this is a proper subset. Let us take a $b,b'\in B\setminus A$ such that $b'>b$. Let $k=b'-b$, therefore $k>0$. There exists some $x\in A\oplus C$ such that $x+k\notin A\oplus C$. For some $a\in A, c\in C$, $x=a+c$. We know that $b+c, b'+c\in B\oplus C$. And since the rationals maintain additivity for their ordering, $a+c<b+c$. Therefore, $a+c+k<b+c+b'-b$, which implies $a+c+k<b'+c$. As $a+c+k$ is an upperbound of $A\oplus C$ $b'+c$, and since $b'+c\in B\oplus C$, $b'+c\in (B\oplus C)\setminus (A\oplus C)$. Thus $A\oplus C\subsetneq B\oplus C$ and $A\oplus C<B\oplus C$.
+    \end{proof}
+\end{exercise}
+
+
+\begin{definition}
+	For $A,B\in\bbR$, $\mathbf{0}<A$, $\mathbf{0}<B$, we define
+	\begin{align*}
+		A \otimes B = \{r \in \bbQ \mid r \leq 0\} \cup \{ab \mid a\in A, b\in B, a > 0, b > 0\}.
+	\end{align*}
+	If $A = \mathbf{0}$ or $B = \mathbf{0}$ we define $A \otimes B = \mathbf{0}$.
+	If $A<\mathbf{0}$ but $\mathbf{0}<B$ we replace $A$ with $-A$ and use the definition of multiplication of positive elements. Hence, in this case,
+	\begin{align*}
+		A\otimes B=-[(-A)\otimes B].
+	\end{align*}
+	Similarly, if $\mathbf{0}<A$ but $B<\mathbf{0}$, then 
+	\begin{align*}
+		A\otimes B=-[A\otimes (-B)],
+	\end{align*}
+	and 
+	if $A<\mathbf{0}, B<\mathbf{0}$ then
+	\begin{align*}
+		A \otimes B= (-A) \otimes (-B).
+	\end{align*}
+\end{definition}
+
+\begin{exercise}
+	\begin{enumerate}[(a)]
+		\item Show that if $A, B \in \bbR$, then $A \otimes B \in \bbR$.\begin{proof}
+            To do this proof, let $A,B\in\bbR$ and without loss of generality we can assume $A>0$ and $B>0$ and show that $A\otimes B\in\bbR$. All other cases of the multiplication are treated as the multiplication of positive real numbers, and then the additive inverses of the products are proven to be real numbers if the original result is a real number.
+
+            We must show $C=A\otimes B$ is a Dedekind cut. To do this, let us show all 3 properties of a Dedekind cut.\begin{enumerate}
+                \item \textbf{Non-Trivial}\\
+                There exists some elements which are less than 0, so the set is non-empty. Let $a'$ be an upperbound for $A$ and $b'$ an upperbound for $B$. Therefore $a'b'$ is greater than, for all $a\in A$ and $b\in B$, $ab<a'b'$. Thus $a'b'\notin C$, and it is non-trivial.
+                \item \textbf{Downward closure}\\
+                Let $a,b\in\bbQ$, and assume $b\in C$ and $a<b$. As $b\in C$, there are 2 cases. If $a<0$ then $a\in C$. If, for some $a'\in A,b'\in B$, $b=a'b'$. Now $\frac{a}{a'}<\frac{a'b'}{a'}$, which implies $\frac{a}{a'}<b'$. Therefore $\frac{a}{a'}\in B$, so $\frac{a}{a'}\cdot a'\in C$. Thus $a\in C$.
+                \item \textbf{No last point}\\
+                Let, for $a\in A$ and $b\in B$, $c=ab\in C$ is a last point of $C$. There exists a $b'\in B$ such that $b'>b$. $c'=ab'$ is an element in $C$, and $c'>c$, so there always exists a point greater than any element in $C$.
+            \end{enumerate}
+        \end{proof}
+		\item Show that $\otimes$ is commutative and associative. 
+        \begin{proof}
+            First, to show commutativity, we must show $A\otimes B=B\otimes A$. Let $C=A\otimes B=\{r \in \bbQ \mid r \leq 0\} \cup \{ab \mid a\in A, b\in B, a > 0, b > 0\}$, and $C'=B\otimes A=\{r \in \bbQ \mid r \leq 0\} \cup \{ab \mid a\in B, b\in A, a > 0, b > 0\}$. For any element $x\in C$, if $x<0$ then $x\in C'$. If $x=ab$ such that $a\in A$ and $b\in B$, then $x\in C'$. The same proof is used to show the reverse containment, so  $C=C'$. 
+
+            To show associativity, let $A,B,C\in \bbR$. Let us first compute $D=(A\otimes B)\otimes C$: \begin{align}
+                D=&(\{r \in \bbQ \mid r \leq 0\} \cup \{ab \mid a\in A, b\in B, a > 0, b > 0\})\otimes C\\
+                =&\{r \in \bbQ \mid r \leq 0\} \cup \{abc \mid a\in A, b\in B, c\in C, a > 0, b > 0,c>0\}.
+            \end{align}
+
+            Similarly, let us compute $D'=A\otimes (B\otimes C)$:\begin{align}
+                D=&A\otimes (\{r \in \bbQ \mid r \leq 0\} \cup \{bc \mid b\in B,c\in C, b > 0, c > 0\})\\
+                =&\{r \in \bbQ \mid r \leq 0\} \cup \{abc \mid a\in A, b\in B, c\in C, a > 0, b > 0,c>0\}.
+            \end{align}
+
+            It is clear that $D=D'$, so multiplication is associative.
+
+            These 2 properties spread to the other cases of $A<0$ or $B<0$ by the justification given above.
+        \end{proof}
+		\item Show that if $A, B \in \bbR$, $\mathbf{0} < A$, and $\mathbf{0} < B$, then $\mathbf{0} < A\otimes B$. 
+        \begin{proof}
+            Let $A, B\in\bbR$ such that $A>\mathbf{0}, B>\mathbf{0}$, and $C=A\otimes B$. We must show that $\mathbf{0}\subsetneq C$. If $x\in \mathbf{0}$, $x<0_\bbQ$, so $x\in C$. $0_\bbQ\in C$ but $0_\bbQ\notin \mathbf{0}$, so $C\not\subset \mathbf{0}$. Therefore, $C>\mathbf{0}$.
+        \end{proof}
+		\item Let $\mathbf{1} = \{x \in \bbQ \mid x < 1\}$. Show that if $A \in \bbR$, then $\mathbf{1} \otimes A = A$. 
+        \begin{proof}
+            Let $A\in\bbR$ such that $A>0$. Let us show that $A\otimes 1=A$. Let $B=A\otimes 1$, then $B=\{r \in \bbQ \mid r \leq 0\} \cup \{ab \mid a\in A, b\in 1, a > 0, b > 0\}$, which can be rewritten as $B=\{r \in \bbQ \mid r \leq 0\} \cup \{ab \mid a\in A, b\in \bbQ, a > 0, 1>b > 0\}$. Now we want to show that $B=A$, and we wil do this by containment. Let $x\in A$. The case of $x\leq 0$ is trivial, so let us look at $x>0$. As $x\in A$ there exists an $x'\in A$ such that $x<x'$, so $y=\frac{x}{x'}$ and $y<1$. Therefore $y\in 1$, so $y\cdot x'\in B$. By construction, $y\cdot x'=x$, thus $x\in B$. 
+            
+            Now let $x\in B$, and similarly the case of $x\leq 0$ is trivial, so we will only consider $x>0$. There is some $a\in A$ and $b\in 1$ such that $x=ab$. As $b<1$, $ab<a$, so $x<a$ and by downward closure of $A,x\in A$. This means $B=A$.
+
+            If $A<0$, and $B=-A$ therefore $B>0$, $A\otimes 1=-(B\otimes 1)=-B=A$. If $A=0, A\otimes1=0=A$. 
+        \end{proof}
+	\end{enumerate}
+\end{exercise}
+
+\begin{lemma}
+	If $A \in \bbR$, $A > 0$, $r \in \bbQ$, and $r > 1$, then there exist $s\in A$ such that $rs\not\in A$.
+	
+
+	(Hint: Prove that $\{r^n \mid n \in \bbN\}$ is unbounded in $\bbQ$.)
+    \begin{proof}
+        Let $r\in \bbQ$ and $r>1$. We first want to show the set $\{r^n\mid n\in\bbN\}$ is unbounded in $\bbQ$. To do this let us take some $q\in \bbQ$ such that $q>1$. If we prove that there is some $r^n$ greater than this $q$, then we can show the set is unbounded in $\bbQ$. To do this we will use the Bernoulli inequality proven in script 0. As $r>1$, it can be written as $r=1+x$. Based on the inequality, we know that this $(1+x)^n\geq 1+nx$.
+
+        As $q>1$, we can take $q-1$, and this is positive. Let $n'=\frac{q-1}{x}$. Let equal $n$ the value such that $n-1<n'<n$ given by 6.14. $q=1+n'x<1+nx$, and therefore $(1+x)^n>1+n'x$, so $r^n>q$ and the set is therefore unbounded.
+
+        Now let us take some $s'\notin A$, and there must be some $r^{n'}\in B$ for $n'\in\bbN$ such that $r^{n'}>s'$, and let $B'=\{n\in \bbN\mid r^n\notin A, n<n'\}$. Let $x$ be the least element of this set. If $x>1$, we can take $s=r^{x-1}$ as $s\in A$, and $rs\notin A$. If $x=1$, we can divide this into 2 cases.\begin{enumerate}
+            \item $A>1$\\ Therefore $1\in A$ so take $s=1$ and $1\cdot r=r$ so $rs\notin A$.
+            \item $A\leq1$\\
+            Let $q\in A$ such that $q>0$, and we know $q<1$. Therefore $1<q^{-1}$, and there exists an $r^n>q^{-1}$. Thus $r^{-n}<q$. 
+            
+            From this, we know there exists elements in the set $C=\{ n\in \bbN\mid r^{-n}\in A\}$. We can take the least element of this set and call it $y$. Let $s=r^{-y}$, and therefore $rs=r^{-(y-1)}$. If $y-1\in\bbN$, $y-1\notin C$ as $y-1<y$ so it would be the least value. If $y-1=0$, then $rs=1$. Therefore, $rs\notin A$. 
+        \end{enumerate}
+    \end{proof}
+\end{lemma}
+
+
+
+\begin{lemma}
+	Let $A\in\bbR$ with $\mathbf{0}<A$. Let
+	\begin{align*}
+		B = \{r \in \bbQ \mid r \leq 0\} \cup \left\{r \in \bbQ \mathrel{}\middle|\mathrel{} r > 0\text{ and }\frac{1}{r} \notin A, \text{ but } \frac{1}{r} \text{ is not a first point of }\bbQ \setminus A\right\}.
+	\end{align*}
+	Then,
+	\begin{enumerate}[(a)]
+		\item $B \in \bbR$.
+        \begin{proof}
+            We want to show this has the properties of a Dedekind cut. \begin{enumerate}
+                \item Non-Trivial\\
+                This is non empty as there is some $q\in \bbQ$ such that $q<0$, so $q\in B$. There exists some $b\in A$ such that $b>0$ as $A>0$, so $b^{-1}\notin B$. 
+                \item No Last point\\
+                Let us assume towards contradiction that $l$ is a last point of $B$. We know that $l$ is greater than 0, as there exists some positive $q\notin A$ such that $q>0$ so $\frac{1}{q}>0$ and $\frac{1}{q}\in B$, so $l>\frac{1}{q}$. For $l$ to be a last point for all $b\in B$ such that $b>0$, $\frac{1}{l}<\frac{1}{b}$. Therefore it would be a first point of $\bbQ\setminus A$.
+                \item Downward Closure\\
+                Let $r,s\in\bbQ$ such that $r<s$ and $s\in\bbQ$. If $r\leq 0$, then it is an element of $B$. We can assume $r>0$ and therefore $\frac{1}{r}>\frac{1}{s}$. We know $\frac{1}{s}\notin A$, so it is an upper bound of $A$, and therefore $\frac{1}{r}$ is as well, and that means it is not in $A$. This means $r\in A$.
+            \end{enumerate}
+            Therefore, $B$ is a Dedekind cut.
+        \end{proof}
+		\item $A \otimes B = \mathbf{1}$.
+        \begin{proof}
+            We want to show containment to prove $1_\bbR=A\otimes B$. Based on the definition of multiplication, $$A \otimes B = \{r \in \bbQ \mid r \leq 0\} \cup \{ab \mid a\in A, b\in B, a > 0, b > 0\}.$$ Let $x\in \bbQ$. There are 3 cases for $x$.\begin{enumerate} [1.]
+                \item $x\leq 0$\\
+                Therefore $x<1_\bbQ$ and $x\leq 0$, so $x$ is an element of both sets.
+                \item $0<x<1$\\
+                In this case, we know that $x\in 1_\bbR$. We must show that $x\in A\otimes B$. We want to show that there is some $a\in A$ and $b\in B$ such that $a\cdot b=x$. This $x$ can be written as $\frac{y}{y'}$, and $x^{-1}$, so there exists some $a'\in A$ such that $a'x^{-1}\notin A$. We can choose an $a\in A$ such that $a>a'$, so $ax$ is not in A as $ax>a'x$. This is not a first point of $\bbQ\setminus A$ as $a'x<ax$, so $\frac{1}{ax^{-1}}\in B$. Let $b=\frac{1}{ax^{-1}}$, so $a\cdot b=\frac{a}{ax^{-1}}=\frac{1}{x^{-1}}=x$. Therefore $x\in A\otimes B$.
+                \item $x\geq 1$\\
+                This $x\notin 1_\bbR$, so we must show $x\notin A\otimes B$. Assume towards contradiction $x\in A\otimes B$, then $x=a\cdot b$ for some $a\in A,b\in B$. Let $a\in A$. If $b\in B$, we know that $b^{-1}>a$. Therefore, $b^{-1}>a$ implies $b\cdot b^{-1}>b\cdot a$, and therefore $1>b\cdot a$, so $x>1$ which is a contradiction.
+            \end{enumerate}
+        \end{proof}
+	\end{enumerate}
+\end{lemma}
+
+\begin{lemma}
+	Every $A \in \bbR$ with $\mathbf{0} < A$ has a multiplicative inverse $A^{-1}$ such that $A \otimes A^{-1} = \mathbf{1}$.
+    \begin{proof}
+        For any $A\in\bbR$ such that $A>0$, we can construct a $$A^{-1}=\{r \in \bbQ \mid r \leq 0\} \cup \{r \in \bbQ \mathrel{}\mid\mathrel{} r > 0\text{ and }\frac{1}{r} \notin A, \text{ but } \frac{1}{r} \text{ is not a first point of }\bbQ \setminus A\}$$ by lemma 7.42, and $A\otimes A^{-1}=1$.
+    \end{proof}
+\end{lemma}
+
+\begin{lemma}
+	Let $A \in \bbR$ with $A < \mathbf{0}$. Then, $(-A)^{-1}$ has already been defined, and $A \otimes (-(-A)^{-1}) = \mathbf{1}$.
+    \begin{proof}
+        For any $A\in\bbR$ such that $A<0$, $-A>0$, so $(-A)^{-1}$ exists and$$(-A)\otimes(-A)^{-1}=1$$. We want to show this means $A\otimes (-(-A)^{-1})=1$. We know $(-A)^{-1}>0$ as there exists at least one $q\in (-A)^{-1}$ such that $q>0$ as if $\frac{1}{q}\notin A$, it is greater than 0. From the definition of multiplication, $A\otimes (-(-A)^{-1})=(-A)\otimes (--(-A)^{-1})$. We have proven the first 4 field axioms, and since we have proven that the reals are an abelian group with the binary option $\oplus$, and our proof for 7.11 applies to these groups, we know that $--(A)^{-1}=A^{-1}$. Thus, $$A\otimes (-(-A)^{-1})=(-A)\otimes (-A)^{-1}=1.$$
+    \end{proof}
+\end{lemma}
+
+\begin{theorem}
+	Every $A \in \bbR$ with $A \neq \mathbf{0}$ has a multiplicative inverse $A^{-1}$ such that $A \otimes A^{-1} = \mathbf{1}$. 
+    \begin{proof}
+        For all $A>0$, lemma 7.43 proves that it has a multiplicative inverse. For all $A<0$, lemma 7.44 proves that it has a multiplicative inverse $(-(-A)^{-1})$. By trichotomy, $A\neq 0$ if and only if exactly one of $A>0$ or $A<0$, which we have proven.
+    \end{proof}
+\end{theorem}
+
+\begin{exercise}
+	Show that if $p \in \bbQ$ with $p \neq 0$ and $A= \{x \in \bbQ \mid x < p\}$, then $A^{-1} = \{x \in \bbQ \mid x < \frac{1}{p}\}$.
+    \begin{proof}
+        Both of these are dedekind Cuts, and therefore rational numbers. We must just show that $A = A^{-1}$. For the positive rationals $p$, we will do this by the definition given in 7.42. For the negative rationals, we will use the inverse in 7.43 alongside exercise 7.37.
+        
+        Let $p\in \bbQ$ such that $p>0$. Let $A= \{x \in \bbQ \mid x < p\}$. We want to show that $A^{-1} = \{x \in \bbQ \mid x < \frac{1}{p}\}$ (we will denote the set on the left hand side of this equation P), and we will do this by containment. 
+
+        Let us first show $A^{-1}\subset P$. The definition was $$A^{-1}=\{r \in \bbQ \mid r \leq 0\} \cup \{r \in \bbQ \mathrel{}\mid\mathrel{} r > 0\text{ and }\frac{1}{r} \notin A, \text{ but } \frac{1}{r} \text{ is not a first point of }\bbQ \setminus A\}$$, so let us assume the contrapositive of $x\in A^{-1}$ implies $x\in P$. As $x\notin P$, $x\geq\frac{1}{p}$. Therefore $\frac{1}{x}\leq p$ which creates 2 cases:\begin{enumerate}
+            \item $\frac{1}{x}<p$:\\
+            Therefore $\frac{1}{x}\in A$, so $x\notin A^{-1}$.
+            \item $\frac{1}{x}=p$:\\
+            This is the first point of $\bbQ\setminus A$ as if $q\in\bbQ$ is such that $q<p$, $q\in A$, so $x\notin A^{-1}$.
+        \end{enumerate}
+        Thus by contrapositive $A^{-1}\subset P$.
+
+        Now we will show $P\subset A^{-1}$. Assume $x\in P$. Therefore, $x<\frac{1}{p}$, so $\frac{1}{x}>p$, and therefore $\frac{1}{x}\notin A$. As shown earlier, the first point of $\bbQ\setminus A$ is $p$, and by trichotomy $\frac{1}{x}\neq p$, so $x\in A^{-1}$. 
+
+        Now that we have shown this is true for a positive $p$, let us look at $p<0$. From 7.43, for $A= \{x \in \bbQ \mid x < p\}$, has an inverse $A^{-1}=-(-A)^{-1}$. We know that $-A=\{x \in \bbQ \mid x < -p\}$ from exercise 7.37, and since $-p>0$ we can say $(-A)^{-1}=\{x \in \bbQ \mid x < -\frac{1}{p}\}$. From exercise 7.37, we can again say that $A^{-1}=-(-A)^{-1}=\{x \in \bbQ \mid x < \frac{1}{p}\}$.
+    \end{proof}
+\end{exercise}
+
+\begin{theorem}
+	$\bbR$ is an ordered field. 
+    \begin{proof}
+        We have proven each axiom at the assosciated theorem number:\begin{enumerate}
+            \item Commutativity of addition - 7.32(b)
+            \item Associativity of addition - 7.32(b)
+            \item Additive identity - 7.32(c)
+            \item Additive Inverse - 7.35
+            \item Commutativity of multiplication - 7.40(b)
+            \item Associativity of multiplication - 7.40(b)
+            \item Multiplicative Identity - 7.40(d)
+            \item Multiplicative Inverse - 7.43
+        \end{enumerate}
+
+        We must show the distributive property of multiplication over addition, and we trivially know that $1_\bbR\neq 0_\bbR$ as $1_\bbR>0_\bbR$.
+
+        For the ordered field, we have shown addition preserving the order in exercise 7.38, and multiplication preserving the order in 7.40(c).
+
+        To show $A \otimes (B \oplus C) = (A \otimes B) \oplus (A \otimes C)$, we will first take the case where all elements are positive and assume $A,B,C>0$.
+        
+        We will show the axiom by containment.
+        
+        First we will show $A \otimes (B \oplus C) \subset (A \otimes B) \oplus (A \otimes C)$. To do this, let $x \in A \otimes (B \oplus C)$. If $x \leq 0$, then $x \in (A \otimes B) \oplus (A \otimes C)$ as this is the sum of 2 positive rationals, so it is greater than 0 and therefore contains all rationals which are less than or equal to 0.
+        
+        We can therefore assume $x > 0$. By the definition of $\otimes$, there exists $a \in A$ and $y \in B \oplus C$ such that $x = a \cdot y$. Since $y \in B \oplus C$, there exist $b \in B$ and $c \in C$ such that $y = b + c$.
+        
+        Substituting this into $x$, we get $x = a(b+c)$. By the distributive property of $\bbQ$ , $x = ab + ac$.
+        Since $a \in A$ and $b \in B$, $ab \in A \otimes B$. Since $a \in A$ and $c \in C$, $ac \in A \otimes C$. 
+        Thus, $x$ is the sum of an element from $A \otimes B$ and an element from $A \otimes C$, so $x \in (A \otimes B) \oplus (A \otimes C)$.
+        
+        Now we will show the other direction of containment: $(A \otimes B) \oplus (A \otimes C) \subset A \otimes (B \oplus C)$. To do this, let $z \in (A \otimes B) \oplus (A \otimes C)$. If $z \leq 0$, it is in the other Dedekind cut for the same reasoning for the first containment.
+        
+        We will similarly assume $z > 0$. Then $z = u + v$ where $u \in A \otimes B$ and $v \in A \otimes C$. By definition, $u = a_1 b$ and $v = a_2 c$ for some $a_1, a_2 \in A$, $b \in B$, and $c \in C$.
+        
+        Let $a' = \max(a_1, a_2)$. The rational $a'(b+c)$ satisfies the form required for it to be an element of $A \otimes (B \oplus C)$. We can then use the downward closure to prove that $z=a_1 b+a_2 c$ is an element of this set:\begin{enumerate} [1.]
+            \item $a'=a_1$\\
+            We know that $a_2c<a'c$, and therefore $a_2c+a_1b<a'c+a'b$, and by downward closure, $z$ is an element of the set.
+            \item $a'=a_2$\\
+            We know that $a_1c<a'c$, and therefore $a_1c+a_2b<a'c+a'b$, and by downward closure, $z$ is an element of the set.
+        \end{enumerate}
+        
+        Now let us examine the cases where some elements of $A,B,C$ are not positive
+        
+        Now we will look at the cases where some elements are negative. $B<0$ and $C>0$ is the same as $B>0$ and $C<0$ by the commutativity of addition. So the cases are the following.\begin{enumerate}
+            \item $A<0, B>0, C>0$:\\
+            We can compute based on the definitions of multiplication and proven properties that \begin{align}
+                A\otimes(B\oplus C)&=-((-A)\otimes(B\oplus C))\\&=
+                -((-A)B\oplus (-A)C).
+            \end{align}
+            With the other proven axioms, we can show that for $x,y\in\bbR$, $-(x+y)=-x-y$:\begin{align}
+                -(x+y)&=-(x+y)+y-y+x-x\\&=
+                -(x+y)+(x+y)-y-x\\&= -y-x
+            \end{align}
+            Therefore, $-((-A)B\oplus (-A)C)=-(-A)(B)\oplus-(-A)(C)$,  and by the definition of $\otimes$ for $A<0, B>0$ which is $AB=-((-A)B)$, $$A\otimes(B\oplus C)=AB\oplus AC.$$
+            \item $A>0, B<0, C<0$\\
+            For this case, let us use the result 7.0.58. We know $B\oplus C<0$, so $A\otimes(B\oplus C)=-(A\otimes -(B\oplus C))$, and from the result, $A\otimes(B\oplus C)=-(A\otimes(-B\oplus -C))$. Both $-B>0$ and $-C>0$, so $A\otimes(B\oplus C)=-(A(-B)\oplus A(-C))$, and using the result again, $A\otimes(B\oplus C)=-(A(-B))\oplus -(A(-C))$ and using the definition of multiplication as we did previously, $A\otimes(B\oplus C)=AB\oplus AC$
+            \item $A<0, B<0, C<0$\\
+            We will compute $A\otimes(B\oplus C)$ using the previous cases and results:\begin{align}
+                    A\otimes(B\oplus C)&=(-A)\otimes-(B\oplus C))\\&=
+                    (-A)\otimes(-B\oplus-C)\\&=
+                    (-A)(-B)\oplus(-A)(-C)\\&=
+                    AB\otimes AC
+                \end{align}
+            \item $A>0, B<0, C>0$:\\
+            We must divide this into 2 subcases
+            \begin{enumerate}
+                \item [4a] $B+C>0$:\\
+                Based on the definition of the multiplication, $A\otimes B+A\otimes C=-(A\otimes -B)+A\otimes C$. Therefore, we can show that $A\otimes (B\oplus C)=-(A\otimes -B)\oplus (A\otimes C)$ to prove this case. This is equivalent to $A\otimes (B\oplus C)\oplus (A\otimes -B)= (A\otimes C)$, and since $-B$ and $B\oplus C$ are positive, $A\otimes (B\oplus C)\oplus (A\otimes -B)=A\otimes (B\oplus C\oplus -B)=A\otimes C$. Thus $A\otimes B+A\otimes C=A\otimes (B\oplus C)$. 
+                \item [4b] $B+C<0$:\\
+                Using the previous sub case and the rest of the results, we can compute $A\otimes(B\oplus C)$:\begin{align}
+                    A\otimes(B\oplus C)&=-(A\otimes-(B\oplus C))\\&=
+                    -(A\otimes(-B\oplus -C)) \quad \text{(The sum is greater than 0 so the previous case applies)}
+                    \\&=-(A\otimes(-B)\oplus A(-C))\\&=
+                    -A(-B)\oplus -A(-C)\\&=
+                    AB\oplus AC
+                \end{align}
+            \end{enumerate}
+            \item $A<0, B<0, C>0$:\\
+            We must divide this into 2 subcases
+            \begin{enumerate}
+                \item [5a] $B+C>0$:\\
+                We will compute $A\otimes(B\oplus C)$ using the previous cases and results:\begin{align}
+                    A\otimes(B\oplus C)&=-((-A)\otimes(B\oplus C))\\&=
+                    -((-A)B\oplus (-A)C)\\&=
+                    -(-A)B\oplus -(-A)C\\&=
+                    AB\oplus AC
+                \end{align}
+                \item [5b] $B+C<0$:\\
+                We will compute $A\otimes(B\oplus C)$ using the previous cases and results:\begin{align}
+                    A\otimes(B\oplus C)&=(-A)\otimes-(B\oplus C)\\&=
+                    (-A)\otimes(-B\oplus -C)\\&=
+                    (-A)(-B)\oplus (-A)(-C)\\&=
+                    AB\oplus AC
+                \end{align}
+            \end{enumerate}
+        \end{enumerate}
+
+        The cases where any of $A, B, C$ are $\mathbf{0}$ are trivial as $\mathbf{0} \otimes X = \mathbf{0}$ and $X\oplus\mathbf{0}=X$, so they simplify into a single term. If multiple terms are 0, the proofs below still apply.
+        \begin{enumerate}
+            \item $A=0$\\
+            This means $A(B+C)=0=0\otimes A+0\otimes B$
+            \item $B=0$(Without loss of generality, $C=0$)\\
+            This computes to $A\otimes (B+C)=A\otimes B=A\otimes B\oplus A\otimes C$
+        \end{enumerate}
+    \end{proof}
+\end{theorem}
+\newpage
+
+\begin{center}
+{\em Additional Exercises}
+\end{center}
+
+{\em In these exercises you should assume the results from the Appendix, whether or not you proved these in class. Also, the function $i:\bbQ\to\bbR$ referred to in exercises 1 and 2 is the function defined in Script 6 - so $i(q)=\{x\in\bbQ\mid x<q\}.$}
+
+\begin{enumerate}
+
+\item
+\begin{enumerate}
+\item[a)] Let $q\in\bbQ.$
+Prove that  $i(q) \oplus i(-q)=\bf{0.}$ 
+\item[b)] Show that for $q_1,q_2\in \bbQ, $
+ $$i(q_1)\otimes i(q_2)=i(q_1 q_2).$$
+
+ \end{enumerate}
+
+
+
+
+
+
+
+\item 
+\begin{enumerate}
+\item[a)] Define $\sqrt{2}=\{x\in\bbQ\mid x< 0\}\cup\{x\in \bbQ\mid x^2<2\}.$ We saw in class that $\sqrt{2}\in\bbR.$\\Show that
+$\sqrt{2}$ is not a rational cut, i.e. there is no $p\in\bbQ$ such that $\sqrt{2}=\{x\in\bbQ\mid x<p\}.$
+\item[b)] Show that $\sqrt{2} \otimes i(x)\in \bbR\setminus i(\bbQ),$ for $x\in\bbQ, x>0.$ (Note that in fact this holds for all $x\neq 0,$ but you need only show it for $x>0.$)
+\item[c)] Show that the irrationals are dense in the reals - more precisely, show that $\bbR\setminus i(\bbQ) $ is dense in $\bbR.$
+\item[d)] {\em (Challenge)} Show that $\sqrt{2}\otimes \sqrt{2}=\{x\in\bbQ\mid x<2\}.$ 
+\end{enumerate}
+
+\item Let $A \subset \bbR$ and assume that $\sup A$ exists.  Define $-A := \{ x \in \bbR : -x \in A\}$.  Is it true that $-\sup A = \sup -A$?
+
+\item 
+\begin{enumerate}
+		\item Let $A,B$ be bounded subsets of $\bbR.$
+		
+			Define $A+B = \{c \in \bbR: c = a+b$ for some $a\in A, b\in B\}$.  Is it true that $\sup A + \sup B = \sup(A+B)$?
+		\item Let $f,g: \bbR \to \bbR$ be functions.  Is it true that $\sup f(\bbR) + \sup g(\bbR)= \sup (f+g)(\bbR)$?  (Note: here we define $f+g:\bbR \to \bbR$ to be the function $(f+g)(c) = f(c) + g(c)$ for all $c\in \bbR$.)
+	\end{enumerate}
+
+
+
+\end{enumerate}
+\end{document}
+
